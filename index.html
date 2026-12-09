@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattes &amp; Balises</title>
+<meta name="claude:search" content="Un site d’apprentissage du développement web en français, guidé par un chat mascotte orange. On y suit des leçons courtes sur HTML, CSS, JavaScript, les langages, les frameworks front, le back-end, les API et les bases de données, avec des exercices de code qui se corrigent seuls, des quiz et des mini-jeux Flexbox et Grid. Style épuré sur fond blanc avec une touche de mandarine, progression sauvegardée dans le navigateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Gabarito:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="sr" href="#app">Aller au contenu</a>
+<header class="top" id="top"><div class="wrap"><span class="brand">Pattes &amp; Balises</span></div></header>
+<main id="app" tabindex="-1"><div class="wrap section"><p>Chargement des leçons…</p></div></main>
+<footer class="foot"><div class="wrap"><span>Pattes &amp; Balises · fait avec amour, et quelques croquettes.</span><button type="button" id="reset">Effacer ma progression</button></div></footer>
+<script src="js/core.js"></script>
+<script src="js/lib/sql.js"></script>
+<script src="js/ch/00-bienvenue.js"></script>
+<script src="js/ch/10-html.js"></script>
+<script src="js/ch/20-css.js"></script>
+<script src="js/games/flex.js"></script>
+<script src="js/games/grid.js"></script>
+<script src="js/ch/30-js.js"></script>
+<script src="js/ch/40-langages.js"></script>
+<script src="js/ch/50-frameworks.js"></script>
+<script src="js/ch/60-backend.js"></script>
+<script src="js/ch/70-bdd.js"></script>
+<script src="js/ch/80-projet.js"></script>
+<script>{ try { PB.start(); } catch (e) { console.error(e); document.getElementById('app').innerHTML = '<div class="wrap section"><p>Oups, le site n’a pas pu démarrer.</p></div>'; } }</script>
+</body>
+</html>
