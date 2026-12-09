@@ -1,6 +1,6 @@
 # Pattes & Balises
 
-Un petit site pour réviser le développement web, patte par patte, avec Biscotte la chatte rousse.
+Un petit site pour réviser le développement web, patte par patte, avec Yuna et Plume (et leurs copains Grisette et Ulysse).
 
 **Le site : https://ahilarion.github.io/revision-informatique/**
 

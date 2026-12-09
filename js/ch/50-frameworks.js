@@ -81,7 +81,7 @@ const plural = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
 
 /* ============ Widget : impératif (désynchronisé) vs déclaratif (état -> rendu) ============ */
 PB.widget('fw-sync', (el) => {
-  const CATS = [['Biscotte', 'biscotte.png'], ['Minuit', 'minuit.jpg'], ['Caramel', 'caramel.jpg']];
+  const CATS = [['Yuna', 'yuna.png'], ['Plume', 'plume.jpg'], ['Ulysse', 'ulysse.jpg']];
   const CODE_IMP = `let total = 0;
 
 bouton.addEventListener("click", () => {
@@ -119,7 +119,7 @@ function rendu() {
 }`;
   el.innerHTML = `<div class="fw-box"><div class="fw-chips" role="group" aria-label="Version du code"><button type="button" class="chip" aria-pressed="true" data-m="imp">1. Impératif (à la main)</button><button type="button" class="chip" aria-pressed="false" data-m="dec">2. Déclaratif (état → rendu)</button></div>
     <div class="fw-two"><div class="fw-app" aria-label="Mini-site du refuge">
-      <div class="fw-bar"><span>Refuge Biscotte</span><span class="fw-badge">Favoris <b data-badge>0</b></span></div>
+      <div class="fw-bar"><span>Refuge Yuna</span><span class="fw-badge">Favoris <b data-badge>0</b></span></div>
       <div class="fw-cats">${CATS.map(([n, img]) => `<div class="fw-cat"><img src="${PB.assets[img]}" alt="">${n}<button type="button" class="fw-heart" aria-pressed="false" data-nom="${n}" aria-label="Favori : ${n}">${HEART}<span>Favori</span></button></div>`).join('')}</div>
       <div class="fw-fav"><b>Ta liste de favoris</b><ul data-list></ul><p data-empty>Aucun favori pour l’instant.</p></div>
     </div><div style="display:grid;gap:10px"><div data-alert aria-live="polite"></div><div data-state></div><div data-code></div></div></div>
@@ -179,18 +179,18 @@ PB.widget('fw-state', (el) => {
   let etat = { croquettes: 0 }, hist = [etat], cur = 0;
   el.innerHTML = `<div class="fw-box"><div class="fw-two">
     <div style="display:grid;gap:10px"><div class="fw-bowl"><div data-cat></div><div class="msg" data-msg aria-live="polite"></div></div>
-      <svg class="fw-bowlsvg" viewBox="0 0 224 150" aria-hidden="true"><g data-kib></g><path d="M20 104 h184 l-18 38 h-148 Z" fill="#6ec6ff" stroke="#1d1a1f" stroke-width="2.5" stroke-linejoin="round"/><text x="112" y="132" text-anchor="middle" font-family="Gabarito,Figtree,sans-serif" font-size="17" fill="#1d1a1f">BISCOTTE</text></svg>
-      <div class="fw-row"><button type="button" class="btn small main" data-a="1">+1 croquette</button><button type="button" class="btn small" data-a="-1">Biscotte en mange une</button><button type="button" class="btn small ghost" data-a="0">Vider</button></div></div>
-    <div style="display:grid;gap:10px"><div data-state></div>${PB.codeBox('function rendu(etat) {\n  if (etat.croquettes === 0) return "Gamelle vide : Biscotte miaule.";\n  if (etat.croquettes < 5) return "Biscotte grignote…";\n  return "Gamelle pleine : Biscotte ronronne.";\n}', 'js', 'La fonction de rendu')}
+      <svg class="fw-bowlsvg" viewBox="0 0 224 150" aria-hidden="true"><g data-kib></g><path d="M20 104 h184 l-18 38 h-148 Z" fill="#6ec6ff" stroke="#1d1a1f" stroke-width="2.5" stroke-linejoin="round"/><text x="112" y="132" text-anchor="middle" font-family="Gabarito,Figtree,sans-serif" font-size="17" fill="#1d1a1f">YUNA</text></svg>
+      <div class="fw-row"><button type="button" class="btn small main" data-a="1">+1 croquette</button><button type="button" class="btn small" data-a="-1">Yuna en mange une</button><button type="button" class="btn small ghost" data-a="0">Vider</button></div></div>
+    <div style="display:grid;gap:10px"><div data-state></div>${PB.codeBox('function rendu(etat) {\n  if (etat.croquettes === 0) return "Gamelle vide : Yuna miaule.";\n  if (etat.croquettes < 5) return "Yuna grignote…";\n  return "Gamelle pleine : Yuna ronronne.";\n}', 'js', 'La fonction de rendu')}
       <div><div class="fw-cap" style="margin-bottom:4px">Historique des états (clique pour remonter le temps)</div><div class="fw-hist" data-hist></div></div></div>
   </div></div>`;
   const $ = s => el.querySelector(s);
-  const msg = n => n === 0 ? 'Gamelle vide : Biscotte miaule.' : n < 5 ? 'Biscotte grignote…' : 'Gamelle pleine : Biscotte ronronne.';
+  const msg = n => n === 0 ? 'Gamelle vide : Yuna miaule.' : n < 5 ? 'Yuna grignote…' : 'Gamelle pleine : Yuna ronronne.';
   const draw = () => {
     const n = etat.croquettes;
     $('[data-kib]').innerHTML = kib.slice(0, n).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="12" fill="#c9814a" stroke="#1d1a1f" stroke-width="2"/>`).join('');
     $('[data-msg]').textContent = msg(n);
-    $('[data-cat]').innerHTML = PB.cat(n === 0 ? 'oops' : n < 5 ? 'think' : 'happy', { label: 'Biscotte' });
+    $('[data-cat]').innerHTML = PB.cat(n === 0 ? 'oops' : n < 5 ? 'think' : 'happy', { label: 'Yuna' });
     $('[data-state]').innerHTML = `<div class="fw-state fw-flash"><span class="lbl">L’état</span>{ croquettes: ${n} }</div>`;
     $('[data-hist]').innerHTML = hist.map((h, i) => `<button type="button" data-h="${i}" aria-current="${i === cur}">#${i} · ${h.croquettes}</button>`).join('');
     el.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { cur = +b.dataset.h; etat = hist[cur]; draw(); });
@@ -212,13 +212,13 @@ PB.widget('fw-state', (el) => {
 
 /* ============ Widget : panneau de props façon Figma ============ */
 PB.widget('fw-props', (el) => {
-  const PHOTOS = { 'biscotte.png': 'Biscotte (rousse)', 'minuit.jpg': 'Minuit (noir)', 'caramel.jpg': 'Caramel (crème)', 'chat.jpg': 'Gris' };
-  const props = { nom: 'Biscotte', photo: 'biscotte.png', variante: 'defaut', nouveau: false };
+  const PHOTOS = { 'yuna.png': 'Yuna (écaille de tortue)', 'plume.jpg': 'Plume (blanc)', 'ulysse.jpg': 'Ulysse (siamois)', 'grisette.jpg': 'Grisette (tigrée)' };
+  const props = { nom: 'Yuna', photo: 'yuna.png', variante: 'defaut', nouveau: false };
   const etats = [{ coeurs: 0, adopte: false }, { coeurs: 0, adopte: false }];
-  const autre = { nom: 'Minuit', photo: 'minuit.jpg', variante: 'defaut', nouveau: false };
+  const autre = { nom: 'Plume', photo: 'plume.jpg', variante: 'defaut', nouveau: false };
   el.innerHTML = `<div class="fw-box"><div class="fw-two">
     <div class="fw-props"><h4>${FIGMA_ICON} CarteChat <span class="tag">Propriétés</span></h4>
-      <label>nom (texte)<input type="text" data-p="nom" value="Biscotte" maxlength="18"></label>
+      <label>nom (texte)<input type="text" data-p="nom" value="Yuna" maxlength="18"></label>
       <label>photo (échange d’instance)<select data-p="photo">${Object.entries(PHOTOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
       <div class="fw-lab">variante<div class="fw-seg" role="group" aria-label="variante">${['defaut', 'urgent', 'compact'].map(v => `<button type="button" data-v="${v}" aria-pressed="${v === 'defaut'}">${v === 'defaut' ? 'défaut' : v}</button>`).join('')}</div></div>
       <label class="fw-check"><input type="checkbox" data-p="nouveau"> nouveau (booléen)</label>
@@ -305,7 +305,7 @@ const CARTE = [
   return carte;
 }
 
-document.querySelector("#refuge").append(CarteChat({ nom: "Biscotte" }));`,
+document.querySelector("#refuge").append(CarteChat({ nom: "Yuna" }));`,
     note: 'Tout à la main : créer les éléments, les retrouver, écouter les clics, puis <b>modifier l’écran</b> à chaque fois (impératif). Ça marche très bien pour un petit composant ; ça se complique quand vingt composants partagent les mêmes données.' },
   { label: 'jQuery', lang: 'js', code: `function carteChat(chat) {
   let coeurs = 0;
@@ -326,7 +326,7 @@ document.querySelector("#refuge").append(CarteChat({ nom: "Biscotte" }));`,
   return $carte;
 }
 
-$("#refuge").append(carteChat({ nom: "Biscotte" }));`,
+$("#refuge").append(carteChat({ nom: "Yuna" }));`,
     note: 'Plus court grâce à <code>$</code> et aux méthodes enchaînées (<code>.text(…).prop(…)</code>), mais c’est toujours <b>impératif</b> : on dit au navigateur quoi changer, étape par étape.' },
   { label: 'React', lang: 'jsx', code: `import { useState } from "react";
 
@@ -347,7 +347,7 @@ function CarteChat({ nom }) {
   );
 }
 
-// Utilisation : <CarteChat nom="Biscotte" />`,
+// Utilisation : <CarteChat nom="Yuna" />`,
     note: 'Une <b>fonction</b> qui reçoit des props (<code>nom</code>) et renvoie du JSX. L’état vient de <code>useState</code> ; quand on appelle <code>setCoeurs</code>, React relance la fonction et met l’écran à jour tout seul (<b>déclaratif</b>).' },
   { label: 'Vue', lang: 'vue', code: `<script setup>
 import { ref } from "vue";
@@ -399,7 +399,7 @@ export class CarteChatComponent {
   }
 }
 
-// Utilisation : <app-carte-chat nom="Biscotte" />`,
+// Utilisation : <app-carte-chat nom="Yuna" />`,
     note: 'Une <b>classe TypeScript</b> décorée par <code>@Component</code>, avec son template. Les versions récentes utilisent des <b>signals</b> (<code>signal(0)</code>) pour l’état et <code>input()</code> pour les props. <code>(click)</code> écoute un événement, <code>[disabled]</code> lie une propriété.' },
 ];
 
@@ -454,14 +454,14 @@ PB.chapter({
           success: 'Même état, même texte : ta fonction est une vraie fonction de rendu.' },
         { t: 'ex', kind: 'js', id: 'fw-immuable', title: 'Un nouvel état, sans toucher à l’ancien',
           task: 'React, Vue et leurs amis préfèrent qu’on <b>remplace</b> l’état par un nouvel objet plutôt que de le modifier. Écris <code>ajouter(etat, n)</code> qui renvoie un <b>nouvel</b> objet avec <code>n</code> croquettes de plus, en gardant les autres propriétés (<code>chat</code>), sans modifier l’objet reçu.',
-          js: 'const avant = { chat: "Biscotte", croquettes: 2 };\n\nfunction ajouter(etat, n) {\n  \n}\n\nconst apres = ajouter(avant, 3);\nconsole.log(avant);\nconsole.log(apres);\n',
+          js: 'const avant = { chat: "Yuna", croquettes: 2 };\n\nfunction ajouter(etat, n) {\n  \n}\n\nconst apres = ajouter(avant, 3);\nconsole.log(avant);\nconsole.log(apres);\n',
           checks: [
-            { label: 'ajouter({ chat: "Biscotte", croquettes: 2 }, 3) a 5 croquettes', test: 'ajouter({ chat: "Biscotte", croquettes: 2 }, 3).croquettes === 5' },
-            { label: 'Le nouvel état garde le nom du chat', test: 'ajouter({ chat: "Minuit", croquettes: 0 }, 1).chat === "Minuit"' },
+            { label: 'ajouter({ chat: "Yuna", croquettes: 2 }, 3) a 5 croquettes', test: 'ajouter({ chat: "Yuna", croquettes: 2 }, 3).croquettes === 5' },
+            { label: 'Le nouvel état garde le nom du chat', test: 'ajouter({ chat: "Plume", croquettes: 0 }, 1).chat === "Plume"' },
             { label: 'L’ancien objet n’est pas modifié et un nouvel objet est renvoyé', test: '(() => { const e = { chat: "A", croquettes: 2 }; const r = ajouter(e, 1); return e.croquettes === 2 && r !== e && r.croquettes === 3; })()' },
           ],
           hint: 'La syntaxe « spread » copie un objet : <code>{ ...etat }</code>. Tu peux remplacer une propriété dans la foulée : <code>{ ...etat, croquettes: … }</code>.',
-          solution: { js: 'const avant = { chat: "Biscotte", croquettes: 2 };\n\nfunction ajouter(etat, n) {\n  return { ...etat, croquettes: etat.croquettes + n };\n}\n\nconst apres = ajouter(avant, 3);\nconsole.log(avant);\nconsole.log(apres);\n' },
+          solution: { js: 'const avant = { chat: "Yuna", croquettes: 2 };\n\nfunction ajouter(etat, n) {\n  return { ...etat, croquettes: etat.croquettes + n };\n}\n\nconst apres = ajouter(avant, 3);\nconsole.log(avant);\nconsole.log(apres);\n' },
           success: 'C’est exactement ce qu’on écrit dans un <code>setState</code> React : un nouvel objet, l’ancien intact.' },
       ],
     },
@@ -495,7 +495,7 @@ PB.chapter({
         { t: 'fill', q: 'Quelle méthode jQuery sert à écouter un événement, comme un clic ? (son nom seulement)', answer: ['on', '.on', 'on()', '.on()'], placeholder: 'Nom de la méthode', explain: '<code>$(".btn").on("click", …)</code>. En JavaScript natif : <code>addEventListener</code>.' },
         { t: 'ex', kind: 'dom', id: 'fw-dejquery', title: 'Libérer le code de jQuery',
           task: 'Le site n’a plus jQuery, mais ce vieux code traîne en commentaire. Réécris-le en JavaScript moderne : au clic sur le bouton, le message apparaît, le bouton reçoit la classe <code>actif</code> et affiche « Dans tes favoris ».',
-          html: '<button class="btn-favori">Ajouter aux favoris</button>\n<p class="message" hidden>Biscotte est dans tes favoris !</p>',
+          html: '<button class="btn-favori">Ajouter aux favoris</button>\n<p class="message" hidden>Yuna est dans tes favoris !</p>',
           css: '.btn-favori { font: inherit; padding: 10px 16px; border-radius: 99px; border: 2px solid #2a1a33; background: #fff; cursor: pointer; }\n.btn-favori.actif { background: #ff8fab; }\n.message { font-family: sans-serif; color: #2a1a33; }',
           js: '// Vieux code jQuery :\n// $(".btn-favori").on("click", function () {\n//   $(".message").show();\n//   $(this).addClass("actif").text("Dans tes favoris");\n// });\n\n// Ta version en JavaScript moderne :\n',
           checks: [
@@ -535,8 +535,8 @@ PB.chapter({
         { t: 'h', text: 'De Figma au code : la grande correspondance' },
         { t: 'table', head: ['Dans Figma', 'Dans le code', 'Exemple'], rows: [
           ['Composant principal', 'La définition du composant (une fonction ou une classe)', C('function CarteChat(props) { … }')],
-          ['Instance', 'Une utilisation du composant', C('<CarteChat nom="Biscotte" />')],
-          ['Propriété texte', 'Une [[props|prop]] de type texte', C('nom="Biscotte"')],
+          ['Instance', 'Une utilisation du composant', C('<CarteChat nom="Yuna" />')],
+          ['Propriété texte', 'Une [[props|prop]] de type texte', C('nom="Yuna"')],
           ['Propriété booléenne', 'Une prop booléenne', C('nouveau={true}') + ' ou juste ' + C('nouveau')],
           ['Propriété de variante', 'Une prop avec une liste fermée de valeurs', C('variante="urgent"')],
           ['Échange d’instance', 'Une prop qui reçoit un composant, ou les « enfants » (children, slot)', C('<Bouton icone={<Coeur />} />')],
@@ -555,19 +555,19 @@ PB.chapter({
         { t: 'dev', html: '<ul><li>« C’est un <b>composant réutilisable</b> » = on le code une fois, on s’en sert partout.</li><li>« Il faut <b>passer une prop</b> » / « ajoute une prop <code>disabled</code> » = donner un réglage au composant.</li><li>« On peut <b>ajouter une variante</b> ? » = modifier le composant lui-même, pas juste une instance : ça touche tous les écrans qui l’utilisent.</li><li>« Ce composant a <b>trop de props</b> » = il fait trop de choses, il faudrait le découper.</li><li>« C’est géré dans le <b>state du parent</b> » = la donnée est gardée par le composant qui l’englobe.</li></ul>' },
         { t: 'quiz', q: 'Dans Figma, ton composant Bouton a une propriété « Taille » : Small, Medium, Large. Dans le code, ça devient le plus souvent…', choices: ['Trois composants séparés, sans lien', 'Une prop, par exemple taille="m"', 'Un état qui change au clic', 'Une table dans la base de données'], answer: 1, explain: 'Une propriété de variante devient une prop avec une liste fermée de valeurs. Le parent choisit : <code>&lt;Bouton taille="l" /&gt;</code>.' },
         { t: 'quiz', q: 'Lesquelles sont plutôt de l’<b>état</b> (et pas des props) ?', choices: ['Le texte tapé dans un champ de recherche', 'La couleur de la variante « danger » d’un bouton', 'Le fait qu’un menu déroulant soit ouvert', 'Le nom du chat affiché sur sa carte'], answer: [0, 2], explain: 'Ce qui change avec les interactions de l’utilisateur (texte tapé, menu ouvert) est de l’état. La variante et le nom sont choisis par le parent : ce sont des props.' },
-        { t: 'fill', q: 'En React, comment appelle-t-on les « réglages » passés à un composant, comme <code>nom="Biscotte"</code> ?', answer: ['props', 'prop', 'les props', 'properties', 'propriétés'], mono: false, placeholder: 'Un mot', explain: 'Les <b>props</b> (abréviation de <i>properties</i>). En Angular, on parle d’<i>inputs</i>.' },
+        { t: 'fill', q: 'En React, comment appelle-t-on les « réglages » passés à un composant, comme <code>nom="Yuna"</code> ?', answer: ['props', 'prop', 'les props', 'properties', 'propriétés'], mono: false, placeholder: 'Un mot', explain: 'Les <b>props</b> (abréviation de <i>properties</i>). En Angular, on parle d’<i>inputs</i>.' },
         { t: 'h', text: 'À toi : des composants… en fonctions' },
         { t: 'p', html: 'Un composant React est, au fond, une fonction : elle reçoit des props et renvoie de l’interface. Sans framework, on peut imiter l’idée avec des fonctions qui renvoient du HTML sous forme de texte.' },
         { t: 'ex', kind: 'js', id: 'fw-carte', title: 'Ton premier « composant »',
-          task: 'Complète <code>CarteChat(props)</code> pour qu’elle renvoie exactement cette structure, avec le nom et le pelage reçus en props :<br><code>&lt;article class="carte"&gt;&lt;h3&gt;Biscotte&lt;/h3&gt;&lt;p&gt;Pelage : roux&lt;/p&gt;&lt;/article&gt;</code>',
-          js: '// Un « composant » = une fonction qui reçoit des props\n// et renvoie de l\'interface (ici, une chaîne HTML).\nfunction CarteChat(props) {\n  return "";\n}\n\nconsole.log(CarteChat({ nom: "Biscotte", pelage: "roux" }));\nconsole.log(CarteChat({ nom: "Minuit", pelage: "noir" }));\n',
+          task: 'Complète <code>CarteChat(props)</code> pour qu’elle renvoie exactement cette structure, avec le nom et le pelage reçus en props :<br><code>&lt;article class="carte"&gt;&lt;h3&gt;Yuna&lt;/h3&gt;&lt;p&gt;Pelage : écaille&lt;/p&gt;&lt;/article&gt;</code>',
+          js: '// Un « composant » = une fonction qui reçoit des props\n// et renvoie de l\'interface (ici, une chaîne HTML).\nfunction CarteChat(props) {\n  return "";\n}\n\nconsole.log(CarteChat({ nom: "Yuna", pelage: "écaille" }));\nconsole.log(CarteChat({ nom: "Plume", pelage: "blanc" }));\n',
           checks: [
-            { label: 'La carte commence par &lt;article class="carte"&gt; et finit par &lt;/article&gt;', test: '(s => /^\\s*<article class=["\']carte["\']>/.test(s) && /<\\/article>\\s*$/.test(s))(String(CarteChat({ nom: "Minuit", pelage: "noir" })))' },
-            { label: 'Pour Minuit : &lt;h3&gt;Minuit&lt;/h3&gt;', test: '/<h3>\\s*Minuit\\s*<\\/h3>/.test(String(CarteChat({ nom: "Minuit", pelage: "noir" })))' },
-            { label: 'Pour Minuit : &lt;p&gt;Pelage : noir&lt;/p&gt;', test: '/<p>\\s*Pelage\\s*:\\s*noir\\s*<\\/p>/.test(String(CarteChat({ nom: "Minuit", pelage: "noir" })))' },
+            { label: 'La carte commence par &lt;article class="carte"&gt; et finit par &lt;/article&gt;', test: '(s => /^\\s*<article class=["\']carte["\']>/.test(s) && /<\\/article>\\s*$/.test(s))(String(CarteChat({ nom: "Plume", pelage: "blanc" })))' },
+            { label: 'Pour Plume : &lt;h3&gt;Plume&lt;/h3&gt;', test: '/<h3>\\s*Plume\\s*<\\/h3>/.test(String(CarteChat({ nom: "Plume", pelage: "blanc" })))' },
+            { label: 'Pour Plume : &lt;p&gt;Pelage : blanc&lt;/p&gt;', test: '/<p>\\s*Pelage\\s*:\\s*blanc\\s*<\\/p>/.test(String(CarteChat({ nom: "Plume", pelage: "blanc" })))' },
           ],
           hint: 'Utilise une chaîne entre accents graves (<code>`…`</code>) et glisse les props avec <code>${props.nom}</code> et <code>${props.pelage}</code>.',
-          solution: { js: '// Un « composant » = une fonction qui reçoit des props\n// et renvoie de l\'interface (ici, une chaîne HTML).\nfunction CarteChat(props) {\n  return `<article class="carte"><h3>${props.nom}</h3><p>Pelage : ${props.pelage}</p></article>`;\n}\n\nconsole.log(CarteChat({ nom: "Biscotte", pelage: "roux" }));\nconsole.log(CarteChat({ nom: "Minuit", pelage: "noir" }));\n' } },
+          solution: { js: '// Un « composant » = une fonction qui reçoit des props\n// et renvoie de l\'interface (ici, une chaîne HTML).\nfunction CarteChat(props) {\n  return `<article class="carte"><h3>${props.nom}</h3><p>Pelage : ${props.pelage}</p></article>`;\n}\n\nconsole.log(CarteChat({ nom: "Yuna", pelage: "écaille" }));\nconsole.log(CarteChat({ nom: "Plume", pelage: "blanc" }));\n' } },
         { t: 'ex', kind: 'js', id: 'fw-bouton', title: 'Une variante par défaut',
           task: 'Comme une propriété de variante Figma qui a une valeur par défaut : <code>Bouton</code> doit ajouter la classe <code>btn-</code> + variante, et utiliser <code>"secondaire"</code> quand aucune variante n’est donnée.<br>Exemple : <code>&lt;button class="btn btn-primaire"&gt;Adopter&lt;/button&gt;</code>',
           js: 'function Bouton({ label, variante }) {\n  return `<button class="btn">${label}</button>`;\n}\n\nconsole.log(Bouton({ label: "Adopter", variante: "primaire" }));\nconsole.log(Bouton({ label: "Annuler" }));\n',
@@ -580,14 +580,14 @@ PB.chapter({
           solution: { js: 'function Bouton({ label, variante = "secondaire" }) {\n  return `<button class="btn btn-${variante}">${label}</button>`;\n}\n\nconsole.log(Bouton({ label: "Adopter", variante: "primaire" }));\nconsole.log(Bouton({ label: "Annuler" }));\n' } },
         { t: 'ex', kind: 'js', id: 'fw-liste', title: 'Composer des composants',
           task: 'Une <code>ListeChats</code> contient des <code>CarteChat</code>. Complète-la : elle renvoie un <code>&lt;ul&gt;</code> qui contient une <code>CarteChat</code> par chat, collées sans virgule.',
-          js: 'function CarteChat({ nom }) {\n  return `<li class="carte">${nom}</li>`;\n}\n\n// Astuce : map transforme chaque chat en carte, join les colle.\nfunction ListeChats(chats) {\n  \n}\n\nconsole.log(ListeChats([{ nom: "Biscotte" }, { nom: "Minuit" }]));\n',
+          js: 'function CarteChat({ nom }) {\n  return `<li class="carte">${nom}</li>`;\n}\n\n// Astuce : map transforme chaque chat en carte, join les colle.\nfunction ListeChats(chats) {\n  \n}\n\nconsole.log(ListeChats([{ nom: "Yuna" }, { nom: "Plume" }]));\n',
           checks: [
             { label: 'Renvoie un &lt;ul&gt;…&lt;/ul&gt;', test: '(s => /^\\s*<ul>/.test(s) && /<\\/ul>\\s*$/.test(s))(String(ListeChats([{ nom: "A" }])))' },
-            { label: 'Trois chats → trois &lt;li class="carte"&gt;', test: '(String(ListeChats([{ nom: "Biscotte" }, { nom: "Minuit" }, { nom: "Caramel" }])).match(/<li class="carte">/g) || []).length === 3' },
+            { label: 'Trois chats → trois &lt;li class="carte"&gt;', test: '(String(ListeChats([{ nom: "Yuna" }, { nom: "Plume" }, { nom: "Ulysse" }])).match(/<li class="carte">/g) || []).length === 3' },
             { label: 'Pas de virgule entre les cartes', test: '/<\\/li>\\s*<li/.test(String(ListeChats([{ nom: "A" }, { nom: "B" }]))) && !String(ListeChats([{ nom: "A" }, { nom: "B" }])).includes(",")' },
           ],
           hint: '<code>chats.map(CarteChat)</code> donne un tableau de chaînes ; <code>.join("")</code> les colle sans séparateur. Il reste à entourer le tout de <code>"&lt;ul&gt;"</code> et <code>"&lt;/ul&gt;"</code>.',
-          solution: { js: 'function CarteChat({ nom }) {\n  return `<li class="carte">${nom}</li>`;\n}\n\nfunction ListeChats(chats) {\n  return "<ul>" + chats.map(CarteChat).join("") + "</ul>";\n}\n\nconsole.log(ListeChats([{ nom: "Biscotte" }, { nom: "Minuit" }]));\n' },
+          solution: { js: 'function CarteChat({ nom }) {\n  return `<li class="carte">${nom}</li>`;\n}\n\nfunction ListeChats(chats) {\n  return "<ul>" + chats.map(CarteChat).join("") + "</ul>";\n}\n\nconsole.log(ListeChats([{ nom: "Yuna" }, { nom: "Plume" }]));\n' },
           success: 'Des composants dans des composants : c’est exactement comme ça qu’une appli React est construite.' },
       ],
     },

@@ -5,9 +5,9 @@ const { esc } = PB;
 /* Widget : les 3 couches d'une page (HTML seul, + CSS, + JS) */
 PB.widget('layers', (el) => {
   const html = `<article class="profil">
-  <img src="biscotte.png" alt="Biscotte, chatte rousse">
-  <h2>Biscotte</h2>
-  <p>Chatte rousse, 3 ans. Aime les cartons et les leçons de CSS.</p>
+  <img src="yuna.png" alt="Yuna, chatte écaille de tortue">
+  <h2>Yuna</h2>
+  <p>Chatte écaille de tortue, 3 ans. Aime les cartons et les leçons de CSS.</p>
   <button>Caresser</button>
   <p class="ron"></p>
 </article>`;
@@ -100,7 +100,7 @@ PB.chapter({
         { t: 'p', html: 'Chaque fois que tu ouvres un site, il se passe un petit voyage entre <b>ton navigateur</b> (le [[client]]) et un ordinateur quelque part dans le monde (le [[serveur]]). Clique sur « Étape suivante » pour suivre le jeton jaune.' },
         { t: 'widget', name: 'trip' },
         { t: 'h', text: 'Les trois langages du navigateur' },
-        { t: 'p', html: 'Une fois les fichiers reçus, le navigateur assemble la page avec trois langages, chacun avec son rôle. Imagine Biscotte : le squelette, le pelage, et le caractère.' },
+        { t: 'p', html: 'Une fois les fichiers reçus, le navigateur assemble la page avec trois langages, chacun avec son rôle. Imagine Yuna : le squelette, le pelage, et le caractère.' },
         { t: 'widget', name: 'layers' },
         { t: 'cards', items: [
           { title: 'HTML', color: '#ff7a45', html: 'La <b>structure</b> et le <b>sens</b> : titres, paragraphes, images, liens, formulaires. C’est un langage de <i>balisage</i>, pas de programmation.' },

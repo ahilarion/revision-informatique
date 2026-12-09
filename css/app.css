@@ -1,6 +1,6 @@
 /* VOICE   everyday learning: calm, crafted, warm; the working parts stay quiet and precise
    IDEA    an illustrated course book: a table of contents on the home page, chapters as pages, a few handwritten margin notes
-   PICTURE Biscotte sitting on the page's floor line in front of a tangerine half-disc; live code previews in lessons
+   PICTURE Yuna and Plume sitting on the page's floor line in front of a tangerine half-disc; live code previews in lessons
    COLOUR  white paper, warm black ink, one tangerine accent; each chapter owns a small tinted tile; night = warm charcoal
    TYPE    Gabarito (display) + Figtree (text) + JetBrains Mono (code) + Caveat (handwritten notes, sparingly)
    LAYOUT  home: title left, mascot right on the floor line, then the table of contents; lesson: chapter list left, page right; phone: one column */
@@ -99,12 +99,15 @@ kbd{font-family:var(--mono);font-size:.78em;border:1px solid var(--line-strong);
 .hero .done-line b{color:var(--ink);font-weight:700}
 .bar{display:inline-block;width:120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden;flex:none}
 .bar i{display:block;height:100%;background:var(--tang);border-radius:99px}
-.hero-pic{position:relative;align-self:end;justify-self:center;width:min(100%,380px);padding-top:56px}
-.hero-pic .disc{position:absolute;left:50%;bottom:-44%;width:104%;aspect-ratio:1;border-radius:50%;background:var(--tang);transform:translateX(-50%)}
-.hero-pic .cat{position:relative;display:block;width:74%;margin:0 auto -3px}
-.hero-pic .note{position:absolute;left:-6%;top:0;margin:0;max-width:10.5em;transform:rotate(-5deg);color:var(--ink)}
-.hero-pic .note svg{position:absolute;left:62%;top:92%;width:46px;height:40px;overflow:visible}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero-txt{padding-bottom:10px}.hero-pic{width:min(72%,260px);padding-top:50px}.hero-pic .note{left:-18%;font-size:21px}}
+.hero-pic{position:relative;align-self:end;justify-self:center;width:min(100%,430px);padding-top:74px}
+.hero-pic .disc{position:absolute;left:50%;bottom:-56%;width:104%;aspect-ratio:1;border-radius:50%;background:var(--tang);transform:translateX(-50%)}
+.hero-pic .duo{position:relative;display:flex;justify-content:center;align-items:flex-end;margin-bottom:-3px}
+.hero-pic .duo .cat{display:block;width:58%;flex:none}
+.hero-pic .duo .c-yuna{position:relative;z-index:1}
+.hero-pic .duo .c-plume{margin-left:-16%}
+.hero-pic .note{position:absolute;left:-2%;top:0;margin:0;white-space:nowrap;transform:rotate(-4deg);color:var(--ink)}
+.hero-pic .note svg{position:absolute;left:38%;top:96%;width:46px;height:40px;overflow:visible}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero-txt{padding-bottom:10px}.hero-pic{width:min(88%,320px);padding-top:58px}.hero-pic .note{left:-4%;font-size:21px}}
 
 .section{padding-block:clamp(32px,5vw,64px)}
 .section>.wrap>h2{margin-bottom:10px}

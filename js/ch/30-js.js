@@ -145,15 +145,15 @@ const boxHTML = (name, kind, v, changed) => {
 const PAS = {
   bases: {
     label: 'Créer et modifier',
-    code: ['let nom = "Biscotte";', 'let age = 3;', 'const espece = "chat";', 'age = age + 1;', 'nom = "Biscotte la Grande";', 'console.log(nom, "a", age, "ans");'],
+    code: ['let nom = "Yuna";', 'let age = 3;', 'const espece = "chat";', 'age = age + 1;', 'nom = "Yuna la Grande";', 'console.log(nom, "a", age, "ans");'],
     steps: [
       { l: -1, n: 'Rien n’est encore exécuté : la mémoire est vide. Clique sur « Ligne suivante ».' },
-      { l: 0, set: { nom: ['let', 'Biscotte'] }, n: '<code>let</code> crée une boîte, lui colle l’étiquette <code>nom</code> et range dedans le texte <code>"Biscotte"</code>. Le <code>=</code> veut dire « ranger dans », pas « est égal à ».' },
+      { l: 0, set: { nom: ['let', 'Yuna'] }, n: '<code>let</code> crée une boîte, lui colle l’étiquette <code>nom</code> et range dedans le texte <code>"Yuna"</code>. Le <code>=</code> veut dire « ranger dans », pas « est égal à ».' },
       { l: 1, set: { age: ['let', 3] }, n: 'Une deuxième boîte, <code>age</code>, qui contient le <b>nombre</b> 3 (sans guillemets : ce n’est pas du texte).' },
       { l: 2, set: { espece: ['const', 'chat'] }, n: '<code>const</code> crée une boîte <b>verrouillée</b> : on pourra la lire autant qu’on veut, mais jamais remplacer son contenu.' },
       { l: 3, set: { age: ['let', 4] }, n: 'JavaScript lit d’abord la droite : il prend l’ancienne valeur (3), calcule 3 + 1, puis range 4 dans la <b>même</b> boîte. Le 3 est écrasé.' },
-      { l: 4, set: { nom: ['let', 'Biscotte la Grande'] }, n: 'On remplace le contenu de <code>nom</code>. Pas de <code>let</code> cette fois : la boîte existe déjà, on la réutilise.' },
-      { l: 5, out: 'Biscotte la Grande a 4 ans', n: '<code>console.log</code> lit les boîtes (sans les modifier) et affiche leur contenu dans la console, séparé par des espaces.' },
+      { l: 4, set: { nom: ['let', 'Yuna la Grande'] }, n: 'On remplace le contenu de <code>nom</code>. Pas de <code>let</code> cette fois : la boîte existe déjà, on la réutilise.' },
+      { l: 5, out: 'Yuna la Grande a 4 ans', n: '<code>console.log</code> lit les boîtes (sans les modifier) et affiche leur contenu dans la console, séparé par des espaces.' },
     ],
   },
   piege: {
@@ -162,7 +162,7 @@ const PAS = {
     steps: [
       { l: -1, n: 'Un exemple avec deux surprises. Avance ligne par ligne.' },
       { l: 0, set: { croquettes: ['const', 10] }, n: 'Une constante : 10 croquettes, boîte verrouillée.' },
-      { l: 1, set: { mangees: ['let', 3] }, n: 'Biscotte en a mangé 3.' },
+      { l: 1, set: { mangees: ['let', 3] }, n: 'Yuna en a mangé 3.' },
       { l: 2, set: { reste: ['let', 7] }, n: 'JavaScript calcule 10 − 3 <b>tout de suite</b> et range le résultat, 7. La boîte garde le résultat, pas la formule.' },
       { l: 3, set: { mangees: ['let', 5] }, n: '<code>mangees</code> passe à 5… mais regarde <code>reste</code> : toujours 7 ! Une variable n’est pas une cellule Excel, elle ne se recalcule pas toute seule.' },
       { l: 4, out: '7', n: 'La console affiche 7. Surprise numéro 1.' },
@@ -237,7 +237,7 @@ PB.widget('js-pasapas', (el, block) => {
     const fnName = (Object.keys(vars).find(k => vars[k][0] === 'fn')) || 'la fonction';
     q('[data-mem]').innerHTML = (boxes || (loc ? '' : '<span class="jsw-empty">(vide)</span>')) + (loc ? `<div class="jsw-scope"><b>Dans ${esc(fnName)}() — boîtes privées</b><div class="jsw-mem" style="min-height:0">${Object.keys(loc).map(k => boxHTML(k, loc[k][0], loc[k][1], chg.includes(k))).join('')}</div></div>` : '');
     q('[data-out]').innerHTML = out.map(o => `<div>› ${esc(o)}</div>`).join('') + (err ? `<div class="e">✖ ${esc(err)}</div>` : '') || '<span class="jsw-empty" style="color:#8d7a99">(rien pour l’instant)</span>';
-    q('[data-note]').innerHTML = PB.rich(st.n) + (st.err ? `<span class="tr"><b>Traduction de Biscotte :</b> ${esc(PB.friendly(st.err) || '')}</span>` : '');
+    q('[data-note]').innerHTML = PB.rich(st.n) + (st.err ? `<span class="tr"><b>Traduction de Yuna :</b> ${esc(PB.friendly(st.err) || '')}</span>` : '');
     q('[data-count]').textContent = i === 0 ? 'Pas encore commencé' : `Étape ${i} / ${demo.steps.length - 1}`;
     q('[data-prev]').disabled = i === 0;
     q('[data-next]').disabled = i === demo.steps.length - 1;
@@ -265,7 +265,7 @@ PB.widget('js-bac', (el, b) => {
     const r = await PB.runJS(ed.value, { async: b.async, mock: b.mock, wait: b.wait, onLog: d => line(d.type, d.text) });
     if (r.error) {
       line('error', r.error);
-      tr.innerHTML = `${PB.cat('think')}<div><b>Traduction de Biscotte :</b> ${esc(PB.friendly(r.error) || 'Lis le type d’erreur (avant les deux-points) et le numéro de ligne : c’est par là qu’il faut chercher.')}</div>`;
+      tr.innerHTML = `${PB.cat('think')}<div><b>Traduction de Yuna :</b> ${esc(PB.friendly(r.error) || 'Lis le type d’erreur (avant les deux-points) et le numéro de ligne : c’est par là qu’il faut chercher.')}</div>`;
       tr.classList.remove('hidden');
     } else if (!cons.children.length) cons.innerHTML = '<span class="empty">(rien n’a été affiché : il faut un console.log pour voir quelque chose)</span>';
     btn.disabled = false; busy = false;
@@ -320,13 +320,13 @@ PB.widget('js-mixeur', (el, b) => {
 });
 
 /* ---------- Widget : un tableau de chats et ses méthodes ---------- */
-const FURS = { roux: 'orange', noir: 'noir', crème: 'creme', gris: 'gris' };
+const FURS = { roux: 'orange', noir: 'noir', crème: 'creme', gris: 'gris', 'écaille': 'tortie', blanc: 'blanc', 'tigré': 'tigre', siamois: 'siamois' };
 const CATS0 = [
-  { nom: 'Biscotte', age: 3, couleur: 'roux', adopte: false },
-  { nom: 'Minuit', age: 5, couleur: 'noir', adopte: true },
-  { nom: 'Caramel', age: 1, couleur: 'crème', adopte: false },
-  { nom: 'Grisou', age: 8, couleur: 'gris', adopte: false },
-  { nom: 'Noisette', age: 2, couleur: 'roux', adopte: true },
+  { nom: 'Yuna', age: 3, couleur: 'écaille', adopte: false },
+  { nom: 'Plume', age: 5, couleur: 'blanc', adopte: true },
+  { nom: 'Ulysse', age: 1, couleur: 'siamois', adopte: false },
+  { nom: 'Grisette', age: 8, couleur: 'tigré', adopte: false },
+  { nom: 'Nougat', age: 2, couleur: 'roux', adopte: true },
 ];
 const catCard = (c, i, cls = '') => `<div class="jsw-cat ${cls}">${i !== null ? `<span class="ix">[${i}]</span>` : ''}${PB.cat('', { fur: FURS[c.couleur] || 'orange', label: c.nom })}<b>${esc(c.nom)}</b>${c.age} an${c.age > 1 ? 's' : ''}${c.adopte ? '<br><span class="ad">adopté</span>' : ''}</div>`;
 PB.widget('js-tableau', (el) => {
@@ -340,7 +340,7 @@ PB.widget('js-tableau', (el) => {
     { c: 'chats.map(c => c.nom)', run: () => ({ list: chats.map(c => c.nom) }), n: '<code>map</code> applique la petite fonction à <b>chaque</b> chat et range chaque résultat dans un <b>nouveau</b> tableau, de même longueur. Ici : chat → son nom.' },
     { c: 'chats.filter(c => !c.adopte)', run: () => ({ keep: chats.map(c => !c.adopte) }), n: '<code>filter</code> garde seulement les éléments pour lesquels la fonction répond <code>true</code>. Nouveau tableau, souvent plus court. L’original ne change pas.' },
     { c: 'chats.filter(c => c.age < 3)', run: () => ({ keep: chats.map(c => c.age < 3) }), n: 'Même méthode, autre test : les chats de moins de 3 ans.' },
-    { c: 'chats.find(c => c.nom === "Grisou")', run: () => ({ one: chats.findIndex(c => c.nom === 'Grisou'), find: true }), n: '<code>find</code> renvoie le <b>premier</b> élément qui passe le test (un seul élément, pas un tableau).' },
+    { c: 'chats.find(c => c.nom === "Grisette")', run: () => ({ one: chats.findIndex(c => c.nom === 'Grisette'), find: true }), n: '<code>find</code> renvoie le <b>premier</b> élément qui passe le test (un seul élément, pas un tableau).' },
     { c: 'chats.find(c => c.age > 10)', run: () => ({ val: undefined, none: true }), n: 'Aucun chat n’a plus de 10 ans : <code>find</code> renvoie <code>undefined</code>. Si on fait ensuite <code>.nom</code> dessus, c’est l’erreur « Cannot read properties of undefined ».' },
     { c: 'chats.forEach(c => console.log(c.nom))', run: () => ({ logs: chats.map(c => c.nom) }), n: '<code>forEach</code> exécute la fonction pour chaque élément, sans rien renvoyer (<code>undefined</code>). Sert à « faire quelque chose » avec chacun.' },
   ];
@@ -366,11 +366,11 @@ PB.widget('js-tableau', (el) => {
 
 /* ---------- Widget : du JSON à la fiche (cas limites UX) ---------- */
 const FICHES = {
-  'Exemple': { j: '{\n  "nom": "Caramel",\n  "age": 2,\n  "couleur": "crème",\n  "adopte": false,\n  "photo": "caramel.jpg",\n  "traits": ["câline", "gourmande"]\n}', n: 'Un objet JSON bien formé : clés entre guillemets doubles, valeurs texte, nombre, booléen, tableau. La fiche se remplit toute seule.' },
-  'Nom très long': { j: '{\n  "nom": "Sa Majesté Princesse Croquette de la Grande Gouttière",\n  "age": 11,\n  "couleur": "rousse",\n  "adopte": false,\n  "photo": "biscotte.png",\n  "traits": ["royale"]\n}', n: 'Les vraies données ne ressemblent jamais à la maquette. Un nom très long doit passer à la ligne sans casser la carte : c’est à prévoir dès le design.' },
+  'Exemple': { j: '{\n  "nom": "Ulysse",\n  "age": 2,\n  "couleur": "siamois",\n  "adopte": false,\n  "photo": "ulysse.jpg",\n  "traits": ["câlin", "gourmand"]\n}', n: 'Un objet JSON bien formé : clés entre guillemets doubles, valeurs texte, nombre, booléen, tableau. La fiche se remplit toute seule.' },
+  'Nom très long': { j: '{\n  "nom": "Sa Majesté Princesse Croquette de la Grande Gouttière",\n  "age": 11,\n  "couleur": "grise",\n  "adopte": false,\n  "photo": "chat.jpg",\n  "traits": ["royale"]\n}', n: 'Les vraies données ne ressemblent jamais à la maquette. Un nom très long doit passer à la ligne sans casser la carte : c’est à prévoir dès le design.' },
   'Sans photo': { j: '{\n  "nom": "Pistache",\n  "age": 1,\n  "adopte": true,\n  "traits": []\n}', n: 'Pas de <code>photo</code>, pas de <code>couleur</code>, aucun trait : la carte affiche un remplaçant au lieu d’une image cassée. Ton design doit prévoir cet état « vide ».' },
-  'Âge manquant': { j: '{\n  "nom": "Grisou",\n  "photo": "chat.jpg",\n  "adopte": false\n}', n: 'Sans gestion, on verrait « undefined ans ». Le code teste le type de <code>age</code> et affiche « Âge inconnu ».' },
-  'JSON cassé': { j: "{\n  nom: 'Minuit',\n  \"age\": 4,\n}", n: 'Trois fautes : clé sans guillemets, guillemets simples, virgule après le dernier élément. Tout est autorisé en JavaScript, mais <b>interdit en JSON</b>.' },
+  'Âge manquant': { j: '{\n  "nom": "Grisette",\n  "photo": "grisette.jpg",\n  "adopte": false\n}', n: 'Sans gestion, on verrait « undefined ans ». Le code teste le type de <code>age</code> et affiche « Âge inconnu ».' },
+  'JSON cassé': { j: "{\n  nom: 'Plume',\n  \"age\": 4,\n}", n: 'Trois fautes : clé sans guillemets, guillemets simples, virgule après le dernier élément. Tout est autorisé en JavaScript, mais <b>interdit en JSON</b>.' },
 };
 PB.widget('js-fiche', (el) => {
   const keys = Object.keys(FICHES);
@@ -386,7 +386,7 @@ PB.widget('js-fiche', (el) => {
     if (!d || typeof d !== 'object' || Array.isArray(d)) { card.innerHTML = '<div class="jsw-jerr">C’est du JSON valide, mais pas un objet <code>{ … }</code>.</div>'; return; }
     const img = PB.assets[d.photo];
     const age = typeof d.age === 'number' ? `${d.age} an${d.age >= 2 ? 's' : ''}` : 'Âge inconnu';
-    card.innerHTML = `<div class="jsw-card"><div class="ph">${img ? `<img src="${img}" alt="Photo de ${esc(d.nom || 'chat')}">` : '<span>Pas encore de photo</span>'}</div><div class="in"><h4>${esc(d.nom || 'Sans nom')}</h4><div class="meta">${esc(age)}${d.couleur ? ' · ' + esc(d.couleur) : ''}</div><span class="bd ${d.adopte ? 'ok' : ''}">${d.adopte ? 'Déjà adopté' : 'À adopter'}</span><div>${(Array.isArray(d.traits) ? d.traits : []).map(t => `<span class="tg">${esc(t)}</span>`).join('')}</div></div></div>`;
+    card.innerHTML = `<div class="jsw-card"><div class="ph">${img ? `<img src="${img}" alt="Photo : ${esc(d.nom || 'chat')}">` : '<span>Pas encore de photo</span>'}</div><div class="in"><h4>${esc(d.nom || 'Sans nom')}</h4><div class="meta">${esc(age)}${d.couleur ? ' · ' + esc(d.couleur) : ''}</div><span class="bd ${d.adopte ? 'ok' : ''}">${d.adopte ? 'Déjà adopté' : 'À adopter'}</span><div>${(Array.isArray(d.traits) ? d.traits : []).map(t => `<span class="tg">${esc(t)}</span>`).join('')}</div></div></div>`;
   };
   const ed = PB.editor(el.querySelector('[data-ed]'), { lang: 'json', value: FICHES[keys[0]].j, minLines: 9, onInput: render, label: 'Données JSON du chat' });
   const pick = k => { ed.value = FICHES[k].j; render(ed.value); note.innerHTML = FICHES[k].n; el.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); };
@@ -398,14 +398,14 @@ PB.widget('js-fiche', (el) => {
 PB.widget('js-selecteur', (el) => {
   const html = `<header><h1>Refuge des Pattes Douces</h1></header>
 <ul class="liste">
-  <li class="chat" id="biscotte">Biscotte</li>
-  <li class="chat adopte" id="minuit">Minuit</li>
-  <li class="chat" id="caramel">Caramel</li>
+  <li class="chat" id="yuna">Yuna</li>
+  <li class="chat adopte" id="plume">Plume</li>
+  <li class="chat" id="ulysse">Ulysse</li>
 </ul>
-<p class="info">3 chats attendent une famille.</p>
+<p class="info">2 chats attendent une famille.</p>
 <button class="btn-adopter">Adopter</button>`;
   const css = `.body{font-family:system-ui,sans-serif;padding:6px}h1{font-size:20px;margin:0 0 8px;color:#d9531f}.liste{padding-left:20px;margin:0 0 8px}.chat{padding:2px 4px}.adopte{text-decoration:line-through;color:#888}.info{margin:0 0 8px}button{font:inherit;padding:6px 14px;border-radius:99px;border:2px solid #2a1a33;background:#ffc847}[data-hit]{outline:3px solid #ff7a45;outline-offset:2px;background:#ffe6d9}`;
-  const presets = ['h1', '.chat', '#minuit', '.chat.adopte', 'li', 'ul li:first-child', 'button', '.chien'];
+  const presets = ['h1', '.chat', '#plume', '.chat.adopte', 'li', 'ul li:first-child', 'button', '.chien'];
   el.innerHTML = `<div class="jsw"><div class="jsw-bar jsw-hd" role="group" aria-label="Méthode"><button type="button" class="chip" aria-pressed="true" data-m="querySelector">querySelector</button><button type="button" class="chip" aria-pressed="false" data-m="querySelectorAll">querySelectorAll</button></div>
     <div class="jsw-qs"><label class="jsw-sel" style="flex:1 1 220px">Sélecteur CSS<input class="jsw-in" value=".chat" spellcheck="false" autocomplete="off" autocapitalize="off"></label></div>
     <div class="jsw-bar jsw-hd" role="group" aria-label="Exemples de sélecteurs" style="border-top:0"><span class="jsw-count">Exemples :</span>${presets.map(p => `<button type="button" class="btn small ghost" data-s="${esc(p)}"><code>${esc(p)}</code></button>`).join('')}</div>
@@ -442,7 +442,7 @@ PB.widget('js-selecteur', (el) => {
 /* ---------- Widget : journal des événements ---------- */
 PB.widget('js-evenements', (el) => {
   el.innerHTML = `<div class="jsw"><div class="jsw-two"><div class="jsw-evpage" style="position:relative" data-page>
-      <button type="button" class="btn" data-like>Caresser Biscotte</button>
+      <button type="button" class="btn" data-like>Caresser Yuna</button>
       <label>Nom de ton chat<input class="jsw-in" data-nom autocomplete="off"></label>
       <form data-f><label>Ton email<input class="jsw-in" data-mail inputmode="email" autocomplete="off"></label><button class="btn main">Envoyer</button></form>
     </div><div><div class="jsw-lab" style="padding:10px 14px 0">Événements captés (le plus récent en haut)</div><div class="console jsw-evlog" aria-live="polite" data-log><span class="empty">Clique, tape, envoie le formulaire…</span></div></div></div>
@@ -452,7 +452,7 @@ PB.widget('js-evenements', (el) => {
   const tag = n => '<' + n.tagName.toLowerCase() + '>';
   let caresses = 0;
   page.addEventListener('click', e => { if (e.target.closest('[data-page]') && e.target !== page) add('click', 'event.target = ' + tag(e.target)); });
-  el.querySelector('[data-like]').addEventListener('click', e => { caresses++; e.currentTarget.textContent = `Caresser Biscotte (${caresses})`; });
+  el.querySelector('[data-like]').addEventListener('click', e => { caresses++; e.currentTarget.textContent = `Caresser Yuna (${caresses})`; });
   page.addEventListener('input', e => add('input', `event.target.value = "${e.target.value}"`));
   page.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') add('keydown', `event.key = "${e.key}"`); });
   page.addEventListener('focusin', e => { if (e.target.tagName === 'INPUT') add('focus', tag(e.target)); });
@@ -463,7 +463,7 @@ PB.widget('js-evenements', (el) => {
     add('submit', 'pas de preventDefault : le navigateur recharge la page !');
     const ov = document.createElement('div'); ov.className = 'jsw-reload'; ov.textContent = 'La page se recharge… tout ce que tu avais tapé est perdu.';
     page.appendChild(ov);
-    setTimeout(() => { ov.remove(); page.querySelectorAll('input').forEach(i => i.value = ''); caresses = 0; el.querySelector('[data-like]').textContent = 'Caresser Biscotte'; }, 1400);
+    setTimeout(() => { ov.remove(); page.querySelectorAll('input').forEach(i => i.value = ''); caresses = 0; el.querySelector('[data-like]').textContent = 'Caresser Yuna'; }, 1400);
   });
   pd.onclick = () => { const on = pd.getAttribute('aria-pressed') !== 'true'; pd.setAttribute('aria-pressed', on); pd.textContent = 'event.preventDefault() sur submit : ' + (on ? 'activé' : 'désactivé'); };
   el.querySelector('[data-clear]').onclick = () => { log.innerHTML = '<span class="empty">Journal vidé.</span>'; };
@@ -484,7 +484,7 @@ PB.widget('js-fetch', (el) => {
   const q = s => el.querySelector(s), scr = q('[data-screen]');
   const line = (...ls) => { q('[data-code]').innerHTML = code.map((c, k) => `<div class="jsw-ln ${ls.includes(k) ? (k === 8 ? 'err' : 'cur') : ''}"><i>${k + 1}</i><span>${hlJ(c)}</span></div>`).join(''); };
   const state = (c, t) => { const s = q('[data-st]'); s.className = 'jsw-state ' + c; s.textContent = t; };
-  const list = [['Biscotte', '3 ans · rousse', 'biscotte.png'], ['Minuit', '5 ans · noir', 'minuit.jpg'], ['Caramel', '1 an · crème', 'caramel.jpg'], ['Grisou', '8 ans · gris', 'chat.jpg']];
+  const list = [['Yuna', '3 ans · écaille de tortue', 'yuna.png'], ['Plume', '5 ans · blanc', 'plume.jpg'], ['Ulysse', '1 an · siamois', 'ulysse.jpg'], ['Grisette', '8 ans · tigrée', 'grisette.jpg']];
   line();
   const go = () => {
     const my = ++tok, [, ms] = NETS[net];
@@ -518,8 +518,8 @@ const PROMISE_IMG = `<div class="jsw-promise" role="img" aria-label="Une promess
 <div class="ends"><div class="st" style="background:#c9f3e4"><b class="pt">Tenue</b><code>fulfilled</code><br>Ça bipe : ta commande est prête, tu récupères la <b>valeur</b> (les données).</div>
 <div class="st" style="background:#ffd3df"><b class="pt">Rompue</b><code>rejected</code><br>Ça bipe en rouge : problème en cuisine. Tu récupères une <b>erreur</b>.</div></div></div>`;
 
-const API = 'https://api.refuge-biscotte.test';
-const CHATS_API = [{ id: 1, nom: 'Biscotte', age: 3 }, { id: 2, nom: 'Minuit', age: 5 }, { id: 3, nom: 'Caramel', age: 1 }];
+const API = 'https://api.refuge-yuna.test';
+const CHATS_API = [{ id: 1, nom: 'Yuna', age: 3 }, { id: 2, nom: 'Plume', age: 5 }, { id: 3, nom: 'Ulysse', age: 1 }];
 
 PB.chapter({
   id: 'js', order: 30, glyph: 'JS', color: '#ffc847',
@@ -532,7 +532,7 @@ PB.chapter({
       id: 'js-programmer', title: 'Programmer, c’est quoi ?', minutes: 10,
       summary: 'Des instructions exécutées dans l’ordre, la console pour voir ce qui se passe, et des erreurs qui ne mordent pas.',
       blocks: [
-        { t: 'p', html: 'Un programme, c’est une <b>liste d’instructions</b> qu’un ordinateur exécute <b>une par une, de haut en bas</b>. Comme une recette : « ouvrir le sachet », puis « remplir la gamelle », puis « appeler Biscotte ». Si tu inverses deux lignes, le résultat change.' },
+        { t: 'p', html: 'Un programme, c’est une <b>liste d’instructions</b> qu’un ordinateur exécute <b>une par une, de haut en bas</b>. Comme une recette : « ouvrir le sachet », puis « remplir la gamelle », puis « appeler Yuna ». Si tu inverses deux lignes, le résultat change.' },
         { t: 'p', html: 'L’ordinateur est très rapide mais <b>parfaitement littéral</b> : il fait exactement ce qui est écrit, pas ce que tu voulais dire. Une majuscule en trop, un guillemet oublié, et il s’arrête. Ce n’est pas toi qui es nulle, c’est lui qui est pointilleux.' },
         { t: 'h', text: 'La console : la fenêtre sur ton programme' },
         { t: 'p', html: 'Le JavaScript qui tourne dans une page est invisible. Pour voir ce qu’il fait, on lui demande d’écrire dans la [[console]] avec <code>console.log(…)</code>. C’est l’outil n°1 des devs, du premier jour à la retraite.' },
@@ -540,7 +540,7 @@ PB.chapter({
 console.log(2 + 3);           // affiche le résultat d'un calcul : 5
 console.log("Total :", 2 + 3); // plusieurs choses, séparées par des virgules` },
         { t: 'p', html: 'Chaque instruction se termine par un point-virgule <code>;</code>, comme un point à la fin d’une phrase. JavaScript le tolère souvent quand on l’oublie, mais la plupart des équipes le mettent. Essaie : modifie le code puis clique sur <b>Exécuter</b> (ou <kbd>Ctrl</kbd> + <kbd>Entrée</kbd>).' },
-        { t: 'widget', name: 'js-bac', code: `console.log("Miaou !");\nconsole.log(2 + 3);\nconsole.log("Biscotte a", 3, "ans");` },
+        { t: 'widget', name: 'js-bac', code: `console.log("Miaou !");\nconsole.log(2 + 3);\nconsole.log("Yuna a", 3, "ans");` },
         { t: 'tip', html: 'Dans un vrai navigateur, la console est dans les outils de développement : <kbd>F12</kbd> (ou <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd> sur Mac), onglet « Console ». Ouvre-la sur n’importe quel site : tu y verras parfois des messages laissés par les devs… et des erreurs.' },
         { t: 'h', text: 'Les commentaires : des notes pour les humains' },
         { t: 'p', html: 'Tout ce qui suit <code>//</code> sur une ligne est ignoré par l’ordinateur. Pour plusieurs lignes, on encadre avec <code>/* … */</code>. Les commentaires expliquent le <i>pourquoi</i> du code, ou désactivent une ligne le temps d’un test.' },
@@ -555,19 +555,19 @@ console.log("Promo croquettes !"); */` },
         { t: 'table', head: ['Type d’erreur', 'Ce que ça veut dire', 'Exemple'], rows: [
           ['<code>SyntaxError</code>', 'La « grammaire » est cassée : guillemet, parenthèse ou accolade oubliée. Le code ne démarre même pas.', '<code>console.log("Miaou);</code>'],
           ['<code>ReferenceError</code><br><small>x is not defined</small>', 'Ce nom n’existe pas : faute de frappe, majuscule, ou variable jamais créée.', '<code>consol.log("Hey");</code>'],
-          ['<code>TypeError</code><br><small>x is not a function</small>', 'On utilise une valeur d’une façon impossible, par exemple « appeler » quelque chose qui n’est pas une fonction.', '<code>"Biscotte"();</code>'],
+          ['<code>TypeError</code><br><small>x is not a function</small>', 'On utilise une valeur d’une façon impossible, par exemple « appeler » quelque chose qui n’est pas une fonction.', '<code>"Yuna"();</code>'],
           ['<code>TypeError</code><br><small>Cannot read properties of undefined</small>', 'On cherche une information sur « rien » (une valeur vide).', '<code>chat.nom</code> alors que <code>chat</code> est vide'],
         ], caption: 'Méthode : 1) lis le type, 2) va à la ligne indiquée, 3) corrige une erreur à la fois, 4) relance.' },
         { t: 'dev', html: '<ul><li>« <b>Ça plante</b> » / « <b>ça crashe</b> » : le programme s’arrête sur une erreur.</li><li>« <b>Mets un log</b> » : ajoute un <code>console.log</code> pour voir une valeur.</li><li>« <b>La stack trace</b> » : la liste des lignes par lesquelles le programme est passé avant l’erreur. On la colle dans le ticket de bug.</li><li>« <b>Le debugger</b> » : un outil du navigateur qui met le code en pause ligne par ligne. On le déclenche avec un point d’arrêt (<i>breakpoint</i>) ou le mot-clé <code>debugger;</code>.</li></ul>Quand tu signales un bug : capture d’écran + étapes pour le reproduire + l’erreur de la console. Les devs t’adoreront.' },
         { t: 'quiz', q: 'Que va afficher ce code ?<br><code>console.log("A");</code><br><code>console.log("B")</code><br><code>console.lg("C");</code><br><code>console.log("D");</code>', choices: ['A, B, C, D', 'A, B, puis une erreur', 'Seulement une erreur', 'A, B, D'], answer: 1, explain: 'Le code s’exécute de haut en bas : A et B s’affichent (le point-virgule oublié après B est toléré). À la ligne 3, <code>console.lg</code> n’existe pas : <code>TypeError: console.lg is not a function</code>, et tout s’arrête. D n’est jamais affiché.' },
-        { t: 'ex', kind: 'js', title: 'Tes premières lignes', task: 'Affiche dans la console le texte <code>Bonjour Biscotte</code>, puis, sur une autre ligne, le résultat de <code>7 * 6</code> (l’étoile veut dire « multiplié par »). Laisse JavaScript faire le calcul : n’écris pas le résultat toi-même !',
+        { t: 'ex', kind: 'js', title: 'Tes premières lignes', task: 'Affiche dans la console le texte <code>Bonjour Yuna</code>, puis, sur une autre ligne, le résultat de <code>7 * 6</code> (l’étoile veut dire « multiplié par »). Laisse JavaScript faire le calcul : n’écris pas le résultat toi-même !',
           js: '// Écris tes deux lignes sous ce commentaire\n',
           checks: [
-            { label: 'La console affiche « Bonjour Biscotte »', test: '__logs.some(l => /^bonjour,? biscotte ?[!.]?$/i.test(l.trim()))' },
+            { label: 'La console affiche « Bonjour Yuna »', test: '__logs.some(l => /^bonjour,? yuna ?[!.]?$/i.test(l.trim()))' },
             { label: 'La console affiche le résultat du calcul : 42', test: '__logs.some(l => /(^|[^\\d.])42$/.test(l.trim()))' },
           ],
           hint: 'Le texte va entre guillemets : <code>console.log("…");</code>. Le calcul, lui, s’écrit <b>sans</b> guillemets, sinon c’est juste du texte.',
-          solution: { js: '// Écris tes deux lignes sous ce commentaire\nconsole.log("Bonjour Biscotte");\nconsole.log(7 * 6);' } },
+          solution: { js: '// Écris tes deux lignes sous ce commentaire\nconsole.log("Bonjour Yuna");\nconsole.log(7 * 6);' } },
         { t: 'ex', kind: 'js', title: 'Répare le code', task: 'Ce code contient <b>deux erreurs</b>. Exécute-le, lis le message rouge, corrige, relance. Recommence jusqu’à ce que « Miaou » et « Ronron » s’affichent.',
           js: '// Deux erreurs se cachent ici.\nconsol.log("Miaou");\nconsole.log("Ronron);\n',
           checks: [
@@ -578,13 +578,13 @@ console.log("Promo croquettes !"); */` },
           solution: { js: '// Deux erreurs se cachent ici.\nconsole.log("Miaou");\nconsole.log("Ronron");\n' },
           success: 'Tu as remarqué ? La SyntaxError arrive en premier : JavaScript relit tout le code avant de démarrer.' },
         { t: 'ex', kind: 'js', title: 'Dans le bon ordre', task: 'Les étapes du repas s’affichent dans le désordre. Déplace les lignes (couper-coller) pour qu’elles s’affichent dans l’ordre 1, 2, 3. Ajoute aussi un commentaire au-dessus, pour le plaisir.',
-          js: 'console.log("3. Appeler Biscotte");\nconsole.log("1. Ouvrir le sachet");\nconsole.log("2. Remplir la gamelle");\n',
+          js: 'console.log("3. Appeler Yuna");\nconsole.log("1. Ouvrir le sachet");\nconsole.log("2. Remplir la gamelle");\n',
           checks: [
             { label: '« 1. Ouvrir le sachet » s’affiche en premier', test: '__logs[0] === "1. Ouvrir le sachet"' },
-            { label: 'Les trois étapes s’affichent dans l’ordre 1, 2, 3', test: '__logs.join("|") === "1. Ouvrir le sachet|2. Remplir la gamelle|3. Appeler Biscotte"' },
+            { label: 'Les trois étapes s’affichent dans l’ordre 1, 2, 3', test: '__logs.join("|") === "1. Ouvrir le sachet|2. Remplir la gamelle|3. Appeler Yuna"' },
           ],
           hint: 'Sélectionne une ligne entière, <kbd>Ctrl</kbd> + <kbd>X</kbd>, place le curseur, <kbd>Ctrl</kbd> + <kbd>V</kbd>.',
-          solution: { js: '// Le repas de Biscotte, étape par étape\nconsole.log("1. Ouvrir le sachet");\nconsole.log("2. Remplir la gamelle");\nconsole.log("3. Appeler Biscotte");\n' } },
+          solution: { js: '// Le repas de Yuna, étape par étape\nconsole.log("1. Ouvrir le sachet");\nconsole.log("2. Remplir la gamelle");\nconsole.log("3. Appeler Yuna");\n' } },
       ],
     },
 
@@ -601,7 +601,7 @@ console.log("Promo croquettes !"); */` },
 croquettes = 7;           // réaffecter (sans let : la boîte existe déjà)
 croquettes = croquettes - 2; // lire l'ancienne valeur, calculer, ranger : 5
 
-const nom = "Biscotte";   // constante : impossible de la réaffecter` },
+const nom = "Yuna";       // constante : impossible de la réaffecter` },
         { t: 'cards', items: [
           { title: 'const', color: '#ffc847', html: 'La boîte est verrouillée après la première valeur. <b>C’est le choix par défaut</b> : la plupart des valeurs ne changent pas, et ça évite les accidents.' },
           { title: 'let', color: '#3fd8b0', html: 'Pour une valeur qui <b>va changer</b> : un compteur, un total, un état (ouvert/fermé). Si tu hésites : <code>const</code>, et passe à <code>let</code> si JavaScript râle.' },
@@ -620,34 +620,34 @@ const nom = "Biscotte";   // constante : impossible de la réaffecter` },
         ], caption: 'Les accents sont techniquement autorisés (<code>prénom</code>), mais les équipes les évitent, comme les noms en franglais mélangé. Beaucoup d’entreprises codent tout en anglais : <code>catName</code>, <code>isAdopted</code>.' },
         { t: 'dev', html: '<ul><li>« <b>Déclarer</b> une variable » : la créer avec <code>let</code> ou <code>const</code>.</li><li>« <b>Assigner</b> / <b>affecter</b> » : mettre une valeur dedans avec <code>=</code>.</li><li>« <b>Initialiser</b> » : lui donner sa toute première valeur.</li><li>« <b>C’est en dur</b> » (<i>hardcodé</i>) : une valeur écrite directement dans le code au lieu de venir de données. Ex. : « le nom du chat est en dur dans la maquette ».</li></ul>' },
         { t: 'quiz', q: 'Après ces lignes, que vaut <code>b</code> ?<br><code>let a = 2;</code><br><code>let b = a * 10;</code><br><code>a = 5;</code>', choices: ['20', '50', '2', 'Une erreur'], answer: 0, explain: '<code>b</code> a été calculé une fois, quand <code>a</code> valait 2 : 2 × 10 = 20. Changer <code>a</code> ensuite ne recalcule pas <code>b</code>. Une variable garde un résultat, pas une formule.' },
-        { t: 'ex', kind: 'js', title: 'La fiche d’identité', task: 'Crée une <b>constante</b> <code>nom</code> qui contient le texte <code>"Biscotte"</code>, puis une variable <code>age</code> (avec <code>let</code>, elle va vieillir) qui contient le nombre <code>3</code>. Affiche les deux avec <code>console.log</code>.',
+        { t: 'ex', kind: 'js', title: 'La fiche d’identité', task: 'Crée une <b>constante</b> <code>nom</code> qui contient le texte <code>"Yuna"</code>, puis une variable <code>age</code> (avec <code>let</code>, elle va vieillir) qui contient le nombre <code>3</code>. Affiche les deux avec <code>console.log</code>.',
           js: '// 1. La constante nom\n\n// 2. La variable age\n\n// 3. Affiche-les\n',
           checks: [
-            { label: '<code>nom</code> contient le texte <code>"Biscotte"</code>', test: 'nom === "Biscotte"' },
+            { label: '<code>nom</code> contient le texte <code>"Yuna"</code>', test: 'nom === "Yuna"' },
             { label: '<code>age</code> contient le nombre <code>3</code> (sans guillemets)', test: 'age === 3' },
-            { label: 'La console affiche le nom et l’âge', test: '__logs.some(l => l.includes("Biscotte")) && __logs.some(l => /\\b3\\b/.test(l))' },
+            { label: 'La console affiche le nom et l’âge', test: '__logs.some(l => l.includes("Yuna")) && __logs.some(l => /\\b3\\b/.test(l))' },
             { label: '<code>nom</code> est bien une constante (<code>const</code>)', test: '(() => { try { nom = "Autre"; return false; } catch (e) { return true; } })()' },
           ],
           hint: 'Forme : <code>const nom = "…";</code> et <code>let age = …;</code>. Puis <code>console.log(nom, age);</code>.',
-          solution: { js: '// 1. La constante nom\nconst nom = "Biscotte";\n// 2. La variable age\nlet age = 3;\n// 3. Affiche-les\nconsole.log(nom, age);\n' } },
+          solution: { js: '// 1. La constante nom\nconst nom = "Yuna";\n// 2. La variable age\nlet age = 3;\n// 3. Affiche-les\nconsole.log(nom, age);\n' } },
         { t: 'ex', kind: 'js', title: 'Le compteur de croquettes', task: 'Exécute ce code : il plante. Lis l’erreur (et sa traduction), puis corrige <b>un seul mot</b> pour que le compteur fonctionne et affiche 12.',
-          js: 'const croquettes = 10;\n// Biscotte en mange 3 :\ncroquettes = croquettes - 3;\n// On en rajoute 5 :\ncroquettes = croquettes + 5;\nconsole.log(croquettes);\n',
+          js: 'const croquettes = 10;\n// Yuna en mange 3 :\ncroquettes = croquettes - 3;\n// On en rajoute 5 :\ncroquettes = croquettes + 5;\nconsole.log(croquettes);\n',
           checks: [
             { label: 'croquettes vaut 12 à la fin', test: 'croquettes === 12' },
             { label: 'La console affiche 12', test: '__logs.includes("12")' },
           ],
           hint: '« Assignment to constant variable » : une <code>const</code> ne peut pas changer. Quel mot-clé permet de changer la valeur ?',
-          solution: { js: 'let croquettes = 10;\n// Biscotte en mange 3 :\ncroquettes = croquettes - 3;\n// On en rajoute 5 :\ncroquettes = croquettes + 5;\nconsole.log(croquettes);\n' } },
+          solution: { js: 'let croquettes = 10;\n// Yuna en mange 3 :\ncroquettes = croquettes - 3;\n// On en rajoute 5 :\ncroquettes = croquettes + 5;\nconsole.log(croquettes);\n' } },
         { t: 'ex', kind: 'js', title: 'Des noms en camelCase', task: 'Aucun de ces noms n’est valide. Renomme-les (partout !) en <code>nombreChats</code>, <code>nomDuChat</code> et <code>couleurDuPelage</code>.',
-          js: 'let 2chats = 2;\nlet nom-du-chat = "Minuit";\nlet couleur du pelage = "noir";\nconsole.log(nom-du-chat, 2chats, couleur du pelage);\n',
+          js: 'let 2chats = 2;\nlet nom-du-chat = "Plume";\nlet couleur du pelage = "blanc";\nconsole.log(nom-du-chat, 2chats, couleur du pelage);\n',
           checks: [
             { label: 'nombreChats vaut 2', test: 'nombreChats === 2' },
-            { label: '<code>nomDuChat</code> vaut <code>"Minuit"</code>', test: 'nomDuChat === "Minuit"' },
-            { label: '<code>couleurDuPelage</code> vaut <code>"noir"</code>', test: 'couleurDuPelage === "noir"' },
-            { label: 'La console affiche « Minuit 2 noir »', test: '__logs.includes("Minuit 2 noir")' },
+            { label: '<code>nomDuChat</code> vaut <code>"Plume"</code>', test: 'nomDuChat === "Plume"' },
+            { label: '<code>couleurDuPelage</code> vaut <code>"blanc"</code>', test: 'couleurDuPelage === "blanc"' },
+            { label: 'La console affiche « Plume 2 blanc »', test: '__logs.includes("Plume 2 blanc")' },
           ],
           hint: 'N’oublie pas la dernière ligne : elle utilise aussi les trois noms.',
-          solution: { js: 'let nombreChats = 2;\nlet nomDuChat = "Minuit";\nlet couleurDuPelage = "noir";\nconsole.log(nomDuChat, nombreChats, couleurDuPelage);\n' } },
+          solution: { js: 'let nombreChats = 2;\nlet nomDuChat = "Plume";\nlet couleurDuPelage = "blanc";\nconsole.log(nomDuChat, nombreChats, couleurDuPelage);\n' } },
       ],
     },
 
@@ -658,14 +658,14 @@ const nom = "Biscotte";   // constante : impossible de la réaffecter` },
       blocks: [
         { t: 'p', html: 'Toutes les valeurs ne sont pas de la même famille. JavaScript en a quelques-unes de base, qu’on appelle des [[type|types]]. Les cinq à connaître :' },
         { t: 'table', head: ['Type', 'Exemples', 'Sert à…'], rows: [
-          ['<b>string</b> (chaîne de caractères)', '<code>"Biscotte"</code>, <code>\'miaou\'</code>, <code>"42"</code>', 'Tout texte. Toujours entre guillemets (doubles, simples ou accents graves).'],
+          ['<b>string</b> (chaîne de caractères)', '<code>"Yuna"</code>, <code>\'miaou\'</code>, <code>"42"</code>', 'Tout texte. Toujours entre guillemets (doubles, simples ou accents graves).'],
           ['<b>number</b> (nombre)', '<code>3</code>, <code>-12</code>, <code>4.5</code>', 'Les calculs. Virgule = point en code : <code>4.5</code>.'],
           ['<b>boolean</b> (booléen)', '<code>true</code>, <code>false</code>', 'Vrai ou faux : adopté ? connecté ? case cochée ?'],
           ['<b>undefined</b>', '<code>undefined</code>', '« Pas encore de valeur » : une boîte créée mais jamais remplie.'],
           ['<b>null</b>', '<code>null</code>', '« Vide, exprès » : on dit clairement qu’il n’y a rien (pas de photo, par exemple).'],
         ], caption: 'Il existe aussi les objets et les tableaux (leçons 8 et 9), qui regroupent plusieurs valeurs.' },
         { t: 'p', html: 'Le mot-clé <code>typeof</code> donne le type d’une valeur :' },
-        { t: 'code', lang: 'js', code: `console.log(typeof "Biscotte"); // "string"
+        { t: 'code', lang: 'js', code: `console.log(typeof "Yuna");     // "string"
 console.log(typeof 3);          // "number"
 console.log(typeof "3");        // "string" : des guillemets = du texte !
 console.log(typeof true);       // "boolean"
@@ -674,8 +674,8 @@ console.log(photo);             // undefined` },
         { t: 'h', text: 'Assembler du texte' },
         { t: 'p', html: 'Pour fabriquer une phrase avec des variables, il y a deux façons. L’ancienne, la <b>concaténation</b> avec <code>+</code>. La moderne, le [[template literal]] : un texte entre <b>accents graves</b> <code>`…`</code> (backticks), dans lequel on glisse des variables avec <code>${…}</code>.' },
         { t: 'tabs', items: [
-          { label: 'Template literal', lang: 'js', code: 'const nom = "Caramel";\nconst age = 2;\nconst phrase = `${nom} a ${age} ans`;\nconsole.log(phrase); // Caramel a 2 ans', note: 'Plus lisible, les espaces sont là où on les voit. C’est ce qu’on écrit aujourd’hui.' },
-          { label: 'Concaténation', lang: 'js', code: 'const nom = "Caramel";\nconst age = 2;\nconst phrase = nom + " a " + age + " ans";\nconsole.log(phrase); // Caramel a 2 ans', note: 'Il faut penser aux espaces dans les morceaux de texte. Un oubli et on obtient « Caramel a2ans ».' },
+          { label: 'Template literal', lang: 'js', code: 'const nom = "Ulysse";\nconst age = 2;\nconst phrase = `${nom} a ${age} ans`;\nconsole.log(phrase); // Ulysse a 2 ans', note: 'Plus lisible, les espaces sont là où on les voit. C’est ce qu’on écrit aujourd’hui.' },
+          { label: 'Concaténation', lang: 'js', code: 'const nom = "Ulysse";\nconst age = 2;\nconst phrase = nom + " a " + age + " ans";\nconsole.log(phrase); // Ulysse a 2 ans', note: 'Il faut penser aux espaces dans les morceaux de texte. Un oubli et on obtient « Ulysse a2ans ».' },
         ] },
         { t: 'tip', html: 'L’accent grave sur un clavier français : <kbd>AltGr</kbd> + <kbd>7</kbd> puis <kbd>Espace</kbd> sur Windows ; sur Mac, la touche <kbd>`</kbd> à gauche de <kbd>Entrée</kbd>, puis <kbd>Espace</kbd>.' },
         { t: 'h', text: 'Le grand mixeur à surprises' },
@@ -694,25 +694,25 @@ console.log(photo);             // undefined` },
           ],
           hint: '<code>Number(…)</code> transforme un texte en nombre. Où faut-il l’utiliser ?',
           solution: { js: '// La valeur d\'un champ de formulaire est TOUJOURS du texte :\nconst croquettesMatin = "5";\nconst croquettesSoir = 3;\nconst total = Number(croquettesMatin) + croquettesSoir;\nconsole.log("Total du jour :", total);\n' } },
-        { t: 'ex', kind: 'js', title: 'Une phrase avec ${}', task: 'La phrase s’affiche « Caramel a 2ans » (espace manquant). Réécris la ligne 3 avec un <b>template literal</b> (accents graves et <code>${…}</code>) pour obtenir exactement <code>Caramel a 2 ans</code>, puis affiche <code>phrase</code>.',
-          js: 'const nom = "Caramel";\nconst age = 2;\nconst phrase = nom + " a " + age + "ans";\n',
+        { t: 'ex', kind: 'js', title: 'Une phrase avec ${}', task: 'La phrase s’affiche « Ulysse a 2ans » (espace manquant). Réécris la ligne 3 avec un <b>template literal</b> (accents graves et <code>${…}</code>) pour obtenir exactement <code>Ulysse a 2 ans</code>, puis affiche <code>phrase</code>.',
+          js: 'const nom = "Ulysse";\nconst age = 2;\nconst phrase = nom + " a " + age + "ans";\n',
           checks: [
-            { label: 'phrase vaut « Caramel a 2 ans »', test: 'phrase === "Caramel a 2 ans"' },
-            { label: 'La console affiche la phrase', test: '__logs.includes("Caramel a 2 ans")' },
+            { label: 'phrase vaut « Ulysse a 2 ans »', test: 'phrase === "Ulysse a 2 ans"' },
+            { label: 'La console affiche la phrase', test: '__logs.includes("Ulysse a 2 ans")' },
           ],
           hint: 'Forme : <code>`${nom} a …`</code>. Tout ce qui est entre les accents graves est du texte, sauf ce qui est dans <code>${ }</code>.',
-          solution: { js: 'const nom = "Caramel";\nconst age = 2;\nconst phrase = `${nom} a ${age} ans`;\nconsole.log(phrase);\n' } },
-        { t: 'ex', kind: 'js', title: 'Un de chaque', task: 'Crée quatre constantes pour la fiche de Minuit : <code>prenom</code> (le texte <code>"Minuit"</code>), <code>poids</code> (le nombre 4.2), <code>vaccine</code> (vrai) et <code>puce</code> (vide exprès : il n’est pas encore pucé). Puis affiche <code>typeof prenom</code>.',
+          solution: { js: 'const nom = "Ulysse";\nconst age = 2;\nconst phrase = `${nom} a ${age} ans`;\nconsole.log(phrase);\n' } },
+        { t: 'ex', kind: 'js', title: 'Un de chaque', task: 'Crée quatre constantes pour la fiche de Plume : <code>prenom</code> (le texte <code>"Plume"</code>), <code>poids</code> (le nombre 4.2), <code>vaccine</code> (vrai) et <code>puce</code> (vide exprès : il n’est pas encore pucé). Puis affiche <code>typeof prenom</code>.',
           js: '// Tes quatre constantes ici\n\n',
           checks: [
-            { label: 'prenom est un texte (string)', test: 'typeof prenom === "string" && prenom === "Minuit"' },
+            { label: 'prenom est un texte (string)', test: 'typeof prenom === "string" && prenom === "Plume"' },
             { label: 'poids est le nombre 4.2', test: 'poids === 4.2' },
             { label: 'vaccine est le booléen true', test: 'vaccine === true' },
             { label: 'puce vaut null', test: 'puce === null' },
             { label: 'La console affiche « string »', test: '__logs.some(l => /\\bstring\\b/.test(l))' },
           ],
           hint: 'Un nombre à virgule s’écrit avec un point. <code>true</code> et <code>null</code> s’écrivent sans guillemets.',
-          solution: { js: 'const prenom = "Minuit";\nconst poids = 4.2;\nconst vaccine = true;\nconst puce = null;\nconsole.log(typeof prenom);\n' } },
+          solution: { js: 'const prenom = "Plume";\nconst poids = 4.2;\nconst vaccine = true;\nconst puce = null;\nconsole.log(typeof prenom);\n' } },
       ],
     },
 
@@ -799,7 +799,7 @@ console.log(pseudo || "Anonyme");     // "Anonyme" : valeur par défaut` },
         { t: 'widget', name: 'js-pasapas', demo: 'condition' },
         { t: 'h', text: 'Plusieurs cas : else if' },
         { t: 'p', html: 'On enchaîne autant de <code>else if</code> qu’on veut. JavaScript teste les conditions <b>dans l’ordre</b> et s’arrête à la <b>première vraie</b>. L’ordre compte donc !' },
-        { t: 'code', lang: 'js', title: 'Exemple UX : le message sous un champ email', code: `const email = "biscotte.fr";
+        { t: 'code', lang: 'js', title: 'Exemple UX : le message sous un champ email', code: `const email = "yuna.fr";
 let message;
 
 if (email === "") {
@@ -842,14 +842,14 @@ switch (statut) {
           hint: 'Pour comparer : <code>croquettes === 0</code>. Chaque <code>console.log</code> va dans son bloc <code>{ }</code>.',
           solution: { js: 'const croquettes = 0;\n\nif (croquettes === 0) {\n  console.log("Gamelle vide !");\n} else {\n  console.log("Miam");\n}\n' } },
         { t: 'ex', kind: 'js', title: 'Le message du formulaire', task: 'Ton code est rangé dans une <b>fonction</b> (on verra ça en leçon 7) pour qu’on puisse le tester avec plusieurs adresses. Écris seulement les conditions : si <code>email</code> est vide → <code>"Champ obligatoire"</code> ; sinon, s’il ne contient pas <code>@</code> → <code>"Adresse invalide"</code> ; sinon → <code>"Merci !"</code>.',
-          js: 'function messageEmail(email) {\n  let message = "";\n\n  // Tes conditions ici : range le bon texte dans message\n\n  return message;\n}\n\nconsole.log(messageEmail(""));\nconsole.log(messageEmail("biscotte.fr"));\nconsole.log(messageEmail("biscotte@refuge.fr"));\n',
+          js: 'function messageEmail(email) {\n  let message = "";\n\n  // Tes conditions ici : range le bon texte dans message\n\n  return message;\n}\n\nconsole.log(messageEmail(""));\nconsole.log(messageEmail("yuna.fr"));\nconsole.log(messageEmail("yuna@refuge.fr"));\n',
           checks: [
             { label: 'Champ vide → « Champ obligatoire »', test: '/obligatoire/i.test(messageEmail("")) && !/invalide/i.test(messageEmail(""))' },
-            { label: 'Sans @ → « Adresse invalide »', test: '/invalide/i.test(messageEmail("biscotte.fr")) && /invalide/i.test(messageEmail("minuit"))' },
-            { label: 'Adresse correcte → « Merci ! »', test: '/merci/i.test(messageEmail("biscotte@refuge.fr")) && /merci/i.test(messageEmail("a@b.c"))' },
+            { label: 'Sans @ → « Adresse invalide »', test: '/invalide/i.test(messageEmail("yuna.fr")) && /invalide/i.test(messageEmail("plume"))' },
+            { label: 'Adresse correcte → « Merci ! »', test: '/merci/i.test(messageEmail("yuna@refuge.fr")) && /merci/i.test(messageEmail("a@b.c"))' },
           ],
           hint: '<code>texte.includes("@")</code> vaut <code>true</code> si le texte contient un @. Pour « ne contient pas », mets un <code>!</code> devant. Et teste le cas vide en premier.',
-          solution: { js: 'function messageEmail(email) {\n  let message = "";\n\n  if (email === "") {\n    message = "Champ obligatoire";\n  } else if (!email.includes("@")) {\n    message = "Adresse invalide";\n  } else {\n    message = "Merci !";\n  }\n\n  return message;\n}\n\nconsole.log(messageEmail(""));\nconsole.log(messageEmail("biscotte.fr"));\nconsole.log(messageEmail("biscotte@refuge.fr"));\n' } },
+          solution: { js: 'function messageEmail(email) {\n  let message = "";\n\n  if (email === "") {\n    message = "Champ obligatoire";\n  } else if (!email.includes("@")) {\n    message = "Adresse invalide";\n  } else {\n    message = "Merci !";\n  }\n\n  return message;\n}\n\nconsole.log(messageEmail(""));\nconsole.log(messageEmail("yuna.fr"));\nconsole.log(messageEmail("yuna@refuge.fr"));\n' } },
         { t: 'ex', kind: 'js', title: 'Un chat, des chats', task: 'En français, on écrit « 0 chat », « 1 chat », mais « 4 chats » : le pluriel commence à 2. Modifie la ligne <code>const texte = …</code> avec un <b>ternaire</b> pour que <code>libelleChats</code> respecte la règle.',
           js: 'function libelleChats(n) {\n  // condition ? siVrai : siFaux\n  const texte = n + " chats";\n  return texte;\n}\n\nconsole.log(libelleChats(0));\nconsole.log(libelleChats(1));\nconsole.log(libelleChats(4));\n',
           checks: [
@@ -883,12 +883,12 @@ switch (statut) {
         { t: 'p', html: '<code>while</code> répète tant que la condition est vraie, sans compteur intégré. Pratique quand on ne sait pas d’avance combien de tours il faudra.' },
         { t: 'code', lang: 'js', code: `let pelote = 10; // mètres de laine
 while (pelote > 0) {
-  pelote = pelote - 3; // Biscotte déroule 3 m à chaque coup de patte
+  pelote = pelote - 3; // Yuna déroule 3 m à chaque coup de patte
 }
 console.log(pelote); // -2 : 4 coups de patte` },
         { t: 'h', text: 'for…of : pour chaque élément d’une liste' },
         { t: 'p', html: 'La boucle la plus utilisée au quotidien. Elle parcourt une liste (un [[tableau]], leçon 8) sans compteur à gérer : à chaque tour, la variable contient l’élément suivant.' },
-        { t: 'code', lang: 'js', code: `const noms = ["Biscotte", "Minuit", "Caramel"];
+        { t: 'code', lang: 'js', code: `const noms = ["Yuna", "Plume", "Ulysse"];
 for (const nom of noms) {
   console.log(\`Bonne nuit \${nom}\`);
 }` },
@@ -921,7 +921,7 @@ for (const nom of noms) {
           ],
           hint: '<code>while (secondes &gt; 0) { … }</code>. N’oublie pas <code>secondes--</code>, sinon… boucle infinie !',
           solution: { js: 'let secondes = 3;\n\nwhile (secondes > 0) {\n  console.log(secondes);\n  secondes--;\n}\n\nconsole.log("Croquettes !");\n' } },
-        { t: 'ex', kind: 'js', title: 'Répare la boucle infinie', task: 'Biscotte déroule 2 mètres de pelote par tour, pendant 4 tours. Mais ce code tourne à l’infini (le site le coupe au bout de 3 secondes). Trouve ce qui manque.',
+        { t: 'ex', kind: 'js', title: 'Répare la boucle infinie', task: 'Yuna déroule 2 mètres de pelote par tour, pendant 4 tours. Mais ce code tourne à l’infini (le site le coupe au bout de 3 secondes). Trouve ce qui manque.',
           js: 'let tours = 0;\nlet metres = 0;\nwhile (tours < 4) {\n  metres = metres + 2;\n}\nconsole.log(metres, "mètres déroulés");\n',
           checks: [
             { label: 'metres vaut 8', test: 'metres === 8' },
@@ -945,12 +945,12 @@ function saluer(nom) {
 }
 
 // 2. On l'utilise : on dit qu'on « appelle » la fonction
-const message = saluer("Biscotte");   // "Bonjour Biscotte !"
-console.log(saluer("Minuit"));        // Bonjour Minuit !` },
+const message = saluer("Yuna");       // "Bonjour Yuna !"
+console.log(saluer("Plume"));         // Bonjour Plume !` },
         { t: 'steps', items: [
           { title: 'function saluer(nom)', html: 'On déclare une fonction nommée <code>saluer</code> qui attend un ingrédient. <code>nom</code> est un <b>paramètre</b> : une boîte vide qui sera remplie à chaque appel.' },
-          { title: 'saluer("Biscotte")', html: 'On <b>appelle</b> la fonction avec des parenthèses. <code>"Biscotte"</code> est l’<b>argument</b> : la valeur concrète qu’on donne. Ici, <code>nom</code> vaut <code>"Biscotte"</code>.' },
-          { title: 'return', html: 'La fonction <b>renvoie</b> un résultat et s’arrête. L’appel <code>saluer("Biscotte")</code> est remplacé par ce résultat, qu’on peut ranger ou afficher.' },
+          { title: 'saluer("Yuna")', html: 'On <b>appelle</b> la fonction avec des parenthèses. <code>"Yuna"</code> est l’<b>argument</b> : la valeur concrète qu’on donne. Ici, <code>nom</code> vaut <code>"Yuna"</code>.' },
+          { title: 'return', html: 'La fonction <b>renvoie</b> un résultat et s’arrête. L’appel <code>saluer("Yuna")</code> est remplacé par ce résultat, qu’on peut ranger ou afficher.' },
         ] },
         { t: 'widget', name: 'js-pasapas', demo: 'fonction' },
         { t: 'warn', title: 'return ≠ console.log', html: '<code>console.log</code> <b>montre</b> une valeur à un humain, dans la console. <code>return</code> <b>donne</b> une valeur au programme, pour qu’il continue à s’en servir. Une fonction sans <code>return</code> renvoie <code>undefined</code>. C’est la confusion la plus courante du début, l’exercice 2 est là pour ça.' },
@@ -983,14 +983,14 @@ console.log(gamelle);     // ReferenceError: gamelle is not defined` },
         { t: 'dev', html: '<ul><li>« <b>Appeler</b> une fonction » : l’exécuter, avec des parenthèses <code>()</code>.</li><li>« <b>Passer</b> un paramètre / un argument » : lui donner une valeur.</li><li>« <b>Ça retourne</b> quoi ? » : quelle valeur la fonction renvoie.</li><li>« <b>Un callback</b> » : une fonction qu’on donne à une autre fonction, pour qu’elle l’appelle plus tard (au clic, à l’arrivée des données…). Tu en écriras dès la leçon suivante.</li><li>« <b>undefined is not a function</b> » : on a mis des parenthèses après quelque chose qui n’est pas une fonction (souvent une faute dans le nom d’une méthode).</li></ul>' },
         { t: 'quiz', q: 'Que vaut <code>resultat</code> ?<br><code>function ajouter(a, b) { console.log(a + b); }</code><br><code>const resultat = ajouter(2, 3);</code>', choices: ['<code>5</code>', '<code>"5"</code>', '<code>undefined</code>', 'Une erreur'], answer: 2, explain: 'La fonction <b>affiche</b> 5, mais ne le <b>renvoie</b> pas (pas de <code>return</code>). Toute fonction sans <code>return</code> renvoie <code>undefined</code>.' },
         { t: 'ex', kind: 'js', title: 'Ta première fonction', task: 'Crée une fonction <code>saluer</code> qui reçoit un nom et <b>renvoie</b> (<code>return</code>) le texte <code>Bonjour</code> + le nom + <code> !</code>. La ligne qui l’appelle est déjà écrite.',
-          js: '// Ta fonction saluer ici\n\n\nconsole.log(saluer("Minuit"));\n',
+          js: '// Ta fonction saluer ici\n\n\nconsole.log(saluer("Plume"));\n',
           checks: [
             { label: 'saluer est une fonction', test: 'typeof saluer === "function"' },
-            { label: '<code>saluer("Minuit")</code> renvoie « Bonjour Minuit ! »', test: '/^Bonjour,? Minuit ?!$/.test(saluer("Minuit"))' },
-            { label: 'Ça marche avec n’importe quel nom', test: '/^Bonjour,? Caramel ?!$/.test(saluer("Caramel"))' },
+            { label: '<code>saluer("Plume")</code> renvoie « Bonjour Plume ! »', test: '/^Bonjour,? Plume ?!$/.test(saluer("Plume"))' },
+            { label: 'Ça marche avec n’importe quel nom', test: '/^Bonjour,? Ulysse ?!$/.test(saluer("Ulysse"))' },
           ],
-          hint: '<code>function saluer(nom) { return …; }</code>. Utilise le paramètre <code>nom</code>, pas le texte <code>"Minuit"</code>.',
-          solution: { js: 'function saluer(nom) {\n  return `Bonjour ${nom} !`;\n}\n\nconsole.log(saluer("Minuit"));\n' } },
+          hint: '<code>function saluer(nom) { return …; }</code>. Utilise le paramètre <code>nom</code>, pas le texte <code>"Plume"</code>.',
+          solution: { js: 'function saluer(nom) {\n  return `Bonjour ${nom} !`;\n}\n\nconsole.log(saluer("Plume"));\n' } },
         { t: 'ex', kind: 'js', title: 'return, pas console.log', task: 'Le refuge calcule le total de deux adoptions, mais obtient <code>NaN</code>. Exécute, observe, puis corrige la fonction pour qu’elle <b>renvoie</b> le prix au lieu de l’afficher.',
           js: 'function prixAdoption(age) {\n  if (age < 2) {\n    console.log(150);\n  } else {\n    console.log(90);\n  }\n}\n\nconst total = prixAdoption(1) + prixAdoption(10);\nconsole.log("Total :", total, "€");\n',
           checks: [
@@ -1027,16 +1027,16 @@ console.log(gamelle);     // ReferenceError: gamelle is not defined` },
       summary: 'Ranger plusieurs valeurs dans l’ordre, y accéder par index, et les transformer avec map, filter, find et forEach.',
       blocks: [
         { t: 'p', html: 'Un [[tableau]] (<i>array</i>) est une liste ordonnée de valeurs, entre crochets, séparées par des virgules. Chaque élément a une position, son <b>index</b>, qui commence à <b>0</b>.' },
-        { t: 'code', lang: 'js', code: `const chats = ["Biscotte", "Minuit", "Caramel"];
-console.log(chats[0]);        // "Biscotte" : le premier est à l'index 0 !
-console.log(chats[2]);        // "Caramel"
+        { t: 'code', lang: 'js', code: `const chats = ["Yuna", "Plume", "Ulysse"];
+console.log(chats[0]);        // "Yuna" : le premier est à l'index 0 !
+console.log(chats[2]);        // "Ulysse"
 console.log(chats.length);    // 3 : le nombre d'éléments
 console.log(chats[3]);        // undefined : il n'y a rien à l'index 3
 
 chats.push("Pistache");       // ajoute à la fin → 4 éléments
 chats.pop();                  // retire le dernier → 3 éléments
-console.log(chats.includes("Minuit")); // true
-console.log(chats.indexOf("Caramel")); // 2` },
+console.log(chats.includes("Plume")); // true
+console.log(chats.indexOf("Ulysse")); // 2` },
         { t: 'tip', html: 'Un tableau déclaré avec <code>const</code> peut quand même changer de contenu (<code>push</code>, <code>pop</code>…) : c’est la <b>boîte</b> qui est verrouillée, pas ce qu’il y a dedans. On ne peut juste pas mettre un autre tableau à la place.' },
         { t: 'h', text: 'Les méthodes modernes' },
         { t: 'p', html: 'Au lieu d’écrire des boucles à la main, on utilise des [[méthode|méthodes]] de tableau qui prennent une petite fonction fléchée en paramètre : un [[callback]]. La méthode l’appelle pour <b>chaque</b> élément. Essaie-les sur les pensionnaires du refuge (des objets, qu’on détaille à la leçon suivante) :' },
@@ -1048,50 +1048,50 @@ console.log(chats.indexOf("Caramel")); // 2` },
           ['<code>forEach(x =&gt; …)</code>', 'Rien (<code>undefined</code>)', '« Pour chacun, fais… »'],
           ['<code>includes(valeur)</code>', '<code>true</code> / <code>false</code>', '« Est-ce que la liste contient… ? »'],
         ], caption: '<code>map</code>, <code>filter</code> et <code>find</code> ne modifient pas le tableau d’origine. <code>push</code> et <code>pop</code>, si.' },
-        { t: 'p', html: 'Dans les exemples ci-dessous, les textes ont aussi leurs petits outils : <code>nom.length</code> donne le nombre de lettres, <code>nom.toUpperCase()</code> le met en MAJUSCULES (<code>toLowerCase()</code> en minuscules), <code>nom.startsWith("C")</code> répond <code>true</code> s’il commence par C, et <code>nom.includes("mi")</code> s’il contient « mi ».' },
-        { t: 'code', lang: 'js', code: `const noms = ["Biscotte", "Minuit", "Caramel"];
+        { t: 'p', html: 'Dans les exemples ci-dessous, les textes ont aussi leurs petits outils : <code>nom.length</code> donne le nombre de lettres, <code>nom.toUpperCase()</code> le met en MAJUSCULES (<code>toLowerCase()</code> en minuscules), <code>nom.startsWith("U")</code> répond <code>true</code> s’il commence par U, et <code>nom.includes("mi")</code> s’il contient « mi ».' },
+        { t: 'code', lang: 'js', code: `const noms = ["Yuna", "Plume", "Ulysse"];
 
 const enMajuscules = noms.map(nom => nom.toUpperCase());
-// ["BISCOTTE", "MINUIT", "CARAMEL"]
+// ["YUNA", "PLUME", "ULYSSE"]
 
-const courts = noms.filter(nom => nom.length <= 6);
-// ["Minuit"]
+const courts = noms.filter(nom => nom.length <= 5);
+// ["Yuna", "Plume"]
 
-const avecC = noms.find(nom => nom.startsWith("C"));
-// "Caramel"
+const avecU = noms.find(nom => nom.startsWith("U"));
+// "Ulysse"
 
 noms.forEach((nom, index) => console.log(index, nom)); // 2 paramètres : parenthèses obligatoires
-// 0 Biscotte / 1 Minuit / 2 Caramel` },
+// 0 Yuna / 1 Plume / 2 Ulysse` },
         { t: 'ux', html: 'Une liste qu’on filtre, trie ou transforme, c’est l’essentiel des interfaces : résultats de recherche, filtres de catalogue, onglets « Tous / Disponibles / Adoptés ». Derrière chaque filtre que tu dessines, il y a un <code>filter</code>. Pense aussi à l’<b>état vide</b> : que voit-on quand le filtre renvoie <code>[]</code> ?' },
         { t: 'dev', html: '<ul><li>« <b>Un array</b> » : un tableau.</li><li>« <b>Mapper</b> les données » : les transformer avec <code>map</code>, par exemple des objets chats en cartes d’interface.</li><li>« <b>L’index</b> » : la position (à partir de 0). « <b>Out of bounds</b> » : un index qui n’existe pas.</li><li>« <b>Muter</b> un tableau » : le modifier sur place (<code>push</code>, <code>pop</code>…). Beaucoup d’équipes préfèrent créer un nouveau tableau.</li></ul>' },
         { t: 'quiz', q: 'Avec <code>const c = ["A", "B", "C", "D"];</code> comment obtenir <code>"D"</code> ?', choices: ['<code>c[4]</code>', '<code>c[3]</code>', '<code>c[c.length - 1]</code>', '<code>c.length</code>'], answer: [1, 2], explain: 'Le dernier index vaut <code>length - 1</code>, ici 3. <code>c[4]</code> donne <code>undefined</code> et <code>c.length</code> donne 4.' },
         { t: 'ex', kind: 'js', title: 'La liste du refuge', task: 'Ajoute <code>"Pistache"</code> à la fin du tableau, puis affiche le nombre de chats et le <b>premier</b> chat de la liste.',
-          js: 'const chats = ["Biscotte", "Minuit", "Caramel"];\n\n// 1. Ajoute "Pistache" à la fin\n\n// 2. Affiche le nombre de chats\n\n// 3. Affiche le premier chat\n',
+          js: 'const chats = ["Yuna", "Plume", "Ulysse"];\n\n// 1. Ajoute "Pistache" à la fin\n\n// 2. Affiche le nombre de chats\n\n// 3. Affiche le premier chat\n',
           checks: [
             { label: 'Le tableau contient 4 chats, Pistache en dernier', test: 'chats.length === 4 && chats[3] === "Pistache"' },
             { label: 'La console affiche 4', test: '__logs.some(l => /\\b4\\b/.test(l))' },
-            { label: 'La console affiche « Biscotte »', test: '__logs.some(l => l.includes("Biscotte") && !l.includes("Minuit"))' },
+            { label: 'La console affiche « Yuna »', test: '__logs.some(l => l.includes("Yuna") && !l.includes("Plume"))' },
           ],
           hint: '<code>chats.push(…)</code>, <code>chats.length</code>, et le premier est à l’index… 0.',
-          solution: { js: 'const chats = ["Biscotte", "Minuit", "Caramel"];\n\n// 1. Ajoute "Pistache" à la fin\nchats.push("Pistache");\n// 2. Affiche le nombre de chats\nconsole.log(chats.length);\n// 3. Affiche le premier chat\nconsole.log(chats[0]);\n' } },
-        { t: 'ex', kind: 'js', title: 'includes et map', task: 'Remplace les valeurs de départ : <code>estAuRefuge</code> doit dire si <code>"Caramel"</code> est dans la liste (avec <code>includes</code>), et <code>majuscules</code> doit être un <b>nouveau</b> tableau des noms en majuscules (avec <code>map</code> et <code>toUpperCase()</code>).',
-          js: 'const noms = ["Biscotte", "Minuit", "Caramel", "Moustache", "Mimi"];\n\nconst estAuRefuge = false;\nconst majuscules = [];\n\nconsole.log(estAuRefuge, majuscules);\n',
+          solution: { js: 'const chats = ["Yuna", "Plume", "Ulysse"];\n\n// 1. Ajoute "Pistache" à la fin\nchats.push("Pistache");\n// 2. Affiche le nombre de chats\nconsole.log(chats.length);\n// 3. Affiche le premier chat\nconsole.log(chats[0]);\n' } },
+        { t: 'ex', kind: 'js', title: 'includes et map', task: 'Remplace les valeurs de départ : <code>estAuRefuge</code> doit dire si <code>"Ulysse"</code> est dans la liste (avec <code>includes</code>), et <code>majuscules</code> doit être un <b>nouveau</b> tableau des noms en majuscules (avec <code>map</code> et <code>toUpperCase()</code>).',
+          js: 'const noms = ["Yuna", "Plume", "Ulysse", "Moustache", "Mimi"];\n\nconst estAuRefuge = false;\nconst majuscules = [];\n\nconsole.log(estAuRefuge, majuscules);\n',
           checks: [
             { label: 'estAuRefuge vaut true (calculé avec includes)', test: 'estAuRefuge === true' },
-            { label: 'majuscules contient les 5 noms en majuscules', test: 'Array.isArray(majuscules) && majuscules.join() === "BISCOTTE,MINUIT,CARAMEL,MOUSTACHE,MIMI"' },
-            { label: 'noms n’a pas été modifié', test: 'noms.join() === "Biscotte,Minuit,Caramel,Moustache,Mimi"' },
+            { label: 'majuscules contient les 5 noms en majuscules', test: 'Array.isArray(majuscules) && majuscules.join() === "YUNA,PLUME,ULYSSE,MOUSTACHE,MIMI"' },
+            { label: 'noms n’a pas été modifié', test: 'noms.join() === "Yuna,Plume,Ulysse,Moustache,Mimi"' },
           ],
-          hint: '<code>noms.includes("Caramel")</code> et <code>noms.map(nom =&gt; nom.toUpperCase())</code>.',
-          solution: { js: 'const noms = ["Biscotte", "Minuit", "Caramel", "Moustache", "Mimi"];\n\nconst estAuRefuge = noms.includes("Caramel");\nconst majuscules = noms.map(nom => nom.toUpperCase());\n\nconsole.log(estAuRefuge, majuscules);\n' } },
-        { t: 'ex', kind: 'js', title: 'filter et find', task: 'Crée <code>enM</code> : les noms qui commencent par « M » (avec <code>filter</code> et <code>startsWith</code>). Puis <code>long</code> : le <b>premier</b> nom de plus de 8 lettres (avec <code>find</code> et <code>length</code>). Affiche les deux.',
-          js: 'const noms = ["Biscotte", "Minuit", "Caramel", "Moustache", "Mimi"];\n\n// enM, puis long\n\n',
+          hint: '<code>noms.includes("Ulysse")</code> et <code>noms.map(nom =&gt; nom.toUpperCase())</code>.',
+          solution: { js: 'const noms = ["Yuna", "Plume", "Ulysse", "Moustache", "Mimi"];\n\nconst estAuRefuge = noms.includes("Ulysse");\nconst majuscules = noms.map(nom => nom.toUpperCase());\n\nconsole.log(estAuRefuge, majuscules);\n' } },
+        { t: 'ex', kind: 'js', title: 'filter et find', task: 'Crée <code>enM</code> : les noms qui commencent par « M » (avec <code>filter</code> et <code>startsWith</code>). Puis <code>long</code> : le <b>premier</b> nom de plus de 6 lettres (avec <code>find</code> et <code>length</code>). Affiche les deux.',
+          js: 'const noms = ["Yuna", "Plume", "Ulysse", "Moustache", "Mimi"];\n\n// enM, puis long\n\n',
           checks: [
-            { label: '<code>enM</code> vaut <code>["Minuit", "Moustache", "Mimi"]</code>', test: 'Array.isArray(enM) && enM.join() === "Minuit,Moustache,Mimi"' },
+            { label: '<code>enM</code> vaut <code>["Moustache", "Mimi"]</code>', test: 'Array.isArray(enM) && enM.join() === "Moustache,Mimi"' },
             { label: '<code>long</code> vaut <code>"Moustache"</code> (un texte, pas un tableau)', test: 'long === "Moustache"' },
             { label: 'Les deux sont affichés dans la console', test: '__logs.join(" ").includes("Mimi") && (__logs.join(" ").match(/Moustache/g) || []).length >= 2' },
           ],
-          hint: '<code>nom.startsWith("M")</code> vaut true ou false. « Plus de 8 lettres » : <code>nom.length &gt; 8</code>. Biscotte en a 8 pile.',
-          solution: { js: 'const noms = ["Biscotte", "Minuit", "Caramel", "Moustache", "Mimi"];\n\nconst enM = noms.filter(nom => nom.startsWith("M"));\nconst long = noms.find(nom => nom.length > 8);\nconsole.log(enM);\nconsole.log(long);\n' } },
+          hint: '<code>nom.startsWith("M")</code> vaut true ou false. « Plus de 6 lettres » : <code>nom.length &gt; 6</code>. Ulysse en a 6 pile.',
+          solution: { js: 'const noms = ["Yuna", "Plume", "Ulysse", "Moustache", "Mimi"];\n\nconst enM = noms.filter(nom => nom.startsWith("M"));\nconst long = noms.find(nom => nom.length > 6);\nconsole.log(enM);\nconsole.log(long);\n' } },
       ],
     },
 
@@ -1102,15 +1102,15 @@ noms.forEach((nom, index) => console.log(index, nom)); // 2 paramètres : parent
       blocks: [
         { t: 'p', html: 'Un chat, ce n’est pas une seule valeur : un nom, un âge, une couleur, adopté ou pas. Plutôt que quatre variables séparées, on les range dans un [[objet]] : une fiche avec des <b>propriétés</b> (une clé et une valeur).' },
         { t: 'code', lang: 'js', code: `const chat = {
-  nom: "Biscotte",      // clé: valeur,
+  nom: "Yuna",          // clé: valeur,
   age: 3,
-  couleur: "roux",
+  couleur: "écaille",
   adopte: false,
   traits: ["joueuse", "bavarde"],
 };
 
-console.log(chat.nom);         // "Biscotte" : la notation point
-console.log(chat["couleur"]);  // "roux" : la notation crochets (rare)
+console.log(chat.nom);         // "Yuna" : la notation point
+console.log(chat["couleur"]);  // "écaille" : la notation crochets (rare)
 chat.age = 4;                  // modifier une propriété
 chat.puce = "250269812345678"; // en ajouter une
 console.log(chat.poids);       // undefined : elle n'existe pas` },
@@ -1118,56 +1118,56 @@ console.log(chat.poids);       // undefined : elle n'existe pas` },
         { t: 'h', text: 'Des tableaux d’objets' },
         { t: 'p', html: 'C’est LA structure des données d’une interface : une liste de fiches. Les méthodes de la leçon précédente prennent tout leur sens :' },
         { t: 'code', lang: 'js', code: `const chats = [
-  { nom: "Biscotte", age: 3, adopte: false },
-  { nom: "Minuit", age: 5, adopte: true },
-  { nom: "Caramel", age: 1, adopte: false },
+  { nom: "Yuna", age: 3, adopte: false },
+  { nom: "Plume", age: 5, adopte: true },
+  { nom: "Ulysse", age: 1, adopte: false },
 ];
 
 const dispos = chats.filter(chat => !chat.adopte);   // 2 objets
-const noms = dispos.map(chat => chat.nom);           // ["Biscotte", "Caramel"]
-const minuit = chats.find(chat => chat.nom === "Minuit");
-console.log(minuit.age);                             // 5` },
+const noms = dispos.map(chat => chat.nom);           // ["Yuna", "Ulysse"]
+const plume = chats.find(chat => chat.nom === "Plume");
+console.log(plume.age);                              // 5` },
         { t: 'h', text: 'JSON : les objets qui voyagent' },
         { t: 'p', html: 'Quand le serveur envoie des données au navigateur (via une [[API]]), il ne peut pas envoyer un objet JavaScript : il envoie du <b>texte</b>. Le format presque universel est le [[JSON]] (<i>JavaScript Object Notation</i>). Il ressemble à un objet JS, avec des règles plus strictes : clés <b>entre guillemets doubles</b>, pas de virgule finale, pas de fonctions, pas de commentaires.' },
-        { t: 'code', lang: 'js', code: `const texte = '{"nom":"Minuit","age":5}';  // du JSON = du texte
+        { t: 'code', lang: 'js', code: `const texte = '{"nom":"Plume","age":5}';   // du JSON = du texte
 const objet = JSON.parse(texte);           // texte → objet
-console.log(objet.nom);                    // "Minuit"
+console.log(objet.nom);                    // "Plume"
 
-const envoi = JSON.stringify({ nom: "Caramel", age: 1 }); // objet → texte
-console.log(envoi);                        // {"nom":"Caramel","age":1}` },
+const envoi = JSON.stringify({ nom: "Ulysse", age: 1 }); // objet → texte
+console.log(envoi);                        // {"nom":"Ulysse","age":1}` },
         { t: 'p', html: 'Modifie le JSON ci-dessous, ou choisis un cas : la fiche est générée à partir des données, comme dans une vraie app. Regarde ce qui se passe avec des données « imparfaites ».' },
         { t: 'widget', name: 'js-fiche' },
         { t: 'ux', html: 'Quand tu conçois une carte, demande au dev : « <b>À quoi ressemble l’objet ?</b> Quels champs sont obligatoires, lesquels peuvent manquer ? Quelle longueur maximale ? » Avec un exemple de JSON réel, tu dessines des cartes qui résistent aux vraies données (noms à rallonge, photo absente, liste vide) au lieu d’une maquette parfaite qui casse en production.' },
-        { t: 'dev', html: '<ul><li>« <b>Une propriété</b> », « <b>une clé</b> », « <b>un champ</b> » : les trois désignent <code>nom</code> dans <code>{ nom: "Biscotte" }</code>.</li><li>« <b>Le payload</b> » : les données envoyées ou reçues dans une requête.</li><li>« <b>Parser</b> le JSON » : le transformer en objet avec <code>JSON.parse</code>. « <b>Sérialiser</b> » : l’inverse.</li><li>« <b>Le champ est nullable</b> » : il peut valoir <code>null</code>. Information précieuse pour ton design !</li></ul>' },
-        { t: 'quiz', q: 'Lequel est du JSON <b>valide</b> ?', choices: ['<code>{ nom: "Minuit" }</code>', '<code>{ "nom": \'Minuit\' }</code>', '<code>{ "nom": "Minuit", "age": 5 }</code>', '<code>{ "nom": "Minuit", }</code>'], answer: 2, explain: 'En JSON, clés <b>et</b> textes sont entre guillemets doubles, et pas de virgule après le dernier élément. Les trois autres sont du JavaScript valide, mais du JSON invalide.' },
-        { t: 'ex', kind: 'js', title: 'La fiche de Caramel', task: 'Crée un objet <code>chat</code> avec <code>nom</code> = <code>"Caramel"</code>, <code>age</code> = <code>2</code> et <code>adopte</code> = <code>false</code>. C’est son anniversaire : passe son âge à 3 <b>avec la notation point</b>. Enfin, affiche <code>Caramel a 3 ans</code> en utilisant <code>chat.nom</code> et <code>chat.age</code>.',
+        { t: 'dev', html: '<ul><li>« <b>Une propriété</b> », « <b>une clé</b> », « <b>un champ</b> » : les trois désignent <code>nom</code> dans <code>{ nom: "Yuna" }</code>.</li><li>« <b>Le payload</b> » : les données envoyées ou reçues dans une requête.</li><li>« <b>Parser</b> le JSON » : le transformer en objet avec <code>JSON.parse</code>. « <b>Sérialiser</b> » : l’inverse.</li><li>« <b>Le champ est nullable</b> » : il peut valoir <code>null</code>. Information précieuse pour ton design !</li></ul>' },
+        { t: 'quiz', q: 'Lequel est du JSON <b>valide</b> ?', choices: ['<code>{ nom: "Plume" }</code>', '<code>{ "nom": \'Plume\' }</code>', '<code>{ "nom": "Plume", "age": 5 }</code>', '<code>{ "nom": "Plume", }</code>'], answer: 2, explain: 'En JSON, clés <b>et</b> textes sont entre guillemets doubles, et pas de virgule après le dernier élément. Les trois autres sont du JavaScript valide, mais du JSON invalide.' },
+        { t: 'ex', kind: 'js', title: 'La fiche d’Ulysse', task: 'Crée un objet <code>chat</code> avec <code>nom</code> = <code>"Ulysse"</code>, <code>age</code> = <code>2</code> et <code>adopte</code> = <code>false</code>. C’est son anniversaire : passe son âge à 3 <b>avec la notation point</b>. Enfin, affiche <code>Ulysse a 3 ans</code> en utilisant <code>chat.nom</code> et <code>chat.age</code>.',
           js: '// 1. L\'objet chat\n\n// 2. Joyeux anniversaire !\n\n// 3. La phrase\n',
           checks: [
-            { label: '<code>chat</code> est un objet avec <code>nom</code> = <code>"Caramel"</code>', test: 'typeof chat === "object" && chat !== null && chat.nom === "Caramel"' },
+            { label: '<code>chat</code> est un objet avec <code>nom</code> = <code>"Ulysse"</code>', test: 'typeof chat === "object" && chat !== null && chat.nom === "Ulysse"' },
             { label: 'chat.age vaut 3', test: 'chat.age === 3' },
             { label: 'chat.adopte vaut false', test: 'chat.adopte === false' },
-            { label: 'La console affiche « Caramel a 3 ans »', test: '__logs.includes("Caramel a 3 ans")' },
+            { label: 'La console affiche « Ulysse a 3 ans »', test: '__logs.includes("Ulysse a 3 ans")' },
           ],
-          hint: 'Objet : <code>const chat = { nom: "Caramel", … };</code>. Anniversaire : <code>chat.age = …</code> (ou <code>chat.age++</code>). Phrase : un template literal avec <code>${chat.nom}</code>.',
-          solution: { js: '// 1. L\'objet chat\nconst chat = { nom: "Caramel", age: 2, adopte: false };\n// 2. Joyeux anniversaire !\nchat.age = chat.age + 1;\n// 3. La phrase\nconsole.log(`${chat.nom} a ${chat.age} ans`);\n' } },
+          hint: 'Objet : <code>const chat = { nom: "Ulysse", … };</code>. Anniversaire : <code>chat.age = …</code> (ou <code>chat.age++</code>). Phrase : un template literal avec <code>${chat.nom}</code>.',
+          solution: { js: '// 1. L\'objet chat\nconst chat = { nom: "Ulysse", age: 2, adopte: false };\n// 2. Joyeux anniversaire !\nchat.age = chat.age + 1;\n// 3. La phrase\nconsole.log(`${chat.nom} a ${chat.age} ans`);\n' } },
         { t: 'ex', kind: 'js', title: 'Qui attend une famille ?', task: 'Crée <code>aAdopter</code> : les chats <b>pas encore adoptés</b> (<code>filter</code>). Puis <code>nomsAAdopter</code> : seulement leurs noms (<code>map</code>). Affiche <code>nomsAAdopter</code>.',
-          js: 'const chats = [\n  { nom: "Biscotte", age: 3, adopte: false },\n  { nom: "Minuit", age: 5, adopte: true },\n  { nom: "Caramel", age: 1, adopte: false },\n  { nom: "Grisou", age: 8, adopte: false },\n];\n\n',
+          js: 'const chats = [\n  { nom: "Yuna", age: 3, adopte: false },\n  { nom: "Plume", age: 5, adopte: true },\n  { nom: "Ulysse", age: 1, adopte: false },\n  { nom: "Grisette", age: 8, adopte: false },\n];\n\n',
           checks: [
             { label: 'aAdopter contient les 3 chats non adoptés (des objets)', test: 'Array.isArray(aAdopter) && aAdopter.length === 3 && aAdopter.every(c => c && c.adopte === false)' },
-            { label: '<code>nomsAAdopter</code> vaut <code>["Biscotte", "Caramel", "Grisou"]</code>', test: 'Array.isArray(nomsAAdopter) && nomsAAdopter.join() === "Biscotte,Caramel,Grisou"' },
-            { label: 'La console affiche les trois noms', test: '["Biscotte", "Caramel", "Grisou"].every(n => __logs.join(" ").includes(n)) && !__logs.join(" ").includes("Minuit")' },
+            { label: '<code>nomsAAdopter</code> vaut <code>["Yuna", "Ulysse", "Grisette"]</code>', test: 'Array.isArray(nomsAAdopter) && nomsAAdopter.join() === "Yuna,Ulysse,Grisette"' },
+            { label: 'La console affiche les trois noms', test: '["Yuna", "Ulysse", "Grisette"].every(n => __logs.join(" ").includes(n)) && !__logs.join(" ").includes("Plume")' },
           ],
           hint: '<code>chats.filter(chat =&gt; !chat.adopte)</code>, puis <code>.map(chat =&gt; chat.nom)</code> sur le résultat.',
-          solution: { js: 'const chats = [\n  { nom: "Biscotte", age: 3, adopte: false },\n  { nom: "Minuit", age: 5, adopte: true },\n  { nom: "Caramel", age: 1, adopte: false },\n  { nom: "Grisou", age: 8, adopte: false },\n];\n\nconst aAdopter = chats.filter(chat => !chat.adopte);\nconst nomsAAdopter = aAdopter.map(chat => chat.nom);\nconsole.log(nomsAAdopter);\n' } },
-        { t: 'ex', kind: 'js', title: 'Du JSON au chat, et retour', task: 'Le serveur a envoyé du texte JSON. 1) Transforme-le en objet <code>chat</code> avec <code>JSON.parse</code> et affiche son nom et son <b>premier</b> trait. 2) Crée <code>envoi</code> : le texte JSON de l’objet <code>{ nom: "Grisou", age: 8 }</code> (avec <code>JSON.stringify</code>).',
-          js: 'const reponse = \'{"nom":"Minuit","age":5,"traits":["calme","curieux"]}\';\n\nconsole.log(reponse.nom); // undefined : reponse est du TEXTE !\n',
+          solution: { js: 'const chats = [\n  { nom: "Yuna", age: 3, adopte: false },\n  { nom: "Plume", age: 5, adopte: true },\n  { nom: "Ulysse", age: 1, adopte: false },\n  { nom: "Grisette", age: 8, adopte: false },\n];\n\nconst aAdopter = chats.filter(chat => !chat.adopte);\nconst nomsAAdopter = aAdopter.map(chat => chat.nom);\nconsole.log(nomsAAdopter);\n' } },
+        { t: 'ex', kind: 'js', title: 'Du JSON au chat, et retour', task: 'Le serveur a envoyé du texte JSON. 1) Transforme-le en objet <code>chat</code> avec <code>JSON.parse</code> et affiche son nom et son <b>premier</b> trait. 2) Crée <code>envoi</code> : le texte JSON de l’objet <code>{ nom: "Grisette", age: 8 }</code> (avec <code>JSON.stringify</code>).',
+          js: 'const reponse = \'{"nom":"Plume","age":5,"traits":["calme","curieux"]}\';\n\nconsole.log(reponse.nom); // undefined : reponse est du TEXTE !\n',
           checks: [
-            { label: '<code>chat</code> est un objet dont le nom est <code>"Minuit"</code>', test: 'typeof chat === "object" && chat !== null && chat.nom === "Minuit"' },
-            { label: 'La console affiche « Minuit » et « calme »', test: '__logs.some(l => l.includes("Minuit")) && __logs.some(l => l.includes("calme"))' },
-            { label: 'envoi est du texte JSON qui représente Grisou', test: 'typeof envoi === "string" && JSON.parse(envoi).nom === "Grisou" && JSON.parse(envoi).age === 8' },
+            { label: '<code>chat</code> est un objet dont le nom est <code>"Plume"</code>', test: 'typeof chat === "object" && chat !== null && chat.nom === "Plume"' },
+            { label: 'La console affiche « Plume » et « calme »', test: '__logs.some(l => l.includes("Plume")) && __logs.some(l => l.includes("calme"))' },
+            { label: 'envoi est du texte JSON qui représente Grisette', test: 'typeof envoi === "string" && JSON.parse(envoi).nom === "Grisette" && JSON.parse(envoi).age === 8' },
           ],
           hint: 'Le premier trait : <code>chat.traits[0]</code>. Pour <code>envoi</code> : <code>JSON.stringify({ … })</code>.',
-          solution: { js: 'const reponse = \'{"nom":"Minuit","age":5,"traits":["calme","curieux"]}\';\n\nconst chat = JSON.parse(reponse);\nconsole.log(chat.nom, chat.traits[0]);\n\nconst envoi = JSON.stringify({ nom: "Grisou", age: 8 });\nconsole.log(envoi);\n' } },
+          solution: { js: 'const reponse = \'{"nom":"Plume","age":5,"traits":["calme","curieux"]}\';\n\nconst chat = JSON.parse(reponse);\nconsole.log(chat.nom, chat.traits[0]);\n\nconst envoi = JSON.stringify({ nom: "Grisette", age: 8 });\nconsole.log(envoi);\n' } },
       ],
     },
 
@@ -1181,10 +1181,10 @@ console.log(envoi);                        // {"nom":"Caramel","age":1}` },
         { t: 'p', html: 'Avant d’agir sur un élément, il faut l’attraper. <code>document.querySelector</code> prend un <b>sélecteur CSS</b>, exactement comme dans ta feuille de style, et renvoie le premier élément trouvé. Teste :' },
         { t: 'widget', name: 'js-selecteur' },
         { t: 'code', lang: 'js', code: `const titre = document.querySelector("h1");           // par balise
-const carte = document.querySelector("#minuit");       // par id
+const carte = document.querySelector("#plume");        // par id
 const premier = document.querySelector(".chat");       // par classe (le 1er)
 const tous = document.querySelectorAll(".chat");       // tous → une liste
-const parId = document.getElementById("minuit");       // variante, sans le #` },
+const parId = document.getElementById("plume");        // variante, sans le #` },
         { t: 'h', text: '2. Lire et modifier' },
         { t: 'table', head: ['Code', 'Effet'], rows: [
           ['<code>el.textContent = "Adopté !"</code>', 'Remplace le texte de l’élément.'],
@@ -1193,7 +1193,7 @@ const parId = document.getElementById("minuit");       // variante, sans le #` }
           ['<code>el.classList.toggle("actif")</code>', 'Ajoute si absente, retire si présente (interrupteur).'],
           ['<code>el.classList.contains("actif")</code>', '<code>true</code> / <code>false</code> : la classe est-elle là ?'],
           ['<code>el.style.backgroundColor = "gold"</code>', 'Style en ligne. Les propriétés CSS passent en camelCase : <code>background-color</code> → <code>backgroundColor</code>.'],
-          ['<code>img.src = "minuit.jpg"</code>, <code>img.alt = "…"</code>', 'Change un attribut (aussi : <code>setAttribute("alt", "…")</code>).'],
+          ['<code>img.src = "plume.jpg"</code>, <code>img.alt = "…"</code>', 'Change un attribut (aussi : <code>setAttribute("alt", "…")</code>).'],
           ['<code>el.hidden = true</code>', 'Cache l’élément.'],
         ] },
         { t: 'ux', html: 'Bonne pratique : JavaScript <b>change des classes</b>, le CSS décide du <b>rendu</b>. Tu définis les états dans le design (<code>.est-ouvert</code>, <code>.a-une-erreur</code>, <code>.est-selectionne</code>), le dev ne fait que les allumer et les éteindre. Le jour où tu changes la couleur d’erreur, on modifie une ligne de CSS, pas le code JS. C’est aussi l’esprit des <i>design tokens</i> et des design systems.' },
@@ -1219,16 +1219,16 @@ li.remove();                              // et pour le retirer` },
           ],
           hint: '<code>const titre = document.querySelector("h1");</code> puis <code>titre.textContent = "…";</code>. Même chose avec <code>".compteur"</code>.',
           solution: { js: 'const titre = document.querySelector("h1");\ntitre.textContent = "Refuge des Pattes Douces";\n\nconst compteur = document.querySelector(".compteur");\ncompteur.textContent = "3 chats à adopter";\n' } },
-        { t: 'ex', kind: 'dom', title: 'Minuit est adopté', task: 'Sur la carte <code>#minuit</code>, ajoute la classe <code>adopte</code> et retire la classe <code>nouveau</code>. Le CSS s’occupe du reste (regarde l’aperçu).',
-          html: '<article class="carte nouveau" id="minuit">\n  <h2>Minuit</h2>\n  <p>5 ans, très calme, adore les genoux.</p>\n</article>',
+        { t: 'ex', kind: 'dom', title: 'Plume est adopté', task: 'Sur la carte <code>#plume</code>, ajoute la classe <code>adopte</code> et retire la classe <code>nouveau</code>. Le CSS s’occupe du reste (regarde l’aperçu).',
+          html: '<article class="carte nouveau" id="plume">\n  <h2>Plume</h2>\n  <p>5 ans, très calme, adore les genoux.</p>\n</article>',
           css: 'body { font-family: system-ui, sans-serif; }\n.carte { border: 3px solid #2a1a33; border-radius: 16px; padding: 10px 16px; }\n.carte h2 { margin: 0 0 4px; }\n.nouveau { background: #fff3cf; }\n.nouveau h2::after { content: " · nouveau"; color: #d9531f; }\n.adopte { background: #dcf7ee; }\n.adopte h2::after { content: " · adopté !"; color: #0f7f5f; }',
-          js: 'const carte = document.querySelector("#minuit");\n\n',
+          js: 'const carte = document.querySelector("#plume");\n\n',
           checks: [
-            { label: 'La carte a la classe « adopte »', test: u => u.$('#minuit').classList.contains('adopte') },
-            { label: 'La carte n’a plus la classe « nouveau »', test: u => !u.$('#minuit').classList.contains('nouveau') },
+            { label: 'La carte a la classe « adopte »', test: u => u.$('#plume').classList.contains('adopte') },
+            { label: 'La carte n’a plus la classe « nouveau »', test: u => !u.$('#plume').classList.contains('nouveau') },
           ],
           hint: '<code>carte.classList.add("…")</code> et <code>carte.classList.remove("…")</code>. Pas de point devant le nom de classe ici : ce n’est pas un sélecteur.',
-          solution: { js: 'const carte = document.querySelector("#minuit");\ncarte.classList.add("adopte");\ncarte.classList.remove("nouveau");\n' } },
+          solution: { js: 'const carte = document.querySelector("#plume");\ncarte.classList.add("adopte");\ncarte.classList.remove("nouveau");\n' } },
         { t: 'ex', kind: 'dom', title: 'Un peu de style', task: 'Avec <code>style</code>, donne au bandeau un fond <code>#ffc847</code> et une taille de texte de <code>24px</code>. Attention à l’écriture camelCase des propriétés.',
           html: '<div class="bandeau">Journée portes ouvertes samedi !</div>',
           css: 'body { font-family: system-ui, sans-serif; }\n.bandeau { padding: 12px 16px; border: 3px solid #2a1a33; border-radius: 12px; }',
@@ -1242,14 +1242,14 @@ li.remove();                              // et pour le retirer` },
         { t: 'ex', kind: 'dom', title: 'Générer la liste', task: 'Pour chaque nom du tableau, crée un <code>&lt;li&gt;</code> avec la classe <code>chat</code>, mets le nom dedans et ajoute-le à la liste <code>#liste</code>. C’est exactement ce que fait une app avec des données reçues du serveur.',
           html: '<h2>Nos pensionnaires</h2>\n<ul id="liste"></ul>',
           css: 'body { font-family: system-ui, sans-serif; }\n.chat { padding: 6px 10px; margin: 4px 0; background: #ffe6d9; border-radius: 10px; list-style: none; }',
-          js: 'const chats = ["Biscotte", "Minuit", "Caramel"];\nconst liste = document.querySelector("#liste");\n\n// Pour chaque chat : créer un li, le remplir, l\'ajouter\n',
+          js: 'const chats = ["Yuna", "Plume", "Ulysse"];\nconst liste = document.querySelector("#liste");\n\n// Pour chaque chat : créer un li, le remplir, l\'ajouter\n',
           checks: [
             { label: 'La liste contient 3 éléments <code>&lt;li&gt;</code>', test: u => u.count('#liste li') === 3 },
-            { label: 'Ils affichent Biscotte, Minuit, Caramel dans l’ordre', test: u => u.$$('#liste li').map(li => u.text(li)).join() === 'Biscotte,Minuit,Caramel' },
+            { label: 'Ils affichent Yuna, Plume, Ulysse dans l’ordre', test: u => u.$$('#liste li').map(li => u.text(li)).join() === 'Yuna,Plume,Ulysse' },
             { label: 'Chaque <code>&lt;li&gt;</code> a la classe « chat »', test: u => u.count('#liste li.chat') === 3 },
           ],
           hint: 'Une boucle <code>for (const nom of chats) { … }</code> ou <code>chats.forEach(nom =&gt; { … })</code>, et dedans les 4 étapes : <code>createElement</code>, <code>textContent</code>, <code>classList.add</code>, <code>append</code>.',
-          solution: { js: 'const chats = ["Biscotte", "Minuit", "Caramel"];\nconst liste = document.querySelector("#liste");\n\nfor (const nom of chats) {\n  const li = document.createElement("li");\n  li.textContent = nom;\n  li.classList.add("chat");\n  liste.append(li);\n}\n' } },
+          solution: { js: 'const chats = ["Yuna", "Plume", "Ulysse"];\nconst liste = document.querySelector("#liste");\n\nfor (const nom of chats) {\n  const li = document.createElement("li");\n  li.textContent = nom;\n  li.classList.add("chat");\n  liste.append(li);\n}\n' } },
       ],
     },
 
@@ -1262,7 +1262,7 @@ li.remove();                              // et pour le retirer` },
         { t: 'code', lang: 'js', code: `const bouton = document.querySelector("#like");
 
 bouton.addEventListener("click", () => {
-  console.log("Quelqu'un aime Biscotte !");
+  console.log("Quelqu'un aime Yuna !");
 });
 // La fonction fléchée est un callback : elle n'est PAS exécutée maintenant,
 // mais à chaque clic, aussi longtemps que la page est ouverte.` },
@@ -1293,7 +1293,7 @@ formulaire.addEventListener("submit", (event) => {
         { t: 'dev', html: '<ul><li>« <b>Un listener</b> » / « <b>un écouteur</b> » / « <b>un handler</b> » : la fonction qui réagit à l’événement.</li><li>« <b>Brancher un événement</b> » / « <b>binder</b> » : ajouter l’écouteur.</li><li>« <b>Le bubbling</b> » : un événement « remonte » vers les parents. Un clic sur un bouton est aussi un clic sur la carte qui le contient.</li><li>« <b>Debounce</b> » : attendre que l’utilisatrice ait fini de taper avant de lancer une recherche, pour ne pas envoyer une requête par lettre.</li></ul>' },
         { t: 'quiz', q: 'Dans <code>bouton.addEventListener("click", afficher)</code>, pourquoi n’écrit-on pas <code>afficher()</code> avec des parenthèses ?', choices: ['C’est une faute de frappe, il faut les parenthèses', 'Avec les parenthèses, afficher serait exécutée tout de suite, au lieu d’être donnée pour plus tard', 'Les parenthèses sont interdites avec addEventListener', 'Aucune différence'], answer: 1, explain: '<code>afficher</code> = la recette, qu’on confie au bouton. <code>afficher()</code> = exécuter la recette immédiatement et donner son <i>résultat</i> (souvent <code>undefined</code>) au bouton. Classique source de bug !' },
         { t: 'ex', kind: 'dom', title: 'Le bouton J’aime', task: 'À chaque clic sur le bouton, ajoute 1 à <code>likes</code> et affiche la nouvelle valeur dans <code>#compteur</code>. Ajoute aussi la classe <code>aime</code> au bouton (le cœur devient plein). Clique dans l’aperçu pour tester.',
-          html: '<button id="like" type="button">♡ J’aime</button>\n<p><span id="compteur">0</span> personnes aiment Biscotte</p>',
+          html: '<button id="like" type="button">♡ J’aime</button>\n<p><span id="compteur">0</span> personnes aiment Yuna</p>',
           css: 'body { font-family: system-ui, sans-serif; }\n#like { font: inherit; font-weight: bold; padding: 10px 18px; border-radius: 99px; border: 2px solid #2a1a33; background: #fff; cursor: pointer; }\n#like.aime { background: #ff8fab; }',
           js: 'const bouton = document.querySelector("#like");\nconst compteur = document.querySelector("#compteur");\nlet likes = 0;\n\nbouton.addEventListener("click", () => {\n  // ajoute 1 à likes, puis affiche-le dans compteur\n\n});\n',
           checks: [
@@ -1304,7 +1304,7 @@ formulaire.addEventListener("submit", (event) => {
           hint: 'Dans le callback : <code>likes++;</code>, puis <code>compteur.textContent = likes;</code>, puis <code>bouton.classList.add("aime");</code>.',
           solution: { js: 'const bouton = document.querySelector("#like");\nconst compteur = document.querySelector("#compteur");\nlet likes = 0;\n\nbouton.addEventListener("click", () => {\n  likes++;\n  compteur.textContent = likes;\n  bouton.classList.add("aime");\n});\n' } },
         { t: 'ex', kind: 'dom', title: 'Le mode sombre', task: 'Au clic sur le bouton, bascule (<code>toggle</code>) la classe <code>sombre</code> sur <code>document.body</code> (c’est la balise <code>&lt;body&gt;</code> de la page, déjà toute prête : pas besoin de <code>querySelector</code>). Bonus exigé : le bouton affiche <code>Mode clair</code> quand le mode sombre est actif, et <code>Mode sombre</code> sinon.',
-          html: '<button id="theme" type="button">Mode sombre</button>\n<h1>Refuge des Pattes Douces</h1>\n<p>Biscotte, Minuit et Caramel t’attendent.</p>',
+          html: '<button id="theme" type="button">Mode sombre</button>\n<h1>Refuge des Pattes Douces</h1>\n<p>Yuna, Plume et Ulysse t’attendent.</p>',
           css: 'body { font-family: system-ui, sans-serif; padding: 12px; transition: background .3s, color .3s; }\nbody.sombre { background: #2a1a33; color: #fff3ea; }\n#theme { font: inherit; padding: 8px 16px; border-radius: 99px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }',
           js: 'const bouton = document.querySelector("#theme");\n\n// Au clic : bascule la classe "sombre" sur document.body\n// puis change le texte du bouton\n',
           checks: [
@@ -1320,20 +1320,20 @@ formulaire.addEventListener("submit", (event) => {
           css: 'body { font-family: system-ui, sans-serif; }\nlabel { display: block; font-weight: bold; margin-bottom: 4px; }\ninput { font: inherit; padding: 8px; border: 2px solid #2a1a33; border-radius: 8px; width: 100%; max-width: 280px; }\n.erreur { color: #b3261e; }\n.ok { color: #0f7f5f; }',
           js: 'const champ = document.querySelector("#email");\nconst message = document.querySelector("#message");\n\nchamp.addEventListener("input", (event) => {\n  const valeur = event.target.value;\n  // ton if / else ici\n\n});\n',
           checks: [
-            { label: 'Taper « biscotte » affiche « Adresse invalide »', test: u => { const i = u.$('#email'); i.value = 'biscotte'; i.dispatchEvent(new Event('input', { bubbles: true })); return /adresse invalide/i.test(u.text(u.$('#message'))); } },
-            { label: 'Taper « biscotte@refuge.fr » affiche « Adresse valide »', test: u => { const i = u.$('#email'); i.value = 'biscotte@refuge.fr'; i.dispatchEvent(new Event('input', { bubbles: true })); return /^adresse valide/i.test(u.text(u.$('#message'))); } },
-            { label: 'Le message a la classe « ok » ou « erreur » (jamais les deux)', test: u => { const i = u.$('#email'), m = u.$('#message'); const ok1 = m.classList.contains('ok') && !m.classList.contains('erreur'); i.value = 'minuit'; i.dispatchEvent(new Event('input', { bubbles: true })); return ok1 && m.classList.contains('erreur') && !m.classList.contains('ok'); } },
+            { label: 'Taper « yuna » affiche « Adresse invalide »', test: u => { const i = u.$('#email'); i.value = 'yuna'; i.dispatchEvent(new Event('input', { bubbles: true })); return /adresse invalide/i.test(u.text(u.$('#message'))); } },
+            { label: 'Taper « yuna@refuge.fr » affiche « Adresse valide »', test: u => { const i = u.$('#email'); i.value = 'yuna@refuge.fr'; i.dispatchEvent(new Event('input', { bubbles: true })); return /^adresse valide/i.test(u.text(u.$('#message'))); } },
+            { label: 'Le message a la classe « ok » ou « erreur » (jamais les deux)', test: u => { const i = u.$('#email'), m = u.$('#message'); const ok1 = m.classList.contains('ok') && !m.classList.contains('erreur'); i.value = 'plume'; i.dispatchEvent(new Event('input', { bubbles: true })); return ok1 && m.classList.contains('erreur') && !m.classList.contains('ok'); } },
           ],
           hint: '<code>valeur.includes("@")</code>. Pour les classes : <code>message.className = "ok";</code> remplace toutes les classes d’un coup (ou <code>classList.add</code> + <code>classList.remove</code>).',
           solution: { js: 'const champ = document.querySelector("#email");\nconst message = document.querySelector("#message");\n\nchamp.addEventListener("input", (event) => {\n  const valeur = event.target.value;\n  if (valeur.includes("@")) {\n    message.textContent = "Adresse valide";\n    message.className = "ok";\n  } else {\n    message.textContent = "Adresse invalide";\n    message.className = "erreur";\n  }\n});\n' } },
         { t: 'ex', kind: 'dom', title: 'Filtrer la liste des chats', task: 'Le mini-projet final : à chaque frappe dans le champ, cache les <code>&lt;li&gt;</code> dont le nom ne contient pas la recherche (<code>li.hidden = true</code>) et montre les autres (<code>li.hidden = false</code>). La recherche doit ignorer les majuscules.',
-          html: '<label for="filtre">Chercher un chat</label>\n<input id="filtre" type="search">\n<ul id="chats">\n  <li>Biscotte</li>\n  <li>Minuit</li>\n  <li>Caramel</li>\n  <li>Mimi</li>\n  <li>Pistache</li>\n</ul>',
+          html: '<label for="filtre">Chercher un chat</label>\n<input id="filtre" type="search">\n<ul id="chats">\n  <li>Yuna</li>\n  <li>Plume</li>\n  <li>Ulysse</li>\n  <li>Mimi</li>\n  <li>Pistache</li>\n</ul>',
           css: 'body { font-family: system-ui, sans-serif; }\nlabel { display: block; font-weight: bold; margin-bottom: 4px; }\ninput { font: inherit; padding: 8px; border: 2px solid #2a1a33; border-radius: 8px; }\nli { padding: 4px 0; }',
           js: 'const champ = document.querySelector("#filtre");\nconst items = document.querySelectorAll("#chats li");\n\nchamp.addEventListener("input", () => {\n  const recherche = champ.value.toLowerCase();\n  // pour chaque li : le cacher ou le montrer\n\n});\n',
           lines: 10,
           checks: [
-            { label: 'Taper « mi » ne laisse que Minuit et Mimi', test: u => { const i = u.$('#filtre'); i.value = 'mi'; i.dispatchEvent(new Event('input', { bubbles: true })); return u.$$('#chats li').filter(li => u.css(li, 'display') !== 'none').map(li => u.text(li)).join() === 'Minuit,Mimi'; } },
-            { label: '« CARA » (en majuscules) trouve Caramel', test: u => { const i = u.$('#filtre'); i.value = 'CARA'; i.dispatchEvent(new Event('input', { bubbles: true })); return u.$$('#chats li').filter(li => u.css(li, 'display') !== 'none').map(li => u.text(li)).join() === 'Caramel'; } },
+            { label: 'Taper « u » ne laisse que Yuna, Plume et Ulysse', test: u => { const i = u.$('#filtre'); i.value = 'u'; i.dispatchEvent(new Event('input', { bubbles: true })); return u.$$('#chats li').filter(li => u.css(li, 'display') !== 'none').map(li => u.text(li)).join() === 'Yuna,Plume,Ulysse'; } },
+            { label: '« YUN » (en majuscules) trouve Yuna', test: u => { const i = u.$('#filtre'); i.value = 'YUN'; i.dispatchEvent(new Event('input', { bubbles: true })); return u.$$('#chats li').filter(li => u.css(li, 'display') !== 'none').map(li => u.text(li)).join() === 'Yuna'; } },
             { label: 'Vider le champ réaffiche les 5 chats', test: u => { const i = u.$('#filtre'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); return u.$$('#chats li').filter(li => u.css(li, 'display') !== 'none').length === 5; } },
           ],
           hint: '<code>items.forEach(li =&gt; { … })</code>. Le nom en minuscules : <code>li.textContent.toLowerCase()</code>. Et <code>li.hidden = !nom.includes(recherche);</code> fait tout en une ligne.',
@@ -1358,7 +1358,7 @@ formulaire.addEventListener("submit", (event) => {
         { t: 'p', html: '<code>fetch(adresse)</code> envoie une [[requête HTTP]] à une [[API]] et renvoie une promesse. La réponse arrive en deux temps : d’abord l’enveloppe (le <b>statut</b> : 200 OK, 404 non trouvé, 500 erreur serveur…), puis le contenu, qu’on lit avec <code>.json()</code>, lui aussi asynchrone.' },
         { t: 'code', lang: 'js', code: `async function chargerChats() {
   try {
-    const reponse = await fetch("https://api.refuge-biscotte.test/chats");
+    const reponse = await fetch("https://api.refuge-yuna.test/chats");
     if (!reponse.ok) {                     // 404, 500… : la promesse est tenue quand même !
       throw new Error("Erreur " + reponse.status);
     }
@@ -1390,14 +1390,14 @@ chargerChats();` },
           js: 'const URL_CHATS = "' + API + '/chats";\n\n',
           checks: [
             { label: '« Chargement… » s’affiche en premier', test: '/^chargement/i.test(__logs[0] || "")' },
-            { label: 'Puis Biscotte, Minuit et Caramel, une ligne chacun', test: '["Biscotte", "Minuit", "Caramel"].every(n => __logs.indexOf(n) > 0)' },
+            { label: 'Puis Yuna, Plume et Ulysse, une ligne chacun', test: '["Yuna", "Plume", "Ulysse"].every(n => __logs.indexOf(n) > 0)' },
           ],
           hint: '<code>console.log("Chargement…");</code>, les deux <code>await</code>, puis <code>chats.forEach(chat =&gt; console.log(chat.nom));</code>',
           solution: { js: 'const URL_CHATS = "' + API + '/chats";\n\nconsole.log("Chargement…");\nconst reponse = await fetch(URL_CHATS);\nconst chats = await reponse.json();\nchats.forEach(chat => console.log(chat.nom));\n' } },
         { t: 'ex', kind: 'js', async: true, mock: { [API + '/chats/1']: CHATS_API[0], [API + '/chats/99']: { __status: 404, body: { erreur: 'Chat inconnu' } } }, title: 'Le chat qui n’existe pas (404)', task: 'La fiche du chat 99 n’existe pas : le serveur répond 404, et le code affiche « Fiche de undefined ». Dans la fonction, teste <code>reponse.ok</code> : si c’est faux, affiche <code>Chat inconnu</code> et arrête la fonction avec <code>return</code>.',
           js: 'async function afficherChat(id) {\n  const reponse = await fetch(`' + API + '/chats/${id}`);\n  const chat = await reponse.json();\n  console.log(`Fiche de ${chat.nom}`);\n}\n\nawait afficherChat(1);\nawait afficherChat(99);\n',
           checks: [
-            { label: 'Le chat 1 affiche « Fiche de Biscotte »', test: '__logs.includes("Fiche de Biscotte")' },
+            { label: 'Le chat 1 affiche « Fiche de Yuna »', test: '__logs.includes("Fiche de Yuna")' },
             { label: 'Plus aucun « undefined » dans la console', test: '!__logs.some(l => l.includes("undefined"))' },
             { label: 'Le chat 99 affiche « Chat inconnu »', test: '__logs.some(l => /inconnu/i.test(l))' },
           ],
@@ -1423,7 +1423,7 @@ PB.terms([
   { term: 'Variable', cat: 'JavaScript', also: ['variables', 'let', 'const', 'constante'], def: 'Une boîte étiquetée qui garde une valeur en mémoire. On la crée avec <code>let</code> (valeur qui peut changer) ou <code>const</code> (valeur fixe, à préférer par défaut). <code>var</code> est l’ancienne façon, à éviter.', say: '« Mets ça dans une variable » = range la valeur pour la réutiliser plus loin.' },
   { term: 'camelCase', cat: 'JavaScript', also: ['camel case'], def: 'Convention de nommage : mots collés, majuscule à chaque nouveau mot (<code>nombreDeChats</code>). Standard en JavaScript pour les variables et fonctions.' },
   { term: 'Type', cat: 'JavaScript', also: ['types', 'typeof', 'type de données'], def: 'La famille d’une valeur : <code>string</code> (texte), <code>number</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, objet… <code>typeof valeur</code> donne le type. Mélanger des types crée des surprises (<code>"5" + 3</code> → <code>"53"</code>).' },
-  { term: 'Chaîne de caractères', cat: 'JavaScript', also: ['string', 'chaîne', 'chaine'], def: 'Une valeur de type texte, entre guillemets : <code>"Biscotte"</code>. Ce qu’on lit dans un champ de formulaire est toujours une chaîne, même « 42 ».' },
+  { term: 'Chaîne de caractères', cat: 'JavaScript', also: ['string', 'chaîne', 'chaine'], def: 'Une valeur de type texte, entre guillemets : <code>"Yuna"</code>. Ce qu’on lit dans un champ de formulaire est toujours une chaîne, même « 42 ».' },
   { term: 'Booléen', cat: 'JavaScript', also: ['boolean', 'true', 'false'], def: 'Une valeur qui ne peut être que <code>true</code> (vrai) ou <code>false</code> (faux). Résultat de toute comparaison.', say: 'On nomme souvent les booléens <code>estOuvert</code>, <code>isLoading</code>, <code>hasError</code>.' },
   { term: 'undefined', cat: 'JavaScript', also: ['undefined is not a function'], def: '« Pas de valeur » : une variable jamais remplie, une propriété qui n’existe pas, une fonction sans <code>return</code>. Source du fameux « Bonjour undefined » à l’écran.', say: '« undefined is not a function » : on a appelé avec <code>()</code> quelque chose qui n’existe pas, souvent un nom mal écrit.' },
   { term: 'null', cat: 'JavaScript', def: 'Valeur « vide, exprès » : on indique volontairement qu’il n’y a rien (pas de photo, aucun élément trouvé par <code>querySelector</code>).', say: '« Le champ est nullable » = il peut être vide : prévois ce cas dans le design.' },
@@ -1431,14 +1431,14 @@ PB.terms([
   { term: 'Opérateur', cat: 'JavaScript', also: ['opérateurs', '===', 'modulo'], def: 'Symbole qui calcule ou compare : <code>+ - * / %</code>, <code>=== !== &gt; &lt;</code>, <code>&& || !</code>. On compare toujours avec <code>===</code> (valeur et type), jamais <code>==</code>.' },
   { term: 'Condition', cat: 'JavaScript', also: ['conditions', 'if', 'else', 'ternaire', 'switch'], def: 'Instruction qui choisit quoi exécuter selon qu’une expression est vraie ou fausse : <code>if (…) { … } else { … }</code>, le ternaire <code>c ? a : b</code>, ou <code>switch</code>.' },
   { term: 'Boucle', cat: 'JavaScript', also: ['boucles', 'for', 'while', 'itérer', 'itération', 'boucle infinie'], def: 'Répète un bloc de code : <code>for</code> (avec compteur), <code>while</code> (tant que…), <code>for…of</code> (chaque élément d’une liste). Si la condition ne devient jamais fausse : boucle infinie, la page se fige.' },
-  { term: 'Fonction', cat: 'JavaScript', also: ['fonctions', 'function'], def: 'Une recette nommée et réutilisable : elle reçoit des paramètres, exécute du code et peut renvoyer un résultat. On l’<b>appelle</b> avec des parenthèses : <code>saluer("Biscotte")</code>.', say: '« Fais-en une fonction » = évite de copier-coller ce code à plusieurs endroits.' },
-  { term: 'Paramètre', cat: 'JavaScript', also: ['paramètres', 'argument', 'arguments'], def: 'Une entrée d’une fonction. Dans <code>function saluer(nom)</code>, <code>nom</code> est le paramètre ; dans l’appel <code>saluer("Minuit")</code>, <code>"Minuit"</code> est l’<b>argument</b>.' },
+  { term: 'Fonction', cat: 'JavaScript', also: ['fonctions', 'function'], def: 'Une recette nommée et réutilisable : elle reçoit des paramètres, exécute du code et peut renvoyer un résultat. On l’<b>appelle</b> avec des parenthèses : <code>saluer("Yuna")</code>.', say: '« Fais-en une fonction » = évite de copier-coller ce code à plusieurs endroits.' },
+  { term: 'Paramètre', cat: 'JavaScript', also: ['paramètres', 'argument', 'arguments'], def: 'Une entrée d’une fonction. Dans <code>function saluer(nom)</code>, <code>nom</code> est le paramètre ; dans l’appel <code>saluer("Plume")</code>, <code>"Plume"</code> est l’<b>argument</b>.' },
   { term: 'return', cat: 'JavaScript', also: ['valeur de retour', 'retourner', 'renvoyer'], def: 'Mot-clé qui termine une fonction et <b>renvoie</b> une valeur à l’endroit où elle a été appelée. Sans <code>return</code>, une fonction renvoie <code>undefined</code>. À ne pas confondre avec <code>console.log</code>, qui ne fait qu’afficher.' },
   { term: 'Fonction fléchée', cat: 'JavaScript', also: ['arrow function', '=>', 'fléchée'], def: 'Écriture courte d’une fonction avec <code>=&gt;</code> : <code>const doubler = n =&gt; n * 2;</code>. Omniprésente dans le code moderne, surtout comme callback.' },
   { term: 'Callback', cat: 'JavaScript', also: ['fonction de rappel', 'callbacks'], def: 'Une fonction qu’on donne à une autre fonction pour qu’elle l’appelle plus tard : à chaque élément (<code>map</code>, <code>filter</code>), à chaque clic (<code>addEventListener</code>), à l’arrivée d’une réponse.', say: '« Tu passes un callback au listener » = tu donnes au bouton la fonction à exécuter au clic.' },
   { term: 'Portée', cat: 'JavaScript', also: ['scope'], def: 'La zone du code où une variable existe. Une variable créée dans une fonction ou un bloc <code>{ }</code> n’est pas visible à l’extérieur.', say: '« Elle n’est pas dans le scope » = la variable n’existe pas à cet endroit du code.' },
-  { term: 'Tableau', cat: 'JavaScript', also: ['tableaux', 'array', 'index', 'indice', 'map', 'filter', 'find', 'forEach'], def: 'Une liste ordonnée de valeurs : <code>["Biscotte", "Minuit"]</code>. Chaque élément a un <b>index</b> qui commence à 0. Méthodes clés : <code>push</code>, <code>pop</code>, <code>includes</code>, <code>map</code>, <code>filter</code>, <code>find</code>, <code>forEach</code>.' },
-  { term: 'Objet', cat: 'JavaScript', also: ['objets', 'object', 'propriété', 'propriétés', 'clé'], def: 'Une fiche qui regroupe des <b>propriétés</b> (clé : valeur) : <code>{ nom: "Biscotte", age: 3 }</code>. On lit une propriété avec un point : <code>chat.nom</code>.' },
+  { term: 'Tableau', cat: 'JavaScript', also: ['tableaux', 'array', 'index', 'indice', 'map', 'filter', 'find', 'forEach'], def: 'Une liste ordonnée de valeurs : <code>["Yuna", "Plume"]</code>. Chaque élément a un <b>index</b> qui commence à 0. Méthodes clés : <code>push</code>, <code>pop</code>, <code>includes</code>, <code>map</code>, <code>filter</code>, <code>find</code>, <code>forEach</code>.' },
+  { term: 'Objet', cat: 'JavaScript', also: ['objets', 'object', 'propriété', 'propriétés', 'clé'], def: 'Une fiche qui regroupe des <b>propriétés</b> (clé : valeur) : <code>{ nom: "Yuna", age: 3 }</code>. On lit une propriété avec un point : <code>chat.nom</code>.' },
   { term: 'Méthode', cat: 'JavaScript', also: ['méthodes'], def: 'Une fonction rangée dans un objet, appelée avec un point : <code>console.log()</code>, <code>chats.push()</code>, <code>el.classList.add()</code>.' },
   { term: 'JSON', cat: 'JavaScript', def: '<i>JavaScript Object Notation</i> : format texte pour échanger des données (objets, tableaux) entre serveur et navigateur. Clés entre guillemets doubles, pas de virgule finale. <code>JSON.parse</code> (texte → objet), <code>JSON.stringify</code> (objet → texte).', say: '« L’API renvoie du JSON » = les données arrivent sous ce format texte.' },
   { term: 'DOM', cat: 'JavaScript', also: ['document object model', 'querySelector'], def: '<i>Document Object Model</i> : la représentation de la page en arbre d’objets, que JavaScript peut lire et modifier (<code>document.querySelector</code>, <code>textContent</code>, <code>classList</code>, <code>createElement</code>).', say: '« Manipuler le DOM » = modifier la page avec JavaScript.' },
@@ -1454,7 +1454,7 @@ PB.terms([
 
 /* ---------- Antisèche ---------- */
 PB.memo({ title: 'JavaScript : la syntaxe', color: '#ffc847', rows: [
-  ['const nom = "Biscotte";', 'Constante (choix par défaut)'],
+  ['const nom = "Yuna";', 'Constante (choix par défaut)'],
   ['let age = 3;  age = 4;', 'Variable qui peut changer'],
   ['console.log(a, b);', 'Afficher dans la console'],
   ['// …   /* … */', 'Commentaires'],
@@ -1475,7 +1475,7 @@ PB.memo({ title: 'JavaScript : la syntaxe', color: '#ffc847', rows: [
   ['liste.map(x => …)', 'Transformer chaque élément'],
   ['liste.filter(x => …)', 'Garder ceux qui passent le test'],
   ['liste.find(x => …)', 'Le premier qui passe le test'],
-  ['{ nom: "Minuit", age: 5 }', 'Objet ; <code>chat.nom</code> pour lire'],
+  ['{ nom: "Plume", age: 5 }', 'Objet ; <code>chat.nom</code> pour lire'],
 ] });
 PB.memo({ title: 'JavaScript : page, événements, réseau', color: '#ffc847', rows: [
   ['document.querySelector(".x")', 'Premier élément trouvé (ou <code>null</code>)'],

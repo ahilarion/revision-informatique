@@ -112,16 +112,16 @@ const DIS_INFO = {
 };
 const DIS = [
   {
-    label: 'Un lien', html: '<a href="adoption.html">Adopter Biscotte</a>',
+    label: 'Un lien', html: '<a href="adoption.html">Adopter Yuna</a>',
     name: '<code>a</code> vient de <i>anchor</i> (ancre) : c’est un lien.',
     attrs: { href: '<code>href</code> (<i>hypertext reference</i>) : l’adresse où mène le lien.' },
-    parts: [['<', 'chev', 'o'], ['a', 'name', 'o'], [' ', 'sp', 'o'], ['href', 'attr', 'o'], ['=', 'eq', 'o'], ['"adoption.html"', 'val', 'o'], ['>', 'chev', 'o'], ['Adopter Biscotte', 'content', 'c'], ['</a>', 'close', 'f']],
+    parts: [['<', 'chev', 'o'], ['a', 'name', 'o'], [' ', 'sp', 'o'], ['href', 'attr', 'o'], ['=', 'eq', 'o'], ['"adoption.html"', 'val', 'o'], ['>', 'chev', 'o'], ['Adopter Yuna', 'content', 'c'], ['</a>', 'close', 'f']],
   },
   {
-    label: 'Une image (orpheline)', html: '<img src="biscotte.png" alt="Biscotte, chatte rousse" width="90" height="90">',
+    label: 'Une image (orpheline)', html: '<img src="yuna.png" alt="Yuna, chatte écaille de tortue" width="90" height="90">',
     name: '<code>img</code> = image. Elle n’a <b>ni contenu ni balise fermante</b> : c’est une balise <b>orpheline</b> (on dit aussi « élément vide »).',
     attrs: { src: '<code>src</code> (<i>source</i>) : le fichier image à afficher.', alt: '<code>alt</code> (<i>alternative</i>) : le texte lu à la place de l’image par un lecteur d’écran, ou affiché si l’image ne charge pas.' },
-    parts: [['<', 'chev', 'o'], ['img', 'name', 'o'], [' ', 'sp', 'o'], ['src', 'attr', 'o'], ['=', 'eq', 'o'], ['"biscotte.png"', 'val', 'o'], [' ', 'sp', 'o'], ['alt', 'attr', 'o'], ['=', 'eq', 'o'], ['"Biscotte, chatte rousse"', 'val', 'o'], ['>', 'chev', 'o']],
+    parts: [['<', 'chev', 'o'], ['img', 'name', 'o'], [' ', 'sp', 'o'], ['src', 'attr', 'o'], ['=', 'eq', 'o'], ['"yuna.png"', 'val', 'o'], [' ', 'sp', 'o'], ['alt', 'attr', 'o'], ['=', 'eq', 'o'], ['"Yuna, chatte écaille de tortue"', 'val', 'o'], ['>', 'chev', 'o']],
   },
   {
     label: 'Des balises imbriquées', html: '<p class="intro">Bienvenue au <strong>refuge</strong> !</p>',
@@ -371,19 +371,19 @@ const SR = {
 </div>
 <div class="titre">Nos chats à adopter</div>
 <div class="carte">
-  <img src="biscotte.png">
+  <img src="yuna.png">
   <div>
-    <div class="nom">Biscotte</div>
-    <div class="bouton">Adopter Biscotte</div>
+    <div class="nom">Yuna</div>
+    <div class="bouton">Adopter Yuna</div>
   </div>
 </div>`,
     say: [
       ['« Refuge des Pattes »', 'Du texte, rien de plus.'],
       ['« Accueil » « Adopter » « Contact »', 'Trois bouts de texte : ce ne sont ni des liens, ni un menu.'],
       ['« Nos chats à adopter »', 'Pas annoncé comme un titre : impossible d’y sauter.'],
-      ['« biscotte.png » ou « image »', 'Pas de alt : certains lecteurs épellent le nom du fichier.'],
-      ['« Biscotte »', 'Encore du texte.'],
-      ['« Adopter Biscotte »', 'Pas un bouton : ni annoncé, ni atteignable avec la touche Tab.'],
+      ['« yuna.png » ou « image »', 'Pas de alt : certains lecteurs épellent le nom du fichier.'],
+      ['« Yuna »', 'Encore du texte.'],
+      ['« Adopter Yuna »', 'Pas un bouton : ni annoncé, ni atteignable avec la touche Tab.'],
     ],
     sum: 'Repères : aucun · Titres : 0 · Liens : 0 · Atteignables au clavier : 0',
   },
@@ -401,10 +401,10 @@ const SR = {
 <main>
   <h1 class="titre">Nos chats à adopter</h1>
   <article class="carte">
-    <img src="biscotte.png" alt="Biscotte, chatte rousse, roulée en boule">
+    <img src="yuna.png" alt="Yuna, chatte écaille de tortue, assise bien droite">
     <div>
-      <h2 class="nom">Biscotte</h2>
-      <button class="bouton" type="button">Adopter Biscotte</button>
+      <h2 class="nom">Yuna</h2>
+      <button class="bouton" type="button">Adopter Yuna</button>
     </div>
   </article>
 </main>`,
@@ -414,9 +414,9 @@ const SR = {
       ['« Lien, Accueil » …', 'Chaque lien est annoncé et atteignable au clavier.'],
       ['« Principal »', 'Le main : on peut « sauter le menu » et arriver ici.'],
       ['« Titre, niveau 1, Nos chats à adopter »', 'Navigation par titres possible (touche H dans NVDA ou JAWS).'],
-      ['« Image, Biscotte, chatte rousse, roulée en boule »', 'Le alt décrit l’image.'],
-      ['« Titre, niveau 2, Biscotte »', 'Le plan de la page est clair.'],
-      ['« Bouton, Adopter Biscotte »', 'Annoncé comme bouton, activable avec Entrée ou Espace.'],
+      ['« Image, Yuna, chatte écaille de tortue, assise bien droite »', 'Le alt décrit l’image.'],
+      ['« Titre, niveau 2, Yuna »', 'Le plan de la page est clair.'],
+      ['« Bouton, Adopter Yuna »', 'Annoncé comme bouton, activable avec Entrée ou Espace.'],
     ],
     sum: 'Repères : bannière, navigation, principal · Titres : 2 · Liens : 3 · Atteignables au clavier : 4',
   },
@@ -447,10 +447,10 @@ PB.widget('html-sr', (el) => {
 const BUGS = [
   ['<h1>Le refuge des Pattes</h1>', 0, 'Correct.'],
   ['<h2>Nos chats</h3>', 1, 'Ouvert en h2, fermé en h3 : la fermante doit avoir le même nom que l’ouvrante.'],
-  ['<img src="minuit.jpg">', 1, 'Il manque l’attribut alt : c’est une erreur pour le validateur, et un trou pour les lecteurs d’écran.'],
-  ['<p>Minuit adore <em>les <strong>boîtes</em></strong>.</p>', 1, 'Imbrication croisée : la dernière ouverte (strong) doit être la première fermée.'],
+  ['<img src="plume.jpg">', 1, 'Il manque l’attribut alt : c’est une erreur pour le validateur, et un trou pour les lecteurs d’écran.'],
+  ['<p>Plume adore <em>les <strong>boîtes</em></strong>.</p>', 1, 'Imbrication croisée : la dernière ouverte (strong) doit être la première fermée.'],
   ['<p>Il a 5 ans.<br>Il est très doux.</p>', 0, 'Correct : <br> est une balise orpheline, pas besoin de </br>.'],
-  ['<a href="adoption.html>Adopter Minuit</a>', 1, 'Guillemet fermant oublié après adoption.html : le navigateur avale la suite comme si c’était l’adresse.'],
+  ['<a href="adoption.html>Adopter Plume</a>', 1, 'Guillemet fermant oublié après adoption.html : le navigateur avale la suite comme si c’était l’adresse.'],
   ['<img src="pelote.png" alt="">', 0, 'Correct : alt vide = image décorative, le lecteur d’écran l’ignore.'],
   ['<label for="email">E-mail</label> <input type="email" id="mail">', 1, 'Le for du label (« email ») ne correspond pas à l’id du champ (« mail ») : ils ne sont pas reliés.'],
   ['<ul><li>Croquettes</li><li>Litière</li></ul>', 0, 'Correct.'],
@@ -495,7 +495,7 @@ L.push({
     { t: 'dev', html: 'Un dev dira « mets une balise <i>p</i> » ou « l’élément <i>p</i> » sans faire la différence : c’est normal. Le mot exact pour <code>&lt;p&gt;…&lt;/p&gt;</code> en entier est <b>élément</b>. On prononce les balises par leur nom : « un h1 », « une div », « un a », « un ul-li ». Et tu entendras souvent « le markup » ou « le balisage » pour parler du HTML d’une page.' },
     { t: 'h', text: 'Les poupées russes : l’imbrication' },
     { t: 'p', html: 'Une balise peut en contenir d’autres, qui en contiennent d’autres… comme des poupées russes. On parle d’[[imbrication]], et de relations familiales : <b>parent</b>, <b>enfant</b>, <b>frères et sœurs</b> (éléments côte à côte dans le même parent).' },
-    { t: 'widget', name: 'html-boxes', code: '<article>\n  <h2>Biscotte</h2>\n  <p>Chatte <strong>rousse</strong>, 3 ans.</p>\n  <p>Adore les <em>cartons</em>.</p>\n</article>' },
+    { t: 'widget', name: 'html-boxes', code: '<article>\n  <h2>Yuna</h2>\n  <p>Chatte <strong>écaille de tortue</strong>, 3 ans.</p>\n  <p>Adore les <em>cartons</em>.</p>\n</article>' },
     { t: 'warn', html: `La règle d’or : <b>la dernière balise ouverte est la première fermée</b>. Une poupée doit être refermée avant celle qui la contient.<br>Juste : ${C('<p>Très <strong>doux</strong></p>')}<br>Faux (balises croisées) : ${C('<p>Très <strong>doux</p></strong>')}` },
     { t: 'h', text: 'Les balises orphelines' },
     { t: 'p', html: `Certaines balises n’ont <b>pas de contenu</b>, donc pas de fermante : ce sont les balises [[balise orpheline|orphelines]] (« éléments vides » dans la doc officielle). Les plus courantes : ${C('<img>')} (image), ${C('<br>')} (retour à la ligne), ${C('<hr>')} (séparation thématique), ${C('<input>')} (champ de formulaire), ${C('<meta>')} et ${C('<link>')} (infos dans le head).` },
@@ -504,10 +504,10 @@ L.push({
     { t: 'p', html: `Un [[commentaire HTML|commentaire]] s’écrit entre ${C('<!--')} et ${C('-->')}. Le navigateur l’ignore complètement : c’est un post-it pour les humains qui lisent le code.` },
     { t: 'p', html: 'L’<b>indentation</b> (les espaces en début de ligne) montre visuellement qui est dans qui. Le navigateur s’en moque, mais tes collègues (et toi dans trois semaines) non. Convention courante : 2 espaces par niveau. Essaie : ajoute des espaces ou des retours à la ligne dans le texte, l’aperçu ne bouge pas.' },
     { t: 'demo', html: '<!-- Ce commentaire est invisible dans l’aperçu -->\n<p>Plusieurs      espaces\n   et des retours à la ligne\n   ne changent rien.</p>\n<p>Pour aller à la ligne<br>il faut une balise br.</p>', caption: 'Le navigateur fusionne les espaces et retours à la ligne en un seul espace.' },
-    { t: 'quiz', q: 'Laquelle de ces lignes est correctement imbriquée ?', choices: [C('<p><em>Minuit dort</p></em>'), C('<p><em>Minuit dort</em></p>'), C('<em><p>Minuit dort</em></p>'), C('<p><em>Minuit dort</p>')], answer: 1, explain: 'On ouvre p, puis em ; on ferme donc em d’abord, puis p. La dernière ouverte est la première fermée.' },
+    { t: 'quiz', q: 'Laquelle de ces lignes est correctement imbriquée ?', choices: [C('<p><em>Plume dort</p></em>'), C('<p><em>Plume dort</em></p>'), C('<em><p>Plume dort</em></p>'), C('<p><em>Plume dort</p>')], answer: 1, explain: 'On ouvre p, puis em ; on ferme donc em d’abord, puis p. La dernière ouverte est la première fermée.' },
     { t: 'quiz', q: 'Lesquelles sont des balises orphelines (sans fermante) ?', choices: [C('<img>'), C('<p>'), C('<br>'), C('<input>'), C('<a>')], answer: [0, 2, 3], explain: 'img, br et input n’ont pas de contenu, donc pas de fermante. p et a entourent du contenu : ils se ferment.' },
     { t: 'fill', q: `Quelle est la balise fermante de ${C('<strong>')} ?`, answer: ['</strong>'], placeholder: '</…>' },
-    { t: 'ex', id: 'p1', title: 'Ton premier élément', task: `Écris un paragraphe (balise ${C('<p>')}) qui contient la phrase « Biscotte adore les cartons. » sous le commentaire.`,
+    { t: 'ex', id: 'p1', title: 'Ton premier élément', task: `Écris un paragraphe (balise ${C('<p>')}) qui contient la phrase « Yuna adore les cartons. » sous le commentaire.`,
       html: '<!-- Écris ton paragraphe sous ce commentaire -->\n\n', lines: 4,
       checks: [
         { label: `Il y a un élément ${C('<p>')}`, test: u => u.count('p') >= 1 },
@@ -515,26 +515,26 @@ L.push({
         { label: `La balise est fermée par ${C('</p>')}`, test: u => u.has(/<p(\s[^>]*)?>[\s\S]*?<\/p>/i, 'html') },
       ],
       hint: 'Une ouvrante, le texte, une fermante avec un slash : &lt;p&gt;…&lt;/p&gt;.',
-      solution: { html: '<!-- Écris ton paragraphe sous ce commentaire -->\n<p>Biscotte adore les cartons.</p>\n' },
+      solution: { html: '<!-- Écris ton paragraphe sous ce commentaire -->\n<p>Yuna adore les cartons.</p>\n' },
       success: 'Ton tout premier élément HTML !' },
     { t: 'ex', id: 'strong', title: 'Mettre un mot en valeur', task: `Entoure uniquement le mot « croquettes » avec la balise ${C('<strong>')} (qui signale un mot important). Le reste de la phrase ne doit pas bouger.`,
-      html: '<p>Biscotte réclame ses croquettes à 6 h du matin.</p>', lines: 3,
+      html: '<p>Yuna réclame ses croquettes à 6 h du matin.</p>', lines: 3,
       checks: [
         { label: `Un ${C('<strong>')} est dans le paragraphe`, test: u => !!u.$('p strong') },
         { label: `Le ${C('<strong>')} contient seulement « croquettes »`, test: u => nrm(u.text(u.$('strong'))) === 'croquettes' },
-        { label: 'La phrase est intacte', test: u => nrm(u.text(u.$('p'))) === nrm('Biscotte réclame ses croquettes à 6 h du matin.') },
+        { label: 'La phrase est intacte', test: u => nrm(u.text(u.$('p'))) === nrm('Yuna réclame ses croquettes à 6 h du matin.') },
       ],
       hint: 'Place &lt;strong&gt; juste avant le mot et &lt;/strong&gt; juste après, à l’intérieur du paragraphe.',
-      solution: { html: '<p>Biscotte réclame ses <strong>croquettes</strong> à 6 h du matin.</p>' } },
+      solution: { html: '<p>Yuna réclame ses <strong>croquettes</strong> à 6 h du matin.</p>' } },
     { t: 'ex', id: 'croise', title: 'Répare les poupées russes', task: 'Les balises de ce paragraphe se croisent. Remets-les dans le bon ordre de fermeture, puis ajoute au-dessus un <b>commentaire HTML</b> (le texte que tu veux) qui explique ta correction.',
-      html: '<p>Minuit est <em>très <strong>timide</em></strong> avec les inconnus.</p>', lines: 4,
+      html: '<p>Plume est <em>très <strong>timide</em></strong> avec les inconnus.</p>', lines: 4,
       checks: [
         { label: `${C('</strong>')} est fermée avant ${C('</em>')}`, test: u => u.has(/<\/strong>\s*<\/em>/i, 'html') && !u.has(/<\/em>\s*<\/strong>/i, 'html') },
         { label: '« timide » est toujours en strong, dans le em', test: u => hasText(u, u.$('em strong'), 'timide') },
         { label: 'Il y a un commentaire HTML', test: u => u.has(/<!--[\s\S]*?-->/, 'html') },
       ],
       hint: 'On a ouvert em puis strong : on ferme donc strong, puis em. Un commentaire commence par &lt;!-- et finit par --&gt;.',
-      solution: { html: '<!-- strong est fermé avant em -->\n<p>Minuit est <em>très <strong>timide</strong></em> avec les inconnus.</p>' } },
+      solution: { html: '<!-- strong est fermé avant em -->\n<p>Plume est <em>très <strong>timide</strong></em> avec les inconnus.</p>' } },
   ],
 });
 
@@ -592,7 +592,7 @@ L.push({
     { t: 'h', text: 'À toi de remonter le squelette' },
     { t: 'widget', name: 'html-order', id: 'ordre', title: 'Remets ces lignes dans l’ordre (boutons ↑ ↓)', equiv: [[4, 5]], success: 'Squelette parfait : le doctype en haut, le head avant le body, tout bien fermé.',
       lines: ['<!DOCTYPE html>', '<html lang="fr">', '<head>', '  <meta charset="utf-8">', '  <meta name="viewport" content="width=device-width, initial-scale=1">', '  <title>Refuge des Pattes</title>', '</head>', '<body>', '  <h1>Bienvenue au refuge</h1>', '</body>', '</html>'] },
-    { t: 'ux', html: 'Le <code>&lt;title&gt;</code> est un vrai sujet UX : c’est la première chose qu’annonce un lecteur d’écran à l’ouverture de la page, et ce qui distingue tes 12 onglets ouverts. Mets l’info spécifique d’abord : « Adopter Caramel – Refuge des Pattes » plutôt que « Refuge des Pattes – Adopter Caramel ».' },
+    { t: 'ux', html: 'Le <code>&lt;title&gt;</code> est un vrai sujet UX : c’est la première chose qu’annonce un lecteur d’écran à l’ouverture de la page, et ce qui distingue tes 12 onglets ouverts. Mets l’info spécifique d’abord : « Adopter Ulysse – Refuge des Pattes » plutôt que « Refuge des Pattes – Adopter Ulysse ».' },
     { t: 'dev', html: 'Phrases à connaître : « c’est dans le <b>head</b> », « il manque la <b>balise méta viewport</b> » (si le site est tout petit sur mobile), « ajoute une <b>méta description</b> » (SEO), « le <b>favicon</b> » (l’icône d’onglet). Quand un dev dit « le DOCTYPE », il parle de la toute première ligne.' },
     { t: 'quiz', q: `Où apparaît le texte de la balise ${C('<title>')} ?`, choices: ['Tout en haut de la page, en gros', 'Dans l’onglet du navigateur', 'Dans les résultats de recherche Google', 'Nulle part'], answer: [1, 2], explain: 'Le title ne s’affiche pas dans la page : il apparaît dans l’onglet, les favoris, et comme titre cliquable dans les résultats de recherche. Le gros titre visible, c’est le h1 dans le body.' },
     { t: 'quiz', q: 'Une page s’affiche en minuscule sur téléphone, comme une version ordinateur rétrécie. Que lui manque-t-il probablement ?', choices: [C('<meta charset="utf-8">'), C('<meta name="viewport" content="width=device-width, initial-scale=1">'), C('<!DOCTYPE html>'), C('<title>')], answer: 1, explain: 'Sans viewport, le navigateur mobile simule un écran d’environ 980 px de large puis réduit le tout. C’est LA ligne du responsive.' },
@@ -609,14 +609,14 @@ L.push({
       hint: 'Le doctype s’écrit &lt;!DOCTYPE html&gt;. Les deux balises meta vont dans le head, juste avant le title. Remonte dans la leçon pour l’orthographe exacte de viewport.',
       solution: { html: '<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Refuge des Pattes</title>\n</head>\n<body>\n  <p>Bienvenue au refuge des Pattes !</p>\n</body>\n</html>' } },
     { t: 'ex', id: 'place', title: 'Chaque chose à sa place', task: 'Le titre visible s’est glissé dans le head, et un paragraphe traîne après la fermeture du body. Range-les dans le body, puis ajoute dans le head une <b>méta description</b> (le résumé pour Google).',
-      html: '<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Caramel – Refuge des Pattes</title>\n  <h1>Caramel cherche une famille</h1>\n</head>\n<body>\n  <p>Caramel a 2 ans et adore les genoux.</p>\n</body>\n<p>Contact : 04 12 34 56 78</p>\n</html>', lines: 14,
+      html: '<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Ulysse – Refuge des Pattes</title>\n  <h1>Ulysse cherche une famille</h1>\n</head>\n<body>\n  <p>Ulysse a 2 ans et adore les genoux.</p>\n</body>\n<p>Contact : 04 12 34 56 78</p>\n</html>', lines: 14,
       checks: [
         { label: `Le ${C('<h1>')} est dans le body`, test: u => /<h1[\s>]/i.test(bodyOf(u.src.html)) && !/<h1[\s>]/i.test(headOf(u.src.html)) },
         { label: 'Tous les paragraphes sont dans le body', test: u => { const s = u.src.html; const n = nTags(s, /<p[\s>]/gi); return n >= 2 && nTags(bodyOf(s), /<p[\s>]/gi) === n; } },
         { label: 'Une méta description non vide est dans le head', test: u => /<meta(?=[^>]*name\s*=\s*["']?description)(?=[^>]*content\s*=\s*["'][^"'\s][^"']*["'])[^>]*>/i.test(headOf(u.src.html)) },
       ],
       hint: 'Coupe-colle le h1 juste après &lt;body&gt;, et le paragraphe de contact juste avant &lt;/body&gt;. La description : &lt;meta name="description" content="…"&gt;.',
-      solution: { html: '<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Caramel – Refuge des Pattes</title>\n  <meta name="description" content="Caramel, 2 ans, cherche une famille au refuge des Pattes.">\n</head>\n<body>\n  <h1>Caramel cherche une famille</h1>\n  <p>Caramel a 2 ans et adore les genoux.</p>\n  <p>Contact : 04 12 34 56 78</p>\n</body>\n</html>' } },
+      solution: { html: '<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Ulysse – Refuge des Pattes</title>\n  <meta name="description" content="Ulysse, 2 ans, cherche une famille au refuge des Pattes.">\n</head>\n<body>\n  <h1>Ulysse cherche une famille</h1>\n  <p>Ulysse a 2 ans et adore les genoux.</p>\n  <p>Contact : 04 12 34 56 78</p>\n</body>\n</html>' } },
   ],
 });
 
@@ -628,14 +628,14 @@ L.push({
   summary: 'h1 à h6, p, strong et em, br, blockquote : structurer un texte comme un sommaire, pas comme une affiche.',
   blocks: [
     { t: 'p', html: `Il existe six niveaux de titres, de ${C('<h1>')} (le plus important) à ${C('<h6>')}. Imagine le sommaire d’un livre : le h1 est le titre du livre, les h2 les chapitres, les h3 les parties d’un chapitre…` },
-    { t: 'code', lang: 'html', code: '<h1>Le refuge des Pattes</h1>\n  <h2>Nos chats</h2>\n    <h3>Biscotte</h3>\n    <h3>Minuit</h3>\n  <h2>Venir nous voir</h2>\n    <h3>Horaires</h3>\n    <h3>Accès</h3>', title: 'Le plan d’une page (indenté pour la lecture)' },
+    { t: 'code', lang: 'html', code: '<h1>Le refuge des Pattes</h1>\n  <h2>Nos chats</h2>\n    <h3>Yuna</h3>\n    <h3>Plume</h3>\n  <h2>Venir nous voir</h2>\n    <h3>Horaires</h3>\n    <h3>Accès</h3>', title: 'Le plan d’une page (indenté pour la lecture)' },
     { t: 'cards', items: [
       { title: 'Un seul h1', color: '#ff7a45', html: 'Le h1, c’est le sujet de la page. Le HTML n’interdit pas d’en mettre plusieurs, mais la bonne pratique (accessibilité, SEO) est <b>un seul h1 par page</b>.' },
       { title: 'Pas de saut', color: '#6ec6ff', html: 'Après un h2, on descend en h3, pas en h5. On peut par contre remonter de plusieurs niveaux (d’un h4 à un h2).' },
       { title: 'Jamais pour la taille', color: '#3fd8b0', html: 'On choisit un niveau pour sa <b>place dans le plan</b>, pas pour sa taille. La taille, c’est le travail du CSS.' },
     ] },
     { t: 'p', html: 'Teste : le plan ci-dessous a deux soucis. Corrige le HTML et regarde le sommaire se réparer en direct.' },
-    { t: 'widget', name: 'html-outline', code: '<h1>Refuge des Pattes</h1>\n<h3>Nos chats</h3>\n<p>Douze chats attendent une famille.</p>\n<h4>Biscotte</h4>\n<h4>Minuit</h4>\n<h1>Nous contacter</h1>\n<h2>Horaires</h2>' },
+    { t: 'widget', name: 'html-outline', code: '<h1>Refuge des Pattes</h1>\n<h3>Nos chats</h3>\n<p>Douze chats attendent une famille.</p>\n<h4>Yuna</h4>\n<h4>Plume</h4>\n<h1>Nous contacter</h1>\n<h2>Horaires</h2>' },
     { t: 'ux', html: 'Les personnes aveugles naviguent beaucoup <b>de titre en titre</b> (dans NVDA ou JAWS, la touche H saute au titre suivant), exactement comme toi tu survoles une page des yeux. Dans tes maquettes, annote les niveaux de titres (H1, H2…) : c’est un livrable précieux pour les devs, et ça t’oblige à vérifier que ta hiérarchie visuelle raconte la même chose que le plan.' },
     { t: 'h', text: 'Paragraphes et retours à la ligne' },
     { t: 'p', html: `Chaque bloc de texte va dans un ${C('<p>')}. Le navigateur ajoute un espace entre deux paragraphes. ${C('<br>')} force un retour à la ligne <i>à l’intérieur</i> d’un paragraphe : utile pour une adresse ou un poème, mais <b>jamais pour créer de l’espace</b> (ça, c’est la propriété CSS <code>margin</code>).` },
@@ -662,34 +662,34 @@ L.push({
     ] },
     { t: 'quiz', q: 'Ton titre de section en h2 te paraît trop gros dans la maquette. Que fais-tu ?', choices: ['Je le passe en h4, il sera plus petit', 'Je garde le h2 et je réduis sa taille en CSS', 'Je le mets dans un p en gras'], answer: 1, explain: 'Le niveau de titre décrit la structure. La taille se règle en CSS (font-size). Le passer en h4 casserait le plan de la page.' },
     { t: 'quiz', q: 'Pour espacer deux paragraphes un peu plus, la bonne méthode est…', choices: [`Ajouter des ${C('<br>')} entre eux`, 'Ajouter un paragraphe vide', 'Régler la marge en CSS'], answer: 2, explain: 'L’espace est une question de présentation : c’est le rôle du CSS (margin). Les br et paragraphes vides ajoutent du bruit pour les lecteurs d’écran.' },
-    { t: 'ex', id: 'fiche', title: 'Du texte brut à une vraie fiche', task: `Ce texte n’a aucune balise. Transforme-le : « Minuit » en ${C('<h1>')}, les deux intertitres en ${C('<h2>')}, les deux phrases en paragraphes.`,
-      html: 'Minuit\nSon caractère\nMinuit est un chat noir très doux, un peu timide au début.\nSes habitudes\nIl dort dans la buanderie et adore les pelotes de laine.', lines: 8,
+    { t: 'ex', id: 'fiche', title: 'Du texte brut à une vraie fiche', task: `Ce texte n’a aucune balise. Transforme-le : « Plume » en ${C('<h1>')}, les deux intertitres en ${C('<h2>')}, les deux phrases en paragraphes.`,
+      html: 'Plume\nSon caractère\nPlume est un chat blanc à poils longs, très doux, un peu timide au début.\nSes habitudes\nIl dort dans la buanderie et adore les pelotes de laine.', lines: 8,
       checks: [
-        { label: 'Un seul h1, qui contient « Minuit »', test: u => u.count('h1') === 1 && hasText(u, u.$('h1'), 'minuit') },
+        { label: 'Un seul h1, qui contient « Plume »', test: u => u.count('h1') === 1 && hasText(u, u.$('h1'), 'plume') },
         { label: 'Deux sous-titres h2', test: u => u.count('h2') === 2 },
         { label: 'Deux paragraphes', test: u => u.count('p') >= 2 },
         { label: 'Aucun texte ne traîne hors d’une balise', test: u => !strayText(u) },
       ],
       hint: 'Chaque ligne devient un élément : &lt;h1&gt;…&lt;/h1&gt;, puis &lt;h2&gt;…&lt;/h2&gt;, &lt;p&gt;…&lt;/p&gt;, etc.',
-      solution: { html: '<h1>Minuit</h1>\n<h2>Son caractère</h2>\n<p>Minuit est un chat noir très doux, un peu timide au début.</p>\n<h2>Ses habitudes</h2>\n<p>Il dort dans la buanderie et adore les pelotes de laine.</p>' } },
+      solution: { html: '<h1>Plume</h1>\n<h2>Son caractère</h2>\n<p>Plume est un chat blanc à poils longs, très doux, un peu timide au début.</p>\n<h2>Ses habitudes</h2>\n<p>Il dort dans la buanderie et adore les pelotes de laine.</p>' } },
     { t: 'ex', id: 'strongem', title: 'strong ou em ?', task: `Le mot « jamais » est un avertissement important : mets-le en ${C('<strong>')}. Le mot « vraiment » est une insistance : mets-le en ${C('<em>')}. N’utilise ni b ni i.`,
-      html: '<p>Attention : Caramel ne doit jamais manger de chocolat.</p>\n<p>Elle adore vraiment les câlins.</p>', lines: 4,
+      html: '<p>Attention : Ulysse ne doit jamais manger de chocolat.</p>\n<p>Il adore vraiment les câlins.</p>', lines: 4,
       checks: [
         { label: '« jamais » est dans un strong', test: u => u.$$('strong').some(s => hasText(u, s, 'jamais')) },
         { label: '« vraiment » est dans un em', test: u => u.$$('em').some(s => hasText(u, s, 'vraiment')) },
         { label: 'Pas de b ni de i', test: u => u.count('b, i') === 0 },
       ],
       hint: 'strong = important, em = accent à l’oral.',
-      solution: { html: '<p>Attention : Caramel ne doit <strong>jamais</strong> manger de chocolat.</p>\n<p>Elle adore <em>vraiment</em> les câlins.</p>' } },
+      solution: { html: '<p>Attention : Ulysse ne doit <strong>jamais</strong> manger de chocolat.</p>\n<p>Il adore <em>vraiment</em> les câlins.</p>' } },
     { t: 'ex', id: 'plan', title: 'Remets les titres dans l’ordre', task: 'Quelqu’un a choisi les titres « pour leur taille ». Répare le plan : un seul h1, et aucun niveau sauté. Ne change pas les textes.',
-      html: '<h1>Refuge des Pattes</h1>\n<h4>Nos chats</h4>\n<p>Douze chats attendent une famille.</p>\n<h5>Biscotte</h5>\n<p>Rousse, 3 ans, reine des cartons.</p>\n<h1>Nous rendre visite</h1>\n<p>Ouvert le samedi, de 10 h à 18 h.</p>', lines: 8,
+      html: '<h1>Refuge des Pattes</h1>\n<h4>Nos chats</h4>\n<p>Douze chats attendent une famille.</p>\n<h5>Yuna</h5>\n<p>Écaille de tortue, 3 ans, reine des cartons.</p>\n<h1>Nous rendre visite</h1>\n<p>Ouvert le samedi, de 10 h à 18 h.</p>', lines: 8,
       checks: [
         { label: 'Un seul h1', test: u => u.count('h1') === 1 },
         { label: 'Aucun niveau de titre sauté', test: u => headingsOK(u) },
-        { label: 'Les 4 titres et leurs textes sont toujours là', test: u => { const t = u.$$('h1,h2,h3,h4,h5,h6').map(h => nrm(u.text(h))).join('|'); return u.count('h1,h2,h3,h4,h5,h6') === 4 && ['nos chats', 'biscotte', 'nous rendre visite'].every(w => t.includes(w)); } },
+        { label: 'Les 4 titres et leurs textes sont toujours là', test: u => { const t = u.$$('h1,h2,h3,h4,h5,h6').map(h => nrm(u.text(h))).join('|'); return u.count('h1,h2,h3,h4,h5,h6') === 4 && ['nos chats', 'yuna', 'nous rendre visite'].every(w => t.includes(w)); } },
       ],
-      hint: '« Nos chats » et « Nous rendre visite » sont deux sections de même niveau, juste sous le h1. « Biscotte » est une sous-partie de « Nos chats ».',
-      solution: { html: '<h1>Refuge des Pattes</h1>\n<h2>Nos chats</h2>\n<p>Douze chats attendent une famille.</p>\n<h3>Biscotte</h3>\n<p>Rousse, 3 ans, reine des cartons.</p>\n<h2>Nous rendre visite</h2>\n<p>Ouvert le samedi, de 10 h à 18 h.</p>' } },
+      hint: '« Nos chats » et « Nous rendre visite » sont deux sections de même niveau, juste sous le h1. « Yuna » est une sous-partie de « Nos chats ».',
+      solution: { html: '<h1>Refuge des Pattes</h1>\n<h2>Nos chats</h2>\n<p>Douze chats attendent une famille.</p>\n<h3>Yuna</h3>\n<p>Écaille de tortue, 3 ans, reine des cartons.</p>\n<h2>Nous rendre visite</h2>\n<p>Ouvert le samedi, de 10 h à 18 h.</p>' } },
     { t: 'ex', id: 'quote', title: 'Le mot de la bénévole', task: `Transforme la phrase de Lou en citation : place son paragraphe dans un ${C('<blockquote>')}. La signature reste en dehors.`,
       html: '<p>Un chat, c’est un ronron et beaucoup de poils.</p>\n<p>— Lou, bénévole au refuge</p>', lines: 5,
       checks: [
@@ -721,7 +721,7 @@ L.push({
     { t: 'table', head: ['href', 'Type', 'Mène à'], rows: [
       [C('https://fr.wikipedia.org/wiki/Chat'), '[[URL absolue|Absolue]]', 'Une adresse complète, avec le protocole. Obligatoire pour un autre site.'],
       [C('adoption.html'), '[[URL relative|Relative]]', 'Un fichier du même dossier que la page actuelle.'],
-      [C('chats/minuit.html'), 'Relative', 'Un fichier dans le sous-dossier <code>chats</code>.'],
+      [C('chats/plume.html'), 'Relative', 'Un fichier dans le sous-dossier <code>chats</code>.'],
       [C('../index.html'), 'Relative', 'Un fichier du dossier parent (<code>..</code> = « remonte d’un cran »).'],
       [C('/contact'), 'Relative à la racine', 'Part de la racine du site, quel que soit le dossier actuel.'],
       [C('#horaires'), '[[Ancre]]', 'L’élément qui a <code>id="horaires"</code> sur la même page.'],
@@ -735,9 +735,9 @@ L.push({
     { t: 'p', html: '<code>target="_blank"</code> ouvre un nouvel onglet. <code>rel="noopener"</code> empêche la page ouverte de prendre le contrôle de la tienne (une vieille faille de sécurité). Les navigateurs récents le font d’eux-mêmes, mais l’écrire reste l’usage ; <code>noreferrer</code> cache en plus l’adresse de ta page au site visité.' },
     { t: 'ux', html: 'Un nouvel onglet doit rester l’exception (un PDF, un site externe pendant qu’on remplit un formulaire…) et être <b>annoncé</b> : texte « (nouvel onglet) » ou icône avec texte caché. Sinon, le bouton « Retour » ne marche plus et la personne se perd. Autre règle d’or : le texte d’un lien doit dire <b>où il mène</b>. Les lecteurs d’écran permettent de lister tous les liens d’une page : une liste de dix « cliquez ici », c’est inutilisable.' },
     { t: 'dev', html: '<b>Lien ou bouton ?</b> La question qui revient en réunion. Un <b>lien</b> (<code>&lt;a&gt;</code>) <b>emmène quelque part</b> (une autre page, une ancre). Un <b>bouton</b> (<code>&lt;button&gt;</code>) <b>déclenche une action</b> (envoyer, ouvrir une fenêtre, ajouter au panier). Dans ta maquette, un élément peut <i>ressembler</i> à un bouton tout en étant un lien : précise-le au dev. On parle alors de « lien stylé en bouton ».' },
-    { t: 'quiz', q: 'Quel texte de lien est le meilleur ?', choices: ['Pour adopter Minuit, <u>cliquez ici</u>.', '<u>Adopter Minuit</u>', '<u>https://refuge-des-pattes.fr/adoption/minuit</u>', '<u>Plus</u>'], answer: 1, explain: 'Le texte du lien doit avoir du sens tout seul, hors contexte. « Adopter Minuit » dit exactement où on va.' },
-    { t: 'quiz', q: `Tu es sur ${C('chats/minuit.html')}. Quel href mène à ${C('index.html')}, qui est un dossier au-dessus ?`, choices: [C('index.html'), C('../index.html'), C('chats/index.html'), C('#index')], answer: 1, explain: '<code>..</code> remonte d’un dossier. <code>index.html</code> seul chercherait un fichier dans le dossier <code>chats</code>.' },
-    { t: 'ex', id: 'ul', title: 'La liste de courses de Biscotte', task: `Transforme la phrase en liste à puces (${C('<ul>')}) de trois éléments : croquettes, litière, pelotes de laine.`,
+    { t: 'quiz', q: 'Quel texte de lien est le meilleur ?', choices: ['Pour adopter Plume, <u>cliquez ici</u>.', '<u>Adopter Plume</u>', '<u>https://refuge-des-pattes.fr/adoption/plume</u>', '<u>Plus</u>'], answer: 1, explain: 'Le texte du lien doit avoir du sens tout seul, hors contexte. « Adopter Plume » dit exactement où on va.' },
+    { t: 'quiz', q: `Tu es sur ${C('chats/plume.html')}. Quel href mène à ${C('index.html')}, qui est un dossier au-dessus ?`, choices: [C('index.html'), C('../index.html'), C('chats/index.html'), C('#index')], answer: 1, explain: '<code>..</code> remonte d’un dossier. <code>index.html</code> seul chercherait un fichier dans le dossier <code>chats</code>.' },
+    { t: 'ex', id: 'ul', title: 'La liste de courses de Yuna', task: `Transforme la phrase en liste à puces (${C('<ul>')}) de trois éléments : croquettes, litière, pelotes de laine.`,
       html: '<h2>À acheter pour le refuge</h2>\n<p>Croquettes, litière, pelotes de laine</p>', lines: 7,
       checks: [
         { label: `Une liste ${C('<ul>')}`, test: u => u.count('ul') >= 1 },
@@ -777,23 +777,23 @@ L.push({
   id: 'html-images', title: 'Images et médias', minutes: 12,
   summary: 'img, src, alt (et comment bien l’écrire), width et height, figure, formats d’image, vidéo et audio.',
   blocks: [
-    { t: 'demo', html: '<img src="biscotte.png" alt="Biscotte, chatte rousse, roulée en boule" width="160" height="160">\n\n<img src="minuit.jpg" alt="Minuit, chat noir, qui fixe l’objectif" width="160" height="160">', caption: 'Change src en caramel.jpg, ou casse le nom du fichier pour voir apparaître le alt.', height: 200 },
+    { t: 'demo', html: '<img src="yuna.png" alt="Yuna, chatte écaille de tortue, avec son collier à nœud" width="160" height="160">\n\n<img src="plume.jpg" alt="Plume, chat blanc à poils longs, qui fixe l’objectif" width="160" height="160">', caption: 'Change src en ulysse.jpg, ou casse le nom du fichier pour voir apparaître le alt.', height: 200 },
     { t: 'p', html: `${C('<img>')} est une balise orpheline avec deux attributs obligatoires : <code>src</code> (le chemin du fichier, absolu ou relatif comme pour les liens) et <code>alt</code> (le [[texte alternatif]]).` },
     { t: 'h', text: 'Bien écrire un alt' },
     { t: 'p', html: 'Le alt remplace l’image pour les personnes qui ne la voient pas : lecteur d’écran, image qui ne charge pas, moteur de recherche. La question à se poser : <b>si je devais décrire cette image au téléphone, en une phrase, dans ce contexte, je dirais quoi ?</b>' },
     { t: 'table', head: ['Situation', 'Mauvais alt', 'Bon alt'], rows: [
-      ['Photo d’un chat sur sa fiche', '<code>alt="image"</code>, <code>alt="IMG_4021.jpg"</code>', '<code>alt="Minuit, chat noir, couché sur un coussin"</code>'],
+      ['Photo d’un chat sur sa fiche', '<code>alt="image"</code>, <code>alt="IMG_4021.jpg"</code>', '<code>alt="Plume, chat blanc à poils longs, couché sur un coussin"</code>'],
       ['Logo cliquable qui ramène à l’accueil', '<code>alt="logo"</code>', '<code>alt="Refuge des Pattes – accueil"</code> (la destination)'],
       ['Icône loupe d’un bouton de recherche', '<code>alt="loupe"</code>', '<code>alt="Rechercher"</code> (l’action)'],
       ['Pelote décorative à côté d’un titre', '<code>alt="pelote de laine rose"</code>', '<code>alt=""</code> (vide : à ignorer)'],
       ['Graphique des adoptions', '<code>alt="graphique"</code>', 'L’info clé : « Adoptions en hausse : 40 en 2025, 65 en 2026 »'],
     ] },
     { t: 'warn', html: `Ne commence pas par « Image de… » : le lecteur d’écran annonce déjà « image ». Et <b>alt vide n’est pas alt absent</b> : ${C('alt=""')} dit « décoratif, ignore-moi », alors que sans alt du tout, certains lecteurs d’écran lisent le nom du fichier à voix haute.` },
-    { t: 'html', html: '<div class="card" style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;max-width:560px"><img data-src="caramel.jpg" alt="Caramel, chatte crème, allongée de tout son long" width="110" height="110" style="border-radius:14px;border:3px solid #2a1a33;width:110px;height:110px"><div><b style="font-family:var(--display);font-size:18px">Caramel, 2 ans</b><p style="margin:4px 0 0" class="muted">Championne de la sieste. Elle cherche des genoux disponibles.</p></div></div>', init: el => el.querySelectorAll('img[data-src]').forEach(i => { i.src = PB.assets[i.dataset.src]; }) },
-    { t: 'quiz', q: 'Sur cette fiche d’adoption, quel alt choisir pour la photo ?', choices: [C('alt="Photo de chat"'), C('alt="Caramel, chatte crème, allongée de tout son long"'), C('alt=""'), C('alt="caramel.jpg"')], answer: 1, explain: 'La photo apporte une info (à quoi ressemble Caramel) : on la décrit, sans « photo de ». Le alt vide serait pour une image purement décorative.' },
+    { t: 'html', html: '<div class="card" style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;max-width:560px"><img data-src="ulysse.jpg" alt="Ulysse, chat siamois aux yeux bleus, assis bien droit" width="110" height="110" style="border-radius:14px;border:3px solid #2a1a33;width:110px;height:110px"><div><b style="font-family:var(--display);font-size:18px">Ulysse, 2 ans</b><p style="margin:4px 0 0" class="muted">Champion de la sieste. Il cherche des genoux disponibles.</p></div></div>', init: el => el.querySelectorAll('img[data-src]').forEach(i => { i.src = PB.assets[i.dataset.src]; }) },
+    { t: 'quiz', q: 'Sur cette fiche d’adoption, quel alt choisir pour la photo ?', choices: [C('alt="Photo de chat"'), C('alt="Ulysse, chat siamois aux yeux bleus, assis bien droit"'), C('alt=""'), C('alt="ulysse.jpg"')], answer: 1, explain: 'La photo apporte une info (à quoi ressemble Ulysse) : on la décrit, sans « photo de ». Le alt vide serait pour une image purement décorative.' },
     { t: 'h', text: 'width, height et figure' },
     { t: 'p', html: `Indique toujours <code>width</code> et <code>height</code> (en pixels, <b>sans unité</b> : ${C('width="400"')}). Le navigateur réserve ainsi la place avant que l’image arrive : le texte ne saute plus pendant le chargement. Ce décalage a un nom chez les devs, le <i>layout shift</i> (CLS), et Google le mesure. Le CSS peut ensuite redimensionner l’image librement.` },
-    { t: 'code', lang: 'html', code: '<figure>\n  <img src="caramel.jpg" alt="Caramel, chatte crème, allongée de tout son long"\n       width="400" height="400" loading="lazy">\n  <figcaption>Caramel, 2 ans, championne de la sieste.</figcaption>\n</figure>', title: 'Une image avec légende' },
+    { t: 'code', lang: 'html', code: '<figure>\n  <img src="ulysse.jpg" alt="Ulysse, chat siamois aux yeux bleus, assis bien droit"\n       width="400" height="400" loading="lazy">\n  <figcaption>Ulysse, 2 ans, champion de la sieste.</figcaption>\n</figure>', title: 'Une image avec légende' },
     { t: 'p', html: `${C('<figure>')} regroupe un contenu (image, graphique, extrait de code) et sa légende visible ${C('<figcaption>')}. Le alt reste nécessaire : la légende commente, le alt décrit. <code>loading="lazy"</code> demande de ne charger l’image que lorsqu’elle approche de l’écran (à éviter pour l’image tout en haut de page).` },
     { t: 'h', text: 'Quel format d’image ?' },
     { t: 'table', head: ['Format', 'Idéal pour', 'À savoir'], rows: [
@@ -809,25 +809,25 @@ L.push({
     { t: 'code', lang: 'html', code: '<video src="ronrons.mp4" controls width="640" height="360" poster="apercu.jpg">\n  <track kind="captions" src="ronrons.vtt" srclang="fr" label="Français">\n</video>\n\n<audio src="miaou.mp3" controls></audio>\n\n<iframe src="https://www.youtube.com/embed/…" title="Visite du refuge en vidéo"></iframe>' },
     { t: 'p', html: '<code>controls</code> affiche les boutons lecture/pause/volume. <code>&lt;track&gt;</code> ajoute des sous-titres (indispensables pour les personnes sourdes, et pour tous ceux qui regardent sans le son). <code>&lt;iframe&gt;</code> intègre une autre page : vidéo YouTube, carte… avec un <code>title</code> qui dit ce qu’elle contient.' },
     { t: 'quiz', q: 'Le logo du refuge, en aplats de couleur, doit être net sur tous les écrans. Quel format ?', choices: ['JPEG', 'SVG', 'GIF', 'PNG très grand'], answer: 1, explain: 'Un logo est fait de formes simples : en SVG (vectoriel), il reste net à toutes les tailles et ne pèse presque rien.' },
-    { t: 'ex', id: 'img', title: 'Le portrait de Biscotte', task: `Ajoute la photo <code>biscotte.png</code> sous le titre, avec un texte alternatif utile (au moins 3 mots, sans « image de » ni « photo de »).`,
-      html: '<h2>Biscotte</h2>\n<!-- La photo ici -->\n<p>Rousse, 3 ans, reine des cartons.</p>', lines: 5, previewHeight: 280,
+    { t: 'ex', id: 'img', title: 'Le portrait de Yuna', task: `Ajoute la photo <code>yuna.png</code> sous le titre, avec un texte alternatif utile (au moins 3 mots, sans « image de » ni « photo de »).`,
+      html: '<h2>Yuna</h2>\n<!-- La photo ici -->\n<p>Écaille de tortue, 3 ans, reine des cartons.</p>', lines: 5, previewHeight: 280,
       checks: [
-        { label: 'Une image affiche biscotte.png', test: u => u.$$('img').some(i => u.attr(i, 'src') === 'biscotte.png') },
-        { label: 'Elle a un alt d’au moins 3 mots', test: u => { const i = u.$$('img').find(x => u.attr(x, 'src') === 'biscotte.png'); return !!i && (i.getAttribute('alt') || '').trim().split(/\s+/).length >= 3; } },
+        { label: 'Une image affiche yuna.png', test: u => u.$$('img').some(i => u.attr(i, 'src') === 'yuna.png') },
+        { label: 'Elle a un alt d’au moins 3 mots', test: u => { const i = u.$$('img').find(x => u.attr(x, 'src') === 'yuna.png'); return !!i && (i.getAttribute('alt') || '').trim().split(/\s+/).length >= 3; } },
         { label: 'Le alt ne commence pas par « image de » ou « photo de »', test: u => { const i = u.$('img'); const a = nrm(i && i.getAttribute('alt')); return !!a && !/^(une? )?(image|photo|illustration|picture)\b/.test(a); } },
       ],
-      hint: 'Forme : &lt;img src="biscotte.png" alt="…"&gt;. Décris ce qu’on voit et qui c’est : couleur, posture…',
-      solution: { html: '<h2>Biscotte</h2>\n<img src="biscotte.png" alt="Biscotte, chatte rousse, roulée en boule">\n<p>Rousse, 3 ans, reine des cartons.</p>' } },
-    { t: 'ex', id: 'figure', title: 'Avec une légende', task: `Crée une ${C('<figure>')} contenant l’image <code>caramel.jpg</code> (avec alt, largeur et hauteur de 240) et la légende « Caramel, 2 ans, championne de la sieste. »`,
+      hint: 'Forme : &lt;img src="yuna.png" alt="…"&gt;. Décris ce qu’on voit et qui c’est : couleur, posture…',
+      solution: { html: '<h2>Yuna</h2>\n<img src="yuna.png" alt="Yuna, chatte écaille de tortue, assise bien droite">\n<p>Écaille de tortue, 3 ans, reine des cartons.</p>' } },
+    { t: 'ex', id: 'figure', title: 'Avec une légende', task: `Crée une ${C('<figure>')} contenant l’image <code>ulysse.jpg</code> (avec alt, largeur et hauteur de 240) et la légende « Ulysse, 2 ans, champion de la sieste. »`,
       html: '<!-- Ta figure ici -->\n', lines: 7, previewHeight: 320,
       checks: [
-        { label: 'Une figure contient l’image caramel.jpg', test: u => u.$$('figure img').some(i => u.attr(i, 'src') === 'caramel.jpg') },
+        { label: 'Une figure contient l’image ulysse.jpg', test: u => u.$$('figure img').some(i => u.attr(i, 'src') === 'ulysse.jpg') },
         { label: 'L’image a un alt non vide', test: u => { const i = u.$('figure img'); return !!i && (i.getAttribute('alt') || '').trim().length > 2; } },
         { label: 'width et height sont des nombres, sans unité', test: u => { const i = u.$('figure img'); return !!i && /^\d+$/.test((i.getAttribute('width') || '').trim()) && /^\d+$/.test((i.getAttribute('height') || '').trim()); } },
         { label: 'Une figcaption non vide est dans la figure', test: u => u.text(u.$('figure figcaption')).length > 3 },
       ],
       hint: 'figure contient deux enfants : l’img (orpheline) puis la figcaption. width="240" height="240", sans « px ».',
-      solution: { html: '<figure>\n  <img src="caramel.jpg" alt="Caramel, chatte crème, allongée de tout son long" width="240" height="240">\n  <figcaption>Caramel, 2 ans, championne de la sieste.</figcaption>\n</figure>' } },
+      solution: { html: '<figure>\n  <img src="ulysse.jpg" alt="Ulysse, chat siamois aux yeux bleus, assis bien droit" width="240" height="240">\n  <figcaption>Ulysse, 2 ans, champion de la sieste.</figcaption>\n</figure>' } },
     { t: 'ex', id: 'deco', title: 'Décoratif ou utile ?', task: 'Deux images n’ont pas de alt. Le <b>logo</b> est un lien vers l’accueil : son alt doit dire où il mène. La <b>pelote</b> est purement décorative (le titre dit déjà tout) : donne-lui un alt vide.',
       html: '<a href="index.html"><img src="logo.png" width="60" height="60"></a>\n\n<h2>Atelier tricot du samedi</h2>\n<img src="pelote.png" width="80" height="80">\n<p>On fabrique des jouets en laine pour les chats du refuge.</p>', lines: 7, previewHeight: 300,
       checks: [
@@ -850,7 +850,7 @@ L.push({
     { t: 'widget', name: 'html-sr' },
     { t: 'p', html: 'La première version est une « soupe de div » : tout est rangé dans des boîtes neutres. La seconde utilise des balises qui <b>disent ce qu’elles contiennent</b> : c’est le [[balisage sémantique]].' },
     { t: 'h', text: 'Les grandes zones d’une page' },
-    { t: 'widget', name: 'html-boxes', title: 'Structure typique', code: '<header>\n  <p>Refuge des Pattes</p>\n  <nav>\n    <ul>\n      <li><a href="/">Accueil</a></li>\n      <li><a href="/adopter">Adopter</a></li>\n    </ul>\n  </nav>\n</header>\n<main>\n  <h1>Nos chats</h1>\n  <article>\n    <h2>Biscotte</h2>\n    <p>Rousse, 3 ans.</p>\n  </article>\n  <aside>\n    <h2>Le saviez-vous ?</h2>\n  </aside>\n</main>\n<footer>\n  <p>12 rue des Matous, Lyon</p>\n</footer>' },
+    { t: 'widget', name: 'html-boxes', title: 'Structure typique', code: '<header>\n  <p>Refuge des Pattes</p>\n  <nav>\n    <ul>\n      <li><a href="/">Accueil</a></li>\n      <li><a href="/adopter">Adopter</a></li>\n    </ul>\n  </nav>\n</header>\n<main>\n  <h1>Nos chats</h1>\n  <article>\n    <h2>Yuna</h2>\n    <p>Écaille de tortue, 3 ans.</p>\n  </article>\n  <aside>\n    <h2>Le saviez-vous ?</h2>\n  </aside>\n</main>\n<footer>\n  <p>12 rue des Matous, Lyon</p>\n</footer>' },
     { t: 'table', head: ['Balise', 'Rôle', 'Combien ?'], rows: [
       [C('<header>'), 'L’en-tête : logo, nom du site, souvent la navigation. (Un article peut aussi avoir son propre header.)', 'Un pour la page, plus éventuellement dans les articles'],
       [C('<nav>'), 'Un bloc de liens de navigation <b>importants</b> : menu principal, fil d’Ariane, sommaire.', 'Autant que de vrais menus'],
@@ -889,27 +889,27 @@ L.push({
       hint: 'Change le nom dans l’ouvrante ET dans la fermante. Les class peuvent rester (elles servent au CSS).',
       solution: { html: '<header class="haut">\n  <p class="logo">Refuge des Pattes</p>\n  <nav class="menu">\n    <a href="#">Accueil</a>\n    <a href="#">Adopter</a>\n    <a href="#">Contact</a>\n  </nav>\n</header>\n<main class="contenu">\n  <h1>Bienvenue au refuge</h1>\n  <p>Douze chats attendent une famille.</p>\n</main>\n<footer class="bas">\n  <p>Refuge des Pattes – 12 rue des Matous, Lyon</p>\n</footer>' } },
     { t: 'ex', id: 'articles', title: 'Des articles et un aside', task: `Chaque fiche de chat est un contenu autonome : transforme-les en ${C('<article>')}. L’encadré « Le saviez-vous ? » est complémentaire : fais-en un ${C('<aside>')}.`,
-      html: '<main>\n  <h1>Nos chats à adopter</h1>\n  <div class="carte">\n    <h2>Biscotte</h2>\n    <p>Rousse, 3 ans, reine des cartons.</p>\n  </div>\n  <div class="carte">\n    <h2>Minuit</h2>\n    <p>Noir, 5 ans, timide mais câlin.</p>\n  </div>\n  <div class="carte">\n    <h2>Caramel</h2>\n    <p>Crème, 2 ans, championne de la sieste.</p>\n  </div>\n  <div class="info">\n    <h2>Le saviez-vous ?</h2>\n    <p>Un chat adulte dort en moyenne 12 à 16 heures par jour.</p>\n  </div>\n</main>', lines: 20,
+      html: '<main>\n  <h1>Nos chats à adopter</h1>\n  <div class="carte">\n    <h2>Yuna</h2>\n    <p>Écaille de tortue, 3 ans, reine des cartons.</p>\n  </div>\n  <div class="carte">\n    <h2>Plume</h2>\n    <p>Blanc, 5 ans, timide mais câlin.</p>\n  </div>\n  <div class="carte">\n    <h2>Ulysse</h2>\n    <p>Siamois, 2 ans, champion de la sieste.</p>\n  </div>\n  <div class="info">\n    <h2>Le saviez-vous ?</h2>\n    <p>Un chat adulte dort en moyenne 12 à 16 heures par jour.</p>\n  </div>\n</main>', lines: 20,
       checks: [
         { label: 'Les 3 fiches sont des article dans le main', test: u => u.count('main article') === 3 },
         { label: 'Chaque article a son titre', test: u => u.count('article') > 0 && u.$$('article').every(a => !!a.querySelector('h2,h3')) },
-        { label: '« Le saviez-vous ? » est un aside', test: u => hasText(u, u.$('aside'), 'saviez') && !hasText(u, u.$('aside'), 'biscotte') },
+        { label: '« Le saviez-vous ? » est un aside', test: u => hasText(u, u.$('aside'), 'saviez') && !hasText(u, u.$('aside'), 'yuna') },
         { label: 'Plus aucune div', test: u => u.count('div') === 0 },
       ],
       hint: 'Trois &lt;div class="carte"&gt; deviennent &lt;article class="carte"&gt;, la dernière &lt;div class="info"&gt; devient &lt;aside class="info"&gt;. N’oublie pas les fermantes.',
-      solution: { html: '<main>\n  <h1>Nos chats à adopter</h1>\n  <article class="carte">\n    <h2>Biscotte</h2>\n    <p>Rousse, 3 ans, reine des cartons.</p>\n  </article>\n  <article class="carte">\n    <h2>Minuit</h2>\n    <p>Noir, 5 ans, timide mais câlin.</p>\n  </article>\n  <article class="carte">\n    <h2>Caramel</h2>\n    <p>Crème, 2 ans, championne de la sieste.</p>\n  </article>\n  <aside class="info">\n    <h2>Le saviez-vous ?</h2>\n    <p>Un chat adulte dort en moyenne 12 à 16 heures par jour.</p>\n  </aside>\n</main>' } },
+      solution: { html: '<main>\n  <h1>Nos chats à adopter</h1>\n  <article class="carte">\n    <h2>Yuna</h2>\n    <p>Écaille de tortue, 3 ans, reine des cartons.</p>\n  </article>\n  <article class="carte">\n    <h2>Plume</h2>\n    <p>Blanc, 5 ans, timide mais câlin.</p>\n  </article>\n  <article class="carte">\n    <h2>Ulysse</h2>\n    <p>Siamois, 2 ans, champion de la sieste.</p>\n  </article>\n  <aside class="info">\n    <h2>Le saviez-vous ?</h2>\n    <p>Un chat adulte dort en moyenne 12 à 16 heures par jour.</p>\n  </aside>\n</main>' } },
     { t: 'ex', id: 'button', title: 'Un vrai bouton', task: `Ce « bouton » est une div déguisée : impossible de l’atteindre au clavier. Remplace-la par un vrai ${C('<button>')} avec <code>type="button"</code>, en gardant la classe <code>bouton</code> (le CSS, en lecture seule, s’appliquera toujours).`,
-      html: '<article class="carte">\n  <h2>Minuit</h2>\n  <p>Noir, 5 ans, timide mais câlin.</p>\n  <div class="bouton">Adopter Minuit</div>\n</article>',
+      html: '<article class="carte">\n  <h2>Plume</h2>\n  <p>Blanc, 5 ans, timide mais câlin.</p>\n  <div class="bouton">Adopter Plume</div>\n</article>',
       css: '.carte { font-family: system-ui, sans-serif; border: 3px solid #2a1a33; border-radius: 16px; padding: 12px 16px; max-width: 280px; }\n.bouton { display: inline-block; font: bold 16px system-ui, sans-serif; padding: 10px 18px; border-radius: 99px; border: 2px solid #2a1a33; background: #ff7a45; color: #2a1a33; cursor: pointer; }',
       edit: ['html'], lines: 6,
       checks: [
-        { label: 'C’est un button, avec le texte « Adopter Minuit »', test: u => u.$$('button').some(b => hasText(u, b, 'adopter minuit')) },
+        { label: 'C’est un button, avec le texte « Adopter Plume »', test: u => u.$$('button').some(b => hasText(u, b, 'adopter plume')) },
         { label: 'Il garde la classe bouton', test: u => !!u.$('button.bouton') },
         { label: `Il a ${C('type="button"')}`, test: u => { const b = u.$('button'); return !!b && (b.getAttribute('type') || '').trim().toLowerCase() === 'button'; } },
         { label: 'Plus de div', test: u => u.count('div') === 0 },
       ],
-      hint: '&lt;button class="bouton" type="button"&gt;Adopter Minuit&lt;/button&gt;. Le type="button" dit « je ne suis pas là pour envoyer un formulaire ».',
-      solution: { html: '<article class="carte">\n  <h2>Minuit</h2>\n  <p>Noir, 5 ans, timide mais câlin.</p>\n  <button class="bouton" type="button">Adopter Minuit</button>\n</article>' },
+      hint: '&lt;button class="bouton" type="button"&gt;Adopter Plume&lt;/button&gt;. Le type="button" dit « je ne suis pas là pour envoyer un formulaire ».',
+      solution: { html: '<article class="carte">\n  <h2>Plume</h2>\n  <p>Blanc, 5 ans, timide mais câlin.</p>\n  <button class="bouton" type="button">Adopter Plume</button>\n</article>' },
       success: 'Essaie dans l’aperçu : clique dans l’aperçu puis appuie sur Tab, le bouton reçoit le focus.' },
   ],
 });
@@ -926,8 +926,8 @@ const FORM_DEMO = `<form>
 
   <label for="chat">Chat qui te plaît</label>
   <select id="chat" name="chat">
-    <option value="biscotte">Biscotte</option>
-    <option value="minuit">Minuit</option>
+    <option value="yuna">Yuna</option>
+    <option value="plume">Plume</option>
   </select>
 
   <label for="visite">Date de visite</label>
@@ -992,7 +992,7 @@ L.push({
       hint: 'Le for du label = l’id du champ. Exemple : &lt;label for="mail"&gt;…&lt;/label&gt; puis &lt;input type="email" id="mail" name="email" required&gt;.',
       solution: { html: '<form>\n  <label for="mail">Ton e-mail</label>\n  <input type="email" id="mail" name="email" required>\n  <button>S’abonner</button>\n</form>' },
       success: 'Essaie d’envoyer le formulaire vide dans l’aperçu : le navigateur proteste tout seul.' },
-    { t: 'ex', id: 'adoption', title: 'Le formulaire d’adoption', task: `Les « étiquettes » sont de simples paragraphes. Remplace-les par de vrais labels reliés, ajoute une liste déroulante (${C('<select>')}) avec Biscotte, Minuit et Caramel, et une zone de texte (${C('<textarea>')}) pour le message.`,
+    { t: 'ex', id: 'adoption', title: 'Le formulaire d’adoption', task: `Les « étiquettes » sont de simples paragraphes. Remplace-les par de vrais labels reliés, ajoute une liste déroulante (${C('<select>')}) avec Yuna, Plume et Ulysse, et une zone de texte (${C('<textarea>')}) pour le message.`,
       html: '<form>\n  <p>Ton prénom</p>\n  <input type="text">\n\n  <p>Le chat qui te plaît</p>\n  <!-- liste déroulante -->\n\n  <p>Ton message</p>\n  <!-- zone de texte -->\n\n  <button>Envoyer ma demande</button>\n</form>', lines: 14, previewHeight: 260,
       checks: [
         { label: 'Une liste déroulante avec 3 options', test: u => u.count('select option') >= 3 },
@@ -1001,7 +1001,7 @@ L.push({
         { label: 'Plus de paragraphes qui font semblant d’être des labels', test: u => u.$$('form p').every(p => !!p.querySelector('label')) },
       ],
       hint: 'Chaque &lt;p&gt; devient &lt;label for="…"&gt;, et chaque champ reçoit l’id correspondant. Le select contient trois &lt;option&gt;.',
-      solution: { html: '<form>\n  <label for="prenom">Ton prénom</label>\n  <input type="text" id="prenom" name="prenom">\n\n  <label for="chat">Le chat qui te plaît</label>\n  <select id="chat" name="chat">\n    <option value="biscotte">Biscotte</option>\n    <option value="minuit">Minuit</option>\n    <option value="caramel">Caramel</option>\n  </select>\n\n  <label for="message">Ton message</label>\n  <textarea id="message" name="message" rows="4"></textarea>\n\n  <button>Envoyer ma demande</button>\n</form>' } },
+      solution: { html: '<form>\n  <label for="prenom">Ton prénom</label>\n  <input type="text" id="prenom" name="prenom">\n\n  <label for="chat">Le chat qui te plaît</label>\n  <select id="chat" name="chat">\n    <option value="yuna">Yuna</option>\n    <option value="plume">Plume</option>\n    <option value="ulysse">Ulysse</option>\n  </select>\n\n  <label for="message">Ton message</label>\n  <textarea id="message" name="message" rows="4"></textarea>\n\n  <button>Envoyer ma demande</button>\n</form>' } },
     { t: 'ex', id: 'radio', title: 'Radio ou case à cocher ?', task: 'Tout est inversé ! « Oui / Non » est un choix unique : ce doivent être <b>deux boutons radio</b> du même groupe, regroupés dans un <code>fieldset</code> avec la question en <code>legend</code>. L’accord, lui, est une <b>case à cocher obligatoire</b>. Chaque champ doit avoir son label.',
       html: '<form>\n  <p>As-tu déjà un chat ?</p>\n  <input type="checkbox"> Oui\n  <input type="checkbox"> Non\n\n  <p><input type="radio"> J’accepte d’être recontacté·e</p>\n\n  <button>Envoyer</button>\n</form>', lines: 14, previewHeight: 220,
       checks: [
@@ -1023,7 +1023,7 @@ L.push({
   id: 'html-tableaux', title: 'Tableaux de données', minutes: 10,
   summary: 'table, caption, thead, tbody, tr, th, td : quand un tableau est le bon outil… et quand il ne l’est surtout pas.',
   blocks: [
-    { t: 'demo', html: '<table>\n  <caption>Les pensionnaires du refuge</caption>\n  <thead>\n    <tr>\n      <th scope="col">Nom</th>\n      <th scope="col">Âge</th>\n      <th scope="col">Couleur</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Biscotte</td>\n      <td>3 ans</td>\n      <td>Rousse</td>\n    </tr>\n    <tr>\n      <td>Minuit</td>\n      <td>5 ans</td>\n      <td>Noir</td>\n    </tr>\n  </tbody>\n</table>', css: 'table { border-collapse: collapse; font: 15px system-ui, sans-serif; }\ncaption { font-weight: bold; margin-bottom: 6px; }\nth, td { border: 2px solid #2a1a33; padding: 6px 10px; text-align: left; }\nthead { background: #ffe6d9; }', height: 230, lines: 6, caption: 'Ajoute une ligne pour Caramel (2 ans, crème).' },
+    { t: 'demo', html: '<table>\n  <caption>Les pensionnaires du refuge</caption>\n  <thead>\n    <tr>\n      <th scope="col">Nom</th>\n      <th scope="col">Âge</th>\n      <th scope="col">Couleur</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Yuna</td>\n      <td>3 ans</td>\n      <td>Écaille de tortue</td>\n    </tr>\n    <tr>\n      <td>Plume</td>\n      <td>5 ans</td>\n      <td>Blanc</td>\n    </tr>\n  </tbody>\n</table>', css: 'table { border-collapse: collapse; font: 15px system-ui, sans-serif; }\ncaption { font-weight: bold; margin-bottom: 6px; }\nth, td { border: 2px solid #2a1a33; padding: 6px 10px; text-align: left; }\nthead { background: #ffe6d9; }', height: 230, lines: 6, caption: 'Ajoute une ligne pour Ulysse (2 ans, siamois).' },
     { t: 'table', head: ['Balise', 'Rôle'], rows: [
       [C('<table>'), 'Le tableau.'],
       [C('<caption>'), 'Son titre, juste après l’ouvrante table. Annoncé par les lecteurs d’écran.'],
@@ -1033,7 +1033,7 @@ L.push({
       [C('<td>'), '<i>Table data</i> : une cellule de données.'],
       ['<code>colspan</code> / <code>rowspan</code>', 'Une cellule qui s’étale sur plusieurs colonnes / lignes.'],
     ] },
-    { t: 'p', html: 'Grâce aux th, un lecteur d’écran peut dire « Minuit, Âge, 5 ans » quand on se déplace dans le tableau. Sans eux, il ne lit que « 5 ans »… cinq ans de quoi ?' },
+    { t: 'p', html: 'Grâce aux th, un lecteur d’écran peut dire « Plume, Âge, 5 ans » quand on se déplace dans le tableau. Sans eux, il ne lit que « 5 ans »… cinq ans de quoi ?' },
     { t: 'h', text: 'Pour des données, pas pour la mise en page' },
     { t: 'cards', items: [
       { title: 'Oui', color: '#3fd8b0', html: 'Des données à <b>deux dimensions</b>, qu’on compare en lignes et en colonnes : planning, tarifs, comparatif d’offres, résultats, horaires.' },
@@ -1043,7 +1043,7 @@ L.push({
     { t: 'ux', html: 'Un tableau de 6 colonnes ne tient pas sur un téléphone. Prévois dans tes maquettes ce qui se passe en mobile : défilement horizontal du tableau (avec un indice visuel), colonnes masquées, ou transformation en cartes. Et pense aux fonctions attendues : tri par colonne, filtre, ligne d’en-tête qui reste visible (<i>sticky</i>)… Le HTML ne fait rien de tout ça seul : c’est du CSS et du JavaScript.' },
     { t: 'quiz', q: 'Dans lesquels de ces cas un tableau HTML est-il le bon choix ?', choices: ['Les horaires d’ouverture jour par jour, matin et après-midi', 'Une grille de 12 cartes de chats', 'Un comparatif des formules de parrainage (prix, avantages)', 'Mettre le menu à gauche et le contenu à droite'], answer: [0, 2], explain: 'Horaires et comparatif sont des données à deux dimensions. Une grille de cartes ou une mise en page en colonnes, c’est du CSS (Grid, Flexbox).' },
     { t: 'ex', id: 'table', title: 'Le tableau des pensionnaires', task: `Transforme les données du commentaire en vrai tableau : un ${C('<caption>')}, une ligne d’en-tête dans ${C('<thead>')} avec 3 ${C('<th>')}, puis 3 lignes de données dans ${C('<tbody>')}.`,
-      html: '<!--\n  Nom      | Âge   | Couleur\n  Biscotte | 3 ans | rousse\n  Minuit   | 5 ans | noir\n  Caramel  | 2 ans | crème\n-->\n', lines: 14, previewHeight: 200,
+      html: '<!--\n  Nom    | Âge   | Couleur\n  Yuna   | 3 ans | écaille de tortue\n  Plume  | 5 ans | blanc\n  Ulysse | 2 ans | siamois\n-->\n', lines: 14, previewHeight: 200,
       checks: [
         { label: 'Un tableau avec une légende (caption)', test: u => u.text(u.$('table caption')).length > 2 },
         { label: 'Une ligne d’en-tête dans thead avec 3 th', test: u => u.count('thead tr') === 1 && u.count('thead th') === 3 },
@@ -1051,7 +1051,7 @@ L.push({
         { label: 'Chaque ligne de données a 3 cellules', test: u => u.count('tbody tr') > 0 && u.$$('tbody tr').every(tr => tr.querySelectorAll('td, th').length === 3) },
       ],
       hint: 'Structure : table > caption, puis thead > tr > th (×3), puis tbody > tr (×3) > td (×3).',
-      solution: { html: '<table>\n  <caption>Les pensionnaires</caption>\n  <thead>\n    <tr><th scope="col">Nom</th><th scope="col">Âge</th><th scope="col">Couleur</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Biscotte</td><td>3 ans</td><td>rousse</td></tr>\n    <tr><td>Minuit</td><td>5 ans</td><td>noir</td></tr>\n    <tr><td>Caramel</td><td>2 ans</td><td>crème</td></tr>\n  </tbody>\n</table>' } },
+      solution: { html: '<table>\n  <caption>Les pensionnaires</caption>\n  <thead>\n    <tr><th scope="col">Nom</th><th scope="col">Âge</th><th scope="col">Couleur</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Yuna</td><td>3 ans</td><td>écaille de tortue</td></tr>\n    <tr><td>Plume</td><td>5 ans</td><td>blanc</td></tr>\n    <tr><td>Ulysse</td><td>2 ans</td><td>siamois</td></tr>\n  </tbody>\n</table>' } },
     { t: 'ex', id: 'scope', title: 'Le planning des bénévoles', task: `Ce tableau n’a que des td. Fais de « Samedi » et « Dimanche » des en-têtes de colonne (${C('<th scope="col">')}), et de « Matin » et « Après-midi » des en-têtes de ligne (${C('<th scope="row">')}). Range la première ligne dans un ${C('<thead>')}.`,
       html: '<table>\n  <caption>Planning des bénévoles</caption>\n  <tr>\n    <td></td>\n    <td>Samedi</td>\n    <td>Dimanche</td>\n  </tr>\n  <tr>\n    <td>Matin</td>\n    <td>Lou</td>\n    <td>Sam</td>\n  </tr>\n  <tr>\n    <td>Après-midi</td>\n    <td>Inès</td>\n    <td>Lou</td>\n  </tr>\n</table>',
       css: 'table { border-collapse: collapse; font: 15px system-ui, sans-serif; }\nth, td { border: 2px solid #2a1a33; padding: 6px 10px; }\nth { background: #ffe6d9; }', edit: ['html'], lines: 18, previewHeight: 200,
@@ -1116,7 +1116,7 @@ L.push({
     { t: 'quiz', q: 'Ton dev propose : « Je mets une div avec role="button" et un onclick ». Que lui réponds-tu ?', choices: ['Parfait, c’est accessible grâce au role', 'Pourquoi pas un vrai button ? Il gère déjà le clavier et le focus', 'Il faut plutôt un lien'], answer: 1, explain: 'Première règle d’ARIA : si une balise native existe, on l’utilise. La div avec role="button" n’est toujours pas atteignable au clavier sans code en plus (tabindex, gestion d’Entrée et d’Espace).' },
     { t: 'quiz', q: 'En CSS, on affiche visuellement le bloc « Adopter » avant le bloc « Présentation », alors qu’il est après dans le HTML. Que se passe-t-il pour un lecteur d’écran ?', choices: ['Il suit l’ordre visuel', 'Il suit l’ordre du HTML : Présentation, puis Adopter', 'Il lit les deux en même temps'], answer: 1, explain: 'Les technologies d’assistance et la touche Tab suivent l’ordre du code source. D’où l’importance d’écrire le HTML dans l’ordre logique de lecture.' },
     { t: 'ex', id: 'repare', title: 'Répare ce code', task: 'Ce code s’affiche à peu près, mais il est truffé d’erreurs. Corrige-les toutes : fermante du titre, balises croisées, guillemets manquants.',
-      html: '<h1>Refuge des Pattes</h2>\n<p>Biscotte cherche une famille.</p>\n<p>Elle adore <strong>les <em>boîtes</strong></em> en carton.</p>\n<a href=adoption.html class=lien principal>Adopter Biscotte</a>', lines: 6,
+      html: '<h1>Refuge des Pattes</h2>\n<p>Yuna cherche une famille.</p>\n<p>Elle adore <strong>les <em>boîtes</strong></em> en carton.</p>\n<a href=adoption.html class=lien principal>Adopter Yuna</a>', lines: 6,
       checks: [
         { label: `Le h1 est fermé par ${C('</h1>')}`, test: u => u.has(/<h1(\s[^>]*)?>[^<]*<\/h1>/i, 'html') && !u.has(/<\/h2>/i, 'html') },
         { label: 'Les balises strong et em ne se croisent plus', test: u => u.has(/<\/em>\s*<\/strong>/i, 'html') && !u.has(/<\/strong>\s*<\/em>/i, 'html') },
@@ -1124,17 +1124,17 @@ L.push({
         { label: 'Toutes les valeurs d’attributs sont entre guillemets', test: u => !u.has(/\s[\w-]+\s*=\s*[^"'\s>]/, 'html') && u.has(/href\s*=\s*["']adoption\.html["']/i, 'html') },
       ],
       hint: 'Trois erreurs : &lt;/h2&gt; au lieu de &lt;/h1&gt; ; em a été ouvert en dernier, il doit donc être fermé en premier ; et href="…" class="…" ont besoin de guillemets.',
-      solution: { html: '<h1>Refuge des Pattes</h1>\n<p>Biscotte cherche une famille.</p>\n<p>Elle adore <strong>les <em>boîtes</em></strong> en carton.</p>\n<a href="adoption.html" class="lien principal">Adopter Biscotte</a>' } },
+      solution: { html: '<h1>Refuge des Pattes</h1>\n<p>Yuna cherche une famille.</p>\n<p>Elle adore <strong>les <em>boîtes</em></strong> en carton.</p>\n<a href="adoption.html" class="lien principal">Adopter Yuna</a>' } },
     { t: 'ex', id: 'a11y', title: 'Rends cette carte accessible', task: 'Quatre problèmes d’accessibilité : une photo sans alt, un lien « cliquez ici », un champ sans label (juste un placeholder), et un faux bouton en div. Corrige-les.',
-      html: '<article>\n  <img src="minuit.jpg" width="120" height="120">\n  <h2>Minuit</h2>\n  <p>Noir, 5 ans. Pour le rencontrer, <a href="minuit.html">cliquez ici</a>.</p>\n  <form>\n    <input type="email" placeholder="Ton e-mail">\n    <div class="bouton">Me prévenir</div>\n  </form>\n</article>', lines: 12, previewHeight: 330,
+      html: '<article>\n  <img src="plume.jpg" width="120" height="120">\n  <h2>Plume</h2>\n  <p>Blanc, 5 ans. Pour le rencontrer, <a href="plume.html">cliquez ici</a>.</p>\n  <form>\n    <input type="email" placeholder="Ton e-mail">\n    <div class="bouton">Me prévenir</div>\n  </form>\n</article>', lines: 12, previewHeight: 330,
       checks: [
         { label: 'La photo a un alt descriptif (au moins 2 mots)', test: u => { const i = u.$('img'); return !!i && (i.getAttribute('alt') || '').trim().split(/\s+/).length >= 2; } },
         { label: 'Le lien dit où il mène (plus de « cliquez ici »)', test: u => { const a = u.$('a'); return !!a && u.text(a).length >= 8 && !/cliqu|^ici$|\bici\b/i.test(u.text(a)); } },
         { label: 'Le champ e-mail a un label relié', test: u => labelled(u, u.$('input[type=email]')) },
         { label: 'Le faux bouton est devenu un vrai button', test: u => u.$$('form button').some(b => hasText(u, b, 'prevenir')) && u.count('div') === 0 },
       ],
-      hint: 'Pour le lien : rends le texte autonome, par exemple « Rencontrer Minuit ». Pour le champ : &lt;label for="…"&gt; + id. Pour le bouton : &lt;button&gt;.',
-      solution: { html: '<article>\n  <img src="minuit.jpg" alt="Minuit, chat noir, assis bien droit" width="120" height="120">\n  <h2>Minuit</h2>\n  <p>Noir, 5 ans. <a href="minuit.html">Rencontrer Minuit</a></p>\n  <form>\n    <label for="mail">Ton e-mail</label>\n    <input type="email" id="mail" name="email" placeholder="nom@exemple.fr">\n    <button>Me prévenir</button>\n  </form>\n</article>' },
+      hint: 'Pour le lien : rends le texte autonome, par exemple « Rencontrer Plume ». Pour le champ : &lt;label for="…"&gt; + id. Pour le bouton : &lt;button&gt;.',
+      solution: { html: '<article>\n  <img src="plume.jpg" alt="Plume, chat blanc à poils longs, assis bien droit" width="120" height="120">\n  <h2>Plume</h2>\n  <p>Blanc, 5 ans. <a href="plume.html">Rencontrer Plume</a></p>\n  <form>\n    <label for="mail">Ton e-mail</label>\n    <input type="email" id="mail" name="email" placeholder="nom@exemple.fr">\n    <button>Me prévenir</button>\n  </form>\n</article>' },
       success: 'Cette carte est maintenant utilisable au clavier, à la voix et à l’oreille.' },
   ],
 });
@@ -1163,7 +1163,7 @@ PB.terms([
   { term: 'Métadonnées', cat: 'HTML', also: ['meta', 'balise meta', 'métas'], def: 'Des données sur la page elle-même (encodage, description, langue, image de partage sur les réseaux…), écrites dans le head avec des balises <code>&lt;meta&gt;</code>.', say: '« Il faut ajouter les métas Open Graph » = les infos utilisées quand on partage le lien sur un réseau social.' },
   { term: 'Emmet', cat: 'HTML', def: 'Un raccourci intégré à VS Code : tu tapes une abréviation puis Tab, il écrit le HTML. <code>!</code> donne un squelette complet, <code>ul>li*3</code> une liste de 3 éléments.' },
   { term: 'URL absolue', cat: 'HTML', also: ['lien absolu', 'chemin absolu'], def: 'Une adresse complète, avec le protocole et le domaine : <code>https://exemple.fr/chats.html</code>. Obligatoire pour pointer vers un autre site.' },
-  { term: 'URL relative', cat: 'HTML', also: ['lien relatif', 'chemin relatif'], def: 'Une adresse écrite par rapport à la page actuelle : <code>adoption.html</code>, <code>chats/minuit.html</code>, <code>../index.html</code> (<code>..</code> = dossier parent).' },
+  { term: 'URL relative', cat: 'HTML', also: ['lien relatif', 'chemin relatif'], def: 'Une adresse écrite par rapport à la page actuelle : <code>adoption.html</code>, <code>chats/plume.html</code>, <code>../index.html</code> (<code>..</code> = dossier parent).' },
   { term: 'Ancre', cat: 'HTML', also: ['anchor', 'lien d’ancre'], def: 'Un lien vers un endroit précis d’une page : <code>href="#horaires"</code> mène à l’élément qui a <code>id="horaires"</code>. (La balise <code>a</code> tient d’ailleurs son nom de l’anglais <i>anchor</i>.)' },
   { term: 'Texte alternatif', cat: 'HTML', also: ['alt', 'attribut alt'], def: 'L’attribut <code>alt</code> d’une image : le texte qui la remplace pour les lecteurs d’écran, si elle ne charge pas, et pour les moteurs de recherche. Vide (<code>alt=""</code>) pour une image purement décorative.', say: '« Pense aux alts » = écris un texte alternatif pour chaque image.' },
   { term: 'Balisage sémantique', cat: 'HTML', also: ['HTML sémantique', 'sémantique'], def: 'Choisir chaque balise pour ce que le contenu <b>est</b> (titre, menu, article, bouton) et non pour son apparence. Le contraire : la « soupe de div ».', say: '« Ce composant n’est pas sémantique » = il utilise des div là où des balises plus parlantes existent.' },

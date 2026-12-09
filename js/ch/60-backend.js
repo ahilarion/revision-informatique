@@ -69,6 +69,8 @@ if (!document.getElementById('bk-style')) {
 .bk-screen .hd{background:#ff7a45;color:#1d1a1f;font-weight:700;padding:8px 10px;font-size:14px}
 .bk-item{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #1d1a1f14}
 .bk-av{width:36px;height:36px;border-radius:50%;flex:none;border:1.5px solid #1d1a1f38}
+.bk-av.bk-head{border:0;border-radius:0}
+.bk-av.bk-head svg{width:100%;height:100%;display:block}
 .bk-item b{display:block;font-size:14px}.bk-item small{font-size:12.5px;color:#69636e}
 .bk-sk{background:linear-gradient(90deg,#eeeae6 25%,#f6f4f0 50%,#eeeae6 75%);background-size:300% 100%;animation:bk-sh 1.2s linear infinite;border-radius:8px}
 @keyframes bk-sh{from{background-position:100% 0}to{background-position:-50% 0}}
@@ -102,11 +104,11 @@ const SRVS = [['Rapide', 1], ['Normal', 3], ['Chargé', 12], ['Saturé', 80]];
 PB.widget('back-trip', (el) => {
   let net = 1, srv = 1, cur = -1, running = false, slow = false, feedback = true, clicks = 0, runId = 0;
   const STEPS = [
-    { z: 'front', t: 'Clic sur « Adopter Biscotte »', d: 'Le navigateur détecte le clic sur le bouton. Le JavaScript de la page prend le relais.', ms: () => 5 },
+    { z: 'front', t: 'Clic sur « Adopter Yuna »', d: 'Le navigateur détecte le clic sur le bouton. Le JavaScript de la page prend le relais.', ms: () => 5 },
     { z: 'front', t: 'Le JavaScript prépare la requête', d: '<code>fetch("/api/adoptions", { method: "POST", … })</code> fabrique une [[requête HTTP]] : la méthode POST, l’adresse, le jeton de connexion et un corps JSON <code>{"chat_id": 1}</code>.', ms: () => 3 },
     { z: 'net', t: 'Aller : la requête voyage', d: 'Elle traverse Internet jusqu’au serveur : box, antennes, câbles, data center. C’est la [[latence]] réseau : elle dépend surtout de la connexion de l’utilisatrice.', ms: () => NETS[net][1] },
     { z: 'back', t: 'L’API reçoit et vérifie', d: 'Le routeur de l’[[API]] trouve le code qui gère <code>POST /adoptions</code>. Il vérifie le jeton : qui es-tu, as-tu le droit ? Sinon, réponse <b>401</b>.', ms: () => 4 * SRVS[srv][1] },
-    { z: 'back', t: 'Logique métier', d: 'Les règles du refuge : Biscotte est-elle encore disponible ? Le formulaire est-il complet ? Sinon, réponse <b>409</b> ou <b>422</b> avec un message.', ms: () => 8 * SRVS[srv][1] },
+    { z: 'back', t: 'Logique métier', d: 'Les règles du refuge : Yuna est-elle encore disponible ? Le formulaire est-il complet ? Sinon, réponse <b>409</b> ou <b>422</b> avec un message.', ms: () => 8 * SRVS[srv][1] },
     { z: 'db', t: 'Base de données', d: 'Une transaction SQL : <code>INSERT INTO adoptions …</code> puis <code>UPDATE chats SET adopte = 1 …</code>. Tout ou rien : jamais l’un sans l’autre.', ms: () => 25 * SRVS[srv][1] },
     { z: 'net', t: 'Retour : la réponse JSON', d: 'Le serveur répond <b>201 Created</b> avec un petit JSON <code>{"id": 8, "statut": "en_attente"}</code>, qui refait le chemin inverse.', ms: () => NETS[net][1] + 5 },
     { z: 'front', t: 'Mise à jour de l’interface', d: 'Le JavaScript lit le JSON et modifie la page sans la recharger : bouton désactivé, message « Demande envoyée ! ».', ms: () => 12 },
@@ -126,10 +128,10 @@ PB.widget('back-trip', (el) => {
       <div>
         <div class="bk-phone" aria-label="Téléphone simulé">
           <div class="notch"></div>
-          <img src="${PB.assets['biscotte.png']}" alt="Biscotte, chatte rousse" style="width:100%;border-radius:16px;border:2px solid #2a1a33;display:block">
-          <b style="display:block;font:600 20px var(--display);margin-top:8px">Biscotte</b>
+          <img src="${PB.assets['yuna.png']}" alt="Yuna, chatte écaille de tortue" style="width:100%;border-radius:16px;border:2px solid #2a1a33;display:block">
+          <b style="display:block;font:600 20px var(--display);margin-top:8px">Yuna</b>
           <span style="font-size:14px;color:#6c5874">3 ans · refuge de Lyon</span>
-          <button class="btn main" type="button" data-adopt style="width:100%;margin-top:10px">Adopter Biscotte</button>
+          <button class="btn main" type="button" data-adopt style="width:100%;margin-top:10px">Adopter Yuna</button>
           <div data-msg style="font-size:13.5px;margin-top:8px;min-height:38px;font-weight:700" aria-live="polite"></div>
         </div>
         <div class="bk-row" style="margin-top:10px" role="group" aria-label="Retour visuel"><span class="bk-lab">Retour visuel pendant l’attente :</span><button class="chip" type="button" aria-pressed="true" data-fb="1">Oui</button><button class="chip" type="button" aria-pressed="false" data-fb="0">Non</button></div>
@@ -166,7 +168,7 @@ PB.widget('back-trip', (el) => {
     const pi = Math.min(Math.max(cur, 0), POS.length - 1);
     tok.setAttribute('transform', `translate(${POS[pi][0]} ${POS[pi][1]})`);
   };
-  const resetPhone = () => { btn.disabled = false; btn.innerHTML = 'Adopter Biscotte'; msg.textContent = ''; clicks = 0; };
+  const resetPhone = () => { btn.disabled = false; btn.innerHTML = 'Adopter Yuna'; msg.textContent = ''; clicks = 0; };
   const run = async (factor) => {
     const id = ++runId; running = true;
     for (let i = 0; i < STEPS.length; i++) {
@@ -209,13 +211,13 @@ const CODES = [
 const SITUATIONS = [
   [200, 'La liste des chats à adopter s’affiche normalement.', 'Tout s’est bien passé et la réponse contient les données demandées.'],
   [201, 'Le formulaire d’adoption a bien créé une nouvelle demande.', '201 Created : quelque chose de nouveau a été créé (souvent après un POST).'],
-  [204, 'Tu retires Biscotte de tes favoris : c’est fait, et le serveur n’a rien de plus à te dire.', '204 No Content : succès, mais réponse volontairement vide (fréquent après un DELETE).'],
+  [204, 'Tu retires Yuna de tes favoris : c’est fait, et le serveur n’a rien de plus à te dire.', '204 No Content : succès, mais réponse volontairement vide (fréquent après un DELETE).'],
   [301, 'L’ancienne adresse <code>/nos-chats</code> a définitivement déménagé vers <code>/chats</code>.', '301 : redirection permanente. Le navigateur (et Google) suivent la nouvelle adresse.'],
   [400, 'Le JSON envoyé est mal formé : il manque une accolade.', '400 Bad Request : la requête elle-même est illisible.'],
   [401, 'Tu ouvres « Mon compte » sans être connectée (ou ta session a expiré).', '401 : on ne sait pas qui tu es. Malgré son nom « Unauthorized », il veut dire « non authentifiée ».'],
   [403, 'Connectée en bénévole, tu essaies de supprimer un refuge (réservé aux admins).', '403 Forbidden : on sait qui tu es, mais tu n’as pas le droit.'],
   [404, 'Tu ouvres <code>/chats/999</code> : ce chat n’existe pas.', '404 Not Found : la ressource n’existe pas (ou plus).'],
-  [422, 'L’e-mail du formulaire est « biscotte@ » : le format est invalide.', '422 : la requête est bien formée, mais les données ne passent pas la validation. (Certaines API renvoient 400 ici.)'],
+  [422, 'L’e-mail du formulaire est « yuna@ » : le format est invalide.', '422 : la requête est bien formée, mais les données ne passent pas la validation. (Certaines API renvoient 400 ici.)'],
   [500, 'Un bug dans le code du serveur le fait planter.', '500 : erreur interne. Ce n’est pas la faute de l’utilisatrice : il faut regarder les logs du serveur.'],
   [503, 'Le serveur est en maintenance pour la nuit.', '503 Service Unavailable : indisponible pour le moment, réessaie plus tard.'],
 ];
@@ -255,10 +257,11 @@ PB.widget('back-codes', (el) => {
    ===================================================================== */
 const API_SEED = () => ({
   chats: [
-    { id: 1, nom: 'Biscotte', couleur: 'roux', age: 3, adopte: false, refuge_id: 1 },
-    { id: 2, nom: 'Minuit', couleur: 'noir', age: 5, adopte: true, refuge_id: 1 },
-    { id: 3, nom: 'Caramel', couleur: 'crème', age: 2, adopte: false, refuge_id: 2 },
-    { id: 4, nom: 'Pixel', couleur: 'gris', age: 1, adopte: false, refuge_id: 3 },
+    { id: 1, nom: 'Yuna', couleur: 'écaille', age: 3, adopte: false, refuge_id: 1 },
+    { id: 2, nom: 'Plume', couleur: 'blanc', age: 5, adopte: true, refuge_id: 1 },
+    { id: 3, nom: 'Ulysse', couleur: 'siamois', age: 2, adopte: false, refuge_id: 2 },
+    { id: 4, nom: 'Grisette', couleur: 'tigré', age: 1, adopte: false, refuge_id: 3 },
+    { id: 7, nom: 'Réglisse', couleur: 'noir', age: 2, adopte: false, refuge_id: 2 },
     { id: 9, nom: 'Cannelle', couleur: 'roux', age: 1, adopte: false, refuge_id: 2 },
   ],
   refuges: [{ id: 1, nom: 'Les Moustaches', ville: 'Lyon' }, { id: 2, nom: 'Patte Blanche', ville: 'Nantes' }, { id: 3, nom: 'Le Grenier à chats', ville: 'Lille' }],
@@ -356,8 +359,8 @@ PB.widget('back-postman', (el) => {
     ['POST', '/chats', '{\n  "nom": "",\n  "couleur": "roux",\n  "age": "deux"\n}', true, 'Données invalides'],
     ['POST', '/chats', '{ nom: "Paprika" }', true, 'JSON mal formé'],
     ['PATCH', '/chats/3', '{\n  "age": 3\n}', true, 'Modifier un champ'],
-    ['POST', '/adoptions', '{\n  "chat_id": 1,\n  "adoptant": "Toi"\n}', true, 'Adopter Biscotte'],
-    ['DELETE', '/chats/4', '', true, 'Supprimer, avec jeton'],
+    ['POST', '/adoptions', '{\n  "chat_id": 1,\n  "adoptant": "Toi"\n}', true, 'Adopter Yuna'],
+    ['DELETE', '/chats/7', '', true, 'Supprimer, avec jeton'],
     ['GET', '/statistiques', '', false, 'Route boguée'],
   ];
   el.innerHTML = `<div class="bk-card" style="display:grid;gap:10px">
@@ -544,8 +547,9 @@ PB.widget('back-archi', (el) => {
 /* =====================================================================
    Widget : même écran, trois stratégies de chargement (latence réglable)
    ===================================================================== */
-const LIST = [['Biscotte', '3 ans · roux', '#ff9a52'], ['Caramel', '2 ans · crème', '#ffd8a8'], ['Pixel', '1 an · gris', '#b9b3c4'], ['Réglisse', '2 ans · noir', '#4a3d55'], ['Pistache', '4 ans · tigré', '#c9814a']];
-const itemsHTML = () => LIST.map(c => `<div class="bk-item bk-fade"><span class="bk-av" style="background:${c[2]}"></span><div><b>${c[0]}</b><small>${c[1]}</small></div></div>`).join('');
+// [nom, sous-titre, pelage pour PB.cat] : l’avatar est une petite tête de chat (décorative, le nom est écrit à côté)
+const LIST = [['Yuna', '3 ans · écaille', 'tortie'], ['Ulysse', '2 ans · siamois', 'siamois'], ['Grisette', '1 an · tigré', 'tigre'], ['Réglisse', '2 ans · noir', 'noir'], ['Pistache', '4 ans · tigré', 'tigre']];
+const itemsHTML = () => LIST.map(c => `<div class="bk-item bk-fade"><span class="bk-av bk-head" aria-hidden="true">${PB.cat('', { fur: c[2], head: true })}</span><div><b>${c[0]}</b><small>${c[1]}</small></div></div>`).join('');
 PB.widget('back-loading', (el) => {
   const S = [
     ['A. Écran vide', 'Rien ne bouge jusqu’à l’arrivée des données.', 'blank'],
@@ -590,7 +594,7 @@ PB.widget('back-optimistic', (el) => {
   el.innerHTML = `<div class="bk-card" style="display:grid;gap:12px">
     <div class="bk-row"><label class="bk-ctl"><span class="bk-lab">Temps de réponse : <output data-o></output></span><input type="range" min="200" max="4000" step="100" value="1500" data-lat></label><label class="bk-check"><input type="checkbox" data-fail> Le serveur échoue (erreur 500)</label></div>
     <div class="cmp">${['pess', 'opt'].map(k => `<div><h4>${k === 'pess' ? 'Pessimiste : on attend le serveur' : 'Optimiste : on affiche tout de suite'}</h4>
-      <div class="bk-row" style="margin:8px 0"><button class="bk-heart" type="button" data-h="${k}" aria-pressed="false" aria-label="Ajouter Biscotte aux favoris">${heartSVG(false)}</button><span style="font-weight:800">Biscotte</span><span class="bk-spin" data-sp="${k}" hidden></span></div>
+      <div class="bk-row" style="margin:8px 0"><button class="bk-heart" type="button" data-h="${k}" aria-pressed="false" aria-label="Ajouter Yuna aux favoris">${heartSVG(false)}</button><span style="font-weight:800">Yuna</span><span class="bk-spin" data-sp="${k}" hidden></span></div>
       <div class="bk-log" data-log="${k}" aria-live="polite"></div></div>`).join('')}</div>
   </div>`;
   const lat = $('[data-lat]', el), fail = $('[data-fail]', el);
@@ -649,10 +653,10 @@ const URL_ANAT = `<div class="card bk-url-anat"><span style="background:#ffd6c2"
    Le chapitre
    ===================================================================== */
 const MOCK_LIST = [
-  { id: 1, nom: 'Biscotte', couleur: 'roux', age: 3, adopte: false },
-  { id: 2, nom: 'Minuit', couleur: 'noir', age: 5, adopte: true },
-  { id: 3, nom: 'Caramel', couleur: 'crème', age: 2, adopte: false },
-  { id: 4, nom: 'Pixel', couleur: 'gris', age: 1, adopte: false },
+  { id: 1, nom: 'Yuna', couleur: 'écaille', age: 3, adopte: false },
+  { id: 2, nom: 'Plume', couleur: 'blanc', age: 5, adopte: true },
+  { id: 3, nom: 'Ulysse', couleur: 'siamois', age: 2, adopte: false },
+  { id: 4, nom: 'Grisette', couleur: 'tigré', age: 1, adopte: false },
 ];
 PB.chapter({
   id: 'backend', order: 60, glyph: 'API', color: '#8fd0ff',
@@ -675,7 +679,7 @@ PB.chapter({
           ['Qui peut lire le code', 'Tout le monde (clic droit, « Inspecter »)', 'Seulement l’équipe', 'Seulement le back (et les admins)'],
           ['Son rôle', 'Afficher, réagir aux clics, valider pour le confort', 'Règles métier, sécurité, calculs, envoi d’e-mails, paiements', 'Stocker les données durablement et les retrouver vite'],
           ['Langages', 'HTML, CSS, JavaScript (React, Vue…)', 'JavaScript (Node.js), PHP, Python, Java, C#, Ruby, Go…', 'SQL (MySQL, PostgreSQL…) ou NoSQL'],
-          ['Au refuge', 'La fiche de Biscotte, le bouton « Adopter »', '« Biscotte est-elle encore disponible ? Cette personne est-elle connectée ? »', 'La table des chats, celle des adoptions…'],
+          ['Au refuge', 'La fiche de Yuna, le bouton « Adopter »', '« Yuna est-elle encore disponible ? Cette personne est-elle connectée ? »', 'La table des chats, celle des adoptions…'],
         ] },
         { t: 'warn', html: 'Tout ce qui est dans le front est <b>visible et modifiable</b> par l’utilisatrice. Un prix, une vérification de mot de passe ou une règle « réservé aux admins » ne doivent donc <b>jamais</b> être décidés uniquement dans le navigateur : c’est le travail du back.' },
         { t: 'h', text: 'Les langages et frameworks du back' },
@@ -707,20 +711,20 @@ PB.chapter({
     /* ---------------- 2 ---------------- */
     {
       id: 'back-voyage', title: 'Le voyage d’une requête', minutes: 10,
-      summary: 'Du clic sur « Adopter Biscotte » jusqu’au message de confirmation, étape par étape.',
+      summary: 'Du clic sur « Adopter Yuna » jusqu’au message de confirmation, étape par étape.',
       blocks: [
         { t: 'p', html: 'Tu cliques sur un bouton, un message s’affiche. Entre les deux, en quelques dixièmes de seconde, ta demande a traversé Internet, réveillé un serveur, interrogé une base de données et fait le chemin inverse. Suis le jeton jaune.' },
         { t: 'widget', name: 'back-trip' },
         { t: 'tip', html: 'Joue avec les curseurs : avec un réseau lent, ce sont les deux trajets qui pèsent. Avec un serveur saturé, c’est la base de données. Et coupe le retour visuel, puis clique plusieurs fois sur le bouton pendant l’attente : c’est exactement comme ça qu’on se retrouve avec des commandes en double.' },
         { t: 'h', text: 'À quoi ressemblent la requête et la réponse ?' },
         { t: 'p', html: 'Ce sont de simples textes, dans un format précis. Voici ce qui part du navigateur à l’étape 2, et ce qui revient à l’étape 7 :' },
-        { t: 'code', lang: 'http', title: 'Requête (aller)', code: 'POST /api/adoptions HTTP/1.1\nHost: refuge-des-chats.fr\nContent-Type: application/json\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9…\n\n{"chat_id": 1, "message": "Je rêve d’adopter Biscotte !"}' },
+        { t: 'code', lang: 'http', title: 'Requête (aller)', code: 'POST /api/adoptions HTTP/1.1\nHost: refuge-des-chats.fr\nContent-Type: application/json\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9…\n\n{"chat_id": 1, "message": "Je rêve d’adopter Yuna !"}' },
         { t: 'code', lang: 'http', title: 'Réponse (retour)', code: 'HTTP/1.1 201 Created\nContent-Type: application/json\n\n{"id": 8, "chat_id": 1, "statut": "en_attente"}' },
         { t: 'p', html: 'Le format des données, avec les accolades et les guillemets doubles, s’appelle [[JSON]] (JavaScript Object Notation). C’est la langue commune du front et du back : presque toutes les API parlent JSON.' },
         { t: 'dev', html: '<ul><li>« Le front <b>appelle</b> l’API » / « on <b>tape</b> sur l’endpoint /adoptions » = le JavaScript envoie une requête au serveur.</li><li>« Le temps de réponse de l’API est de 300 ms » = durée entre l’envoi et la réception (sans compter l’affichage).</li><li>« Ça bloque au niveau de la base » = l’étape 6 est lente : requête mal optimisée, table énorme, index manquant.</li><li>Bonne question à poser : « Si le serveur ne répond pas, qu’est-ce que l’interface affiche ? »</li></ul>' },
         { t: 'ux', html: 'Chaque étape peut échouer : pas de réseau (étape 3), pas connectée (4), chat déjà adopté (5), serveur en panne (6). Une maquette complète prévoit un message pour chacun de ces cas, pas seulement le « chemin heureux ».' },
         { t: 'quiz', q: 'Sur un réseau 3G avec un serveur rapide, quelles étapes prennent le plus de temps ?', choices: ['Le clic et la mise à jour de l’interface', 'Les trajets aller et retour sur le réseau', 'La vérification du jeton', 'La logique métier'], answer: 1, explain: 'Quand la connexion est lente, ce sont les allers-retours réseau qui dominent. D’où l’intérêt de limiter le nombre de requêtes et leur poids.' },
-        { t: 'quiz', q: 'Où vérifie-t-on que Biscotte n’a pas déjà été adoptée par quelqu’un d’autre entre-temps ?', choices: ['Dans le navigateur, avant d’envoyer', 'Sur le serveur, dans la logique métier et la base de données', 'Dans le JSON de la réponse'], answer: 1, explain: 'Seul le serveur connaît l’état réel et à jour des données. Le navigateur peut afficher une info périmée depuis plusieurs minutes.' },
+        { t: 'quiz', q: 'Où vérifie-t-on que Yuna n’a pas déjà été adoptée par quelqu’un d’autre entre-temps ?', choices: ['Dans le navigateur, avant d’envoyer', 'Sur le serveur, dans la logique métier et la base de données', 'Dans le JSON de la réponse'], answer: 1, explain: 'Seul le serveur connaît l’état réel et à jour des données. Le navigateur peut afficher une info périmée depuis plusieurs minutes.' },
       ],
     },
     /* ---------------- 3 ---------------- */
@@ -773,7 +777,7 @@ PB.chapter({
         { t: 'p', html: 'Et le bandeau cookies ? En Europe (directive ePrivacy et RGPD ; en France, ce sont les règles de la CNIL), il faut le consentement pour les cookies <b>non indispensables</b> (publicité, mesure d’audience poussée). Un cookie de session, nécessaire pour rester connectée, n’en a pas besoin.' },
         { t: 'ux', html: 'Une session expire tôt ou tard. Un bon design ne fait jamais perdre un long formulaire à cause d’une 401 : on garde la saisie, on propose de se reconnecter, puis on renvoie. Et « Se souvenir de moi », c’est simplement une session ou un jeton à durée plus longue.' },
         { t: 'quiz', q: 'Inès est connectée en tant qu’adoptante et tente d’ouvrir la page d’administration du refuge. Quel code devrait renvoyer le serveur ?', choices: ['401', '403', '404', '500'], answer: 1, explain: 'Le serveur sait qui elle est (donc pas 401), mais elle n’a pas le droit : 403 Forbidden.' },
-        { t: 'quiz', q: 'Pour changer seulement l’âge de Caramel, quelle méthode est la plus adaptée ?', choices: ['GET', 'POST', 'PATCH', 'DELETE'], answer: 2, explain: 'PATCH modifie une partie de la ressource. PUT remplacerait toute la fiche.' },
+        { t: 'quiz', q: 'Pour changer seulement l’âge d’Ulysse, quelle méthode est la plus adaptée ?', choices: ['GET', 'POST', 'PATCH', 'DELETE'], answer: 2, explain: 'PATCH modifie une partie de la ressource. PUT remplacerait toute la fiche.' },
         { t: 'fill', q: 'Quel code de statut signifie « ressource créée » ?', answer: ['201', '201 created'], placeholder: '3 chiffres', explain: '201 Created, typiquement après un POST réussi.' },
       ],
     },
@@ -801,18 +805,18 @@ PB.chapter({
           ['<code>POST /adoptions</code>', 'Créer une demande d’adoption'],
         ] },
         { t: 'warn', html: 'Pas de verbe dans l’URL en REST : <code>/getChats</code> ou <code>/supprimerChat?id=12</code> sont des signes d’une API mal conçue. La méthode HTTP dit déjà ce qu’on fait.' },
-        { t: 'code', lang: 'json', title: 'Réponse de GET /chats/1', code: '{\n  "id": 1,\n  "nom": "Biscotte",\n  "couleur": "roux",\n  "age": 3,\n  "adopte": false,\n  "refuge": { "id": 1, "ville": "Lyon" }\n}' },
+        { t: 'code', lang: 'json', title: 'Réponse de GET /chats/1', code: '{\n  "id": 1,\n  "nom": "Yuna",\n  "couleur": "écaille",\n  "age": 3,\n  "adopte": false,\n  "refuge": { "id": 1, "ville": "Lyon" }\n}' },
         { t: 'h', text: 'Teste une API toi-même' },
         { t: 'p', html: 'Les devs utilisent des outils comme Postman, Insomnia ou Bruno pour envoyer des requêtes à la main. Voici une version simulée, branchée sur une fausse API de refuge. Essaie de provoquer chaque code : 200, 201, 204, 400, 401, 404, 409, 422, 500 et 503.' },
         { t: 'widget', name: 'back-postman' },
         { t: 'h', text: 'Appeler une API en JavaScript : fetch' },
         { t: 'p', html: 'Dans le navigateur, le front appelle l’API avec <code>fetch</code>. C’est <b>asynchrone</b> : la réponse arrive plus tard, alors on l’attend avec <code>await</code>.' },
-        { t: 'code', lang: 'js', code: 'const reponse = await fetch("https://api.refuge.test/chats");\nconsole.log(reponse.status);        // 200\nconst chats = await reponse.json(); // le JSON devient un tableau JavaScript\nconsole.log(chats[0].nom);          // "Biscotte"' },
+        { t: 'code', lang: 'js', code: 'const reponse = await fetch("https://api.refuge.test/chats");\nconsole.log(reponse.status);        // 200\nconst chats = await reponse.json(); // le JSON devient un tableau JavaScript\nconsole.log(chats[0].nom);          // "Yuna"' },
         { t: 'ex', kind: 'js', async: true, id: 'fetch-liste', title: 'Afficher les chats de l’API',
           task: 'L’API <code>https://api.refuge.test/chats</code> renvoie un tableau de chats. Transforme la réponse en données avec <code>.json()</code>, puis affiche le <b>nom</b> de chaque chat avec <code>console.log</code>.',
           js: '// 1. Appeler l’API\nconst reponse = await fetch("https://api.refuge.test/chats");\n\n// 2. Transformer la réponse en données JavaScript\n\n\n// 3. Afficher le nom de chaque chat\n\n',
           mock: { 'https://api.refuge.test/chats': MOCK_LIST },
-          checks: [{ label: 'Le nom « Biscotte » est affiché', test: '__logs.some(l => l.includes("Biscotte") && !/[{\\[]/.test(l))' }, { label: 'Les quatre noms sont affichés, un par ligne', test: '(() => { const i = ["Biscotte", "Minuit", "Caramel", "Pixel"].map(n => __logs.findIndex(l => l.includes(n) && !/[{\\[]/.test(l))); return i.every(k => k >= 0) && new Set(i).size === 4; })()' }],
+          checks: [{ label: 'Le nom « Yuna » est affiché', test: '__logs.some(l => l.includes("Yuna") && !/[{\\[]/.test(l))' }, { label: 'Les quatre noms sont affichés, un par ligne', test: '(() => { const i = ["Yuna", "Plume", "Ulysse", "Grisette"].map(n => __logs.findIndex(l => l.includes(n) && !/[{\\[]/.test(l))); return i.every(k => k >= 0) && new Set(i).size === 4; })()' }],
           hint: 'Écris <code>const chats = await reponse.json();</code>, puis une boucle <code>for (const chat of chats) { … }</code> qui affiche <code>chat.nom</code>.',
           solution: { js: 'const reponse = await fetch("https://api.refuge.test/chats");\nconst chats = await reponse.json();\nfor (const chat of chats) {\n  console.log(chat.nom);\n}' },
           success: 'Ton premier appel d’API : le front vient de « consommer » des données du back.' },
@@ -893,7 +897,7 @@ PB.chapter({
         ] },
         { t: 'code', lang: 'http', title: 'Une limite de débit atteinte', code: 'GET /v1/chats HTTP/1.1\nHost: api.refuge-des-chats.fr\nX-Api-Key: cle_refuge_lyon_…\n\nHTTP/1.1 429 Too Many Requests\nRetry-After: 30\nContent-Type: application/json\n\n{"erreur": "Trop de requêtes. Réessaie dans 30 secondes."}' },
         { t: 'dev', html: '<ul><li>« On va <b>découper</b> en microservices » = séparer l’application en petits services indépendants.</li><li>« C’est le service de paiement qui est <b>tombé</b> » = un seul morceau est en panne.</li><li>« On ne peut pas changer ce champ, ça <b>casserait le contrat</b> » / « il faut une v2 de l’API ».</li><li>« Ça passe par la <b>gateway</b> » ; « on a atteint le <b>rate limit</b> » (trop d’appels).</li></ul>' },
-        { t: 'ux', html: 'Avec des services séparés, une page peut être <b>à moitié en panne</b> : la fiche de Biscotte s’affiche, mais pas les avis ni le bouton de don. Prévois des <b>états dégradés</b> par bloc (« Les dons sont momentanément indisponibles ») plutôt qu’une page d’erreur entière.' },
+        { t: 'ux', html: 'Avec des services séparés, une page peut être <b>à moitié en panne</b> : la fiche de Yuna s’affiche, mais pas les avis ni le bouton de don. Prévois des <b>états dégradés</b> par bloc (« Les dons sont momentanément indisponibles ») plutôt qu’une page d’erreur entière.' },
         { t: 'quiz', q: 'Dans quelle architecture trouve-t-on un bus de services d’entreprise (ESB) central qui route et traduit les messages ?', choices: ['Le monolithe', 'La SOA', 'Les microservices'], answer: 1, explain: 'L’ESB est la pièce emblématique de la SOA. Les microservices préfèrent des échanges directs et légers.' },
         { t: 'quiz', q: 'Lesquelles de ces affirmations décrivent bien les microservices ?', choices: ['Chaque service a souvent sa propre base de données', 'Tout est déployé d’un seul bloc', 'Chaque service peut être mis à jour indépendamment', 'Il faut forcément un ESB'], answer: [0, 2], explain: 'Indépendance des données et des déploiements : c’est tout l’intérêt (et toute la complexité) des microservices.' },
         { t: 'fill', q: 'Une application dépasse son quota de requêtes. Quel code de statut reçoit-elle ?', answer: ['429', '429 too many requests'], placeholder: '3 chiffres', explain: '429 Too Many Requests, souvent avec un en-tête Retry-After.' },

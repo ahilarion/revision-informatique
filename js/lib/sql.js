@@ -1,6 +1,6 @@
 /* Pattes & Balises — mini moteur SQL pédagogique, en JavaScript pur (aucune dépendance).
    Usage : const db = PB.sql.refuge();  db.query("SELECT nom FROM chats WHERE age < 3")
-   -> { type:'select', columns:['nom'], rows:[['Caramel'], …], warnings:[] }
+   -> { type:'select', columns:['nom'], rows:[['Ulysse'], …], warnings:[] }
    Les erreurs sont des PB.sql.SqlError avec un message en français (+ line/col). */
 (function (root) {
 'use strict';
@@ -989,10 +989,10 @@ const REFUGE = { tables: [
     { name: 'id', type: 'INTEGER', pk: true }, { name: 'nom', type: 'VARCHAR(40)', notNull: true }, { name: 'couleur', type: 'VARCHAR(30)' }, { name: 'age', type: 'INTEGER' },
     { name: 'sexe', type: 'CHAR(1)' }, { name: 'refuge_id', type: 'INTEGER', ref: 'refuges.id' }, { name: 'date_arrivee', type: 'DATE' }, { name: 'adopte', type: 'BOOLEAN', notNull: true, def: 0 }],
     rows: [
-      [1, 'Biscotte', 'roux', 3, 'F', 1, '2026-03-14', 0],
-      [2, 'Minuit', 'noir', 5, 'M', 1, '2025-11-02', 1],
-      [3, 'Caramel', 'crème', 2, 'M', 2, '2026-06-20', 0],
-      [4, 'Pixel', 'gris', 1, 'F', 3, '2026-09-05', 0],
+      [1, 'Yuna', 'écaille', 3, 'F', 1, '2026-03-14', 0],
+      [2, 'Plume', 'blanc', 5, 'M', 1, '2025-11-02', 1],
+      [3, 'Ulysse', 'siamois', 2, 'M', 2, '2026-06-20', 0],
+      [4, 'Grisette', 'tigré', 1, 'F', 3, '2026-09-05', 0],
       [5, 'Moustache', 'tigré', 8, 'M', 2, '2025-07-18', 1],
       [6, 'Pistache', 'tigré', 4, 'F', 3, '2026-01-10', 0],
       [7, 'Réglisse', 'noir', 2, 'F', 2, '2026-08-01', 0],

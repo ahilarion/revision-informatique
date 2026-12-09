@@ -16,21 +16,21 @@ const HTML1 = `<header>
 
   <section class="cartes" id="chats">
     <article class="carte">
-      <img src="biscotte.png" alt="Biscotte, chatte rousse assise">
-      <h2>Biscotte</h2>
-      <p>3 ans · rousse · adore les cartons</p>
+      <img src="yuna.png" alt="Yuna, chatte écaille de tortue assise">
+      <h2>Yuna</h2>
+      <p>3 ans · écaille de tortue · adore les cartons</p>
       <button>Coup de cœur</button>
     </article>
     <article class="carte">
-      <img src="minuit.jpg" alt="Minuit, chat noir">
-      <h2>Minuit</h2>
-      <p>5 ans · noir · timide mais câlin</p>
+      <img src="plume.jpg" alt="Plume, chat blanc à poils longs">
+      <h2>Plume</h2>
+      <p>5 ans · blanc · timide mais câlin</p>
       <button>Coup de cœur</button>
     </article>
     <article class="carte">
-      <img src="caramel.jpg" alt="Caramel, chatte crème">
-      <h2>Caramel</h2>
-      <p>2 ans · crème · championne de la sieste</p>
+      <img src="ulysse.jpg" alt="Ulysse, chat siamois aux yeux bleus">
+      <h2>Ulysse</h2>
+      <p>2 ans · siamois · champion de la sieste</p>
       <button>Coup de cœur</button>
     </article>
   </section>
@@ -193,7 +193,7 @@ PB.chapter({
           ${[['1', 'Structure', 'HTML', '#ff7a45'], ['2', 'Style', 'CSS', '#6ec6ff'], ['3', 'Mise en page', 'Flex + Grid', '#3fd8b0'], ['4', 'Interaction', 'JavaScript', '#ffc847']].map(s => `<div style="padding:12px;border-radius:16px;background:${s[3]};color:#2a1a33;border:2px solid #2a1a33"><div style="font:600 28px var(--display)">${s[0]}</div>${s[1]}<div style="font-weight:600;font-size:14px">${s[2]}</div></div>`).join('')}</div>` },
         { t: 'ux', html: 'C’est aussi l’ordre dans lequel un navigateur « lit » ta maquette : si la structure est bonne, tout le reste devient facile. Une bonne maquette pense donc d’abord en <b>blocs de contenu</b> (en-tête, liste de cartes, pied de page), avant les couleurs.' },
         { t: 'ex', id: 'p1', kind: 'web', title: 'Le squelette de la page', edit: ['html'], lines: 16, previewHeight: 420,
-          task: '<p>Écris la structure complète de la page en suivant les commentaires. Pour chaque carte : une image (<code>biscotte.png</code>, <code>minuit.jpg</code>, <code>caramel.jpg</code>) avec un <code>alt</code> qui décrit le chat, un titre <code>&lt;h2&gt;</code> avec son nom, un paragraphe, et un bouton « Coup de cœur ».</p><p>Ne t’occupe pas du style : ça va être moche, c’est normal !</p>',
+          task: '<p>Écris la structure complète de la page en suivant les commentaires. Pour chaque carte : une image (<code>yuna.png</code>, <code>plume.jpg</code>, <code>ulysse.jpg</code>) avec un <code>alt</code> qui décrit le chat, un titre <code>&lt;h2&gt;</code> avec son nom, un paragraphe, et un bouton « Coup de cœur ».</p><p>Ne t’occupe pas du style : ça va être moche, c’est normal !</p>',
           html: HTML1_START,
           checks: [
             { label: 'Un <code>&lt;header&gt;</code> avec le logo (<code>logo.png</code>) et un <code>alt</code>', test: u => { const i = u.$('header img'); return !!i && u.attr(i, 'src') === 'logo.png' && (i.getAttribute('alt') || '').trim().length > 0; } },
@@ -201,7 +201,7 @@ PB.chapter({
             { label: 'Un <code>&lt;main&gt;</code> qui contient le <code>&lt;h1&gt;</code>', test: u => !!u.$('main h1') && u.text(u.$('main h1')).length > 0 && u.count('h1') === 1 },
             { label: 'Une <code>&lt;section class="cartes"&gt;</code> avec 3 <code>&lt;article class="carte"&gt;</code>', test: u => u.count('main section.cartes > article.carte') === 3 },
             { label: 'Chaque carte a une image avec un <code>alt</code>, un <code>&lt;h2&gt;</code>, un <code>&lt;p&gt;</code> et un <code>&lt;button&gt;</code>', test: u => { const c = u.$$('article.carte'); return c.length === 3 && c.every(a => a.querySelector('img') && (a.querySelector('img').getAttribute('alt') || '').trim() && a.querySelector('h2') && a.querySelector('p') && a.querySelector('button')); } },
-            { label: 'Les trois images de chats sont utilisées', test: u => ['biscotte.png', 'minuit.jpg', 'caramel.jpg'].every(s => u.$$('article.carte img').some(i => u.attr(i, 'src') === s)) },
+            { label: 'Les trois images de chats sont utilisées', test: u => ['yuna.png', 'plume.jpg', 'ulysse.jpg'].every(s => u.$$('article.carte img').some(i => u.attr(i, 'src') === s)) },
             { label: 'Un <code>&lt;footer&gt;</code> avec du texte', test: u => !!u.$('footer') && u.text(u.$('footer')).length > 3 },
           ],
           hint: 'Commence par les trois grands blocs vides : <code>&lt;header&gt;&lt;/header&gt;</code>, <code>&lt;main&gt;&lt;/main&gt;</code>, <code>&lt;footer&gt;&lt;/footer&gt;</code>. Écris UNE carte complète, vérifie qu’elle s’affiche, puis copie-colle-la deux fois en changeant le contenu.',
@@ -325,7 +325,7 @@ PB.chapter({
         { t: 'quiz', q: 'Pourquoi le front-end ne se connecte-t-il pas directement à la base de données ?', choices: ['Parce que c’est trop lent', 'Parce que les identifiants de la base seraient visibles par tout le monde, et n’importe qui pourrait tout lire ou effacer', 'Parce que JavaScript ne sait pas faire de SQL'], answer: 1, explain: 'Le code front est téléchargé par chaque visiteur : tout ce qu’il contient est public. On passe par une API sur le serveur, qui contrôle qui a le droit de faire quoi.' },
         { t: 'fill', q: 'Complète la requête pour récupérer tous les chats : <code>SELECT * ____ chats;</code>', answer: ['FROM'], explain: '<code>SELECT</code> les colonnes <code>FROM</code> la table.' },
         { t: 'quiz', q: 'Dans une base relationnelle, une <b>clé étrangère</b>…', choices: ['chiffre les données', 'fait référence à la clé primaire d’une autre table pour relier les lignes', 'est la colonne qui contient les mots de passe'], answer: 1, explain: 'Par exemple, la colonne <code>refuge_id</code> de la table <code>chats</code> pointe vers l’<code>id</code> de la table <code>refuges</code>.' },
-        { t: 'html', html: `<div class="card" style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;box-shadow:var(--shadow)">${PB.cat('happy')}<div><h3 style="margin-bottom:6px">Et voilà !</h3><p style="margin:0">Si tu es arrivée jusqu’ici, tu as fait le tour du web, du HTML à la base de données. Garde l’<a href="#memo">antisèche</a> et le <a href="#lexique">lexique</a> sous la patte pour tes cours. Biscotte est très, très fière de toi.</p></div></div>` },
+        { t: 'html', html: `<div class="card" style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;box-shadow:var(--shadow)">${PB.cat('happy')}<div><h3 style="margin-bottom:6px">Et voilà !</h3><p style="margin:0">Si tu es arrivée jusqu’ici, tu as fait le tour du web, du HTML à la base de données. Garde l’<a href="#memo">antisèche</a> et le <a href="#lexique">lexique</a> sous la patte pour tes cours. Yuna est très, très fière de toi.</p></div></div>` },
       ],
     },
   ],

@@ -217,7 +217,7 @@ PB.widget('css-anatomy', el => {
   el.innerHTML = `<div class="cssx cssx-ana"><pre aria-label="Exemple de règle CSS">${code}</pre>
     <div class="chips" role="group" aria-label="Parties de la règle">${PARTS.map(p => `<button type="button" class="chip" data-p2="${p[0]}" aria-pressed="false">${p[1]}</button>`).join('')}</div>
     <p class="cssx-say" aria-live="polite"></p>
-    <div class="cssx-ana-res">Résultat : <span style="color:#ff7a45;font:800 20px var(--text)">Biscotte</span><span style="font-weight:600">(un élément avec <code>class="chat-roux"</code>)</span></div></div>`;
+    <div class="cssx-ana-res">Résultat : <span style="color:#ff7a45;font:800 20px var(--text)">Paprika</span><span style="font-weight:600">(un élément avec <code>class="chat-roux"</code>)</span></div></div>`;
   const say = $('.cssx-say', el);
   const pick = k => {
     $$('[data-p]', el).forEach(s => s.classList.toggle('on', s.dataset.p === k));
@@ -232,27 +232,27 @@ PB.widget('css-anatomy', el => {
 /* =====================================================================
    Widget 2 : testeur de sélecteurs (scène + HTML + défis)
    ===================================================================== */
-const FURS = { roux: ['#ff9a52', '#e8692c', '#2a1a33'], gris: ['#b9b3c4', '#8d859b', '#2a1a33'], noir: ['#4a3d55', '#2f2538', '#ffe27a'], creme: ['#ffd8a8', '#f0b37a', '#2a1a33'] };
-const face = (fur, stripe, eye, sleep) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 52"><path d="M8 24 L10 3 L25 15 Z M52 24 L50 3 L35 15 Z" fill="${fur}" stroke="#1d1a1f" stroke-width="2" stroke-linejoin="round"/><ellipse cx="30" cy="31" rx="24" ry="18" fill="${fur}" stroke="#1d1a1f" stroke-width="2"/><path d="M30 14 v6 M25 15 l1 5 M35 15 l-1 5" stroke="${stripe}" stroke-width="2.5" stroke-linecap="round"/>${sleep ? `<path d="M16 30 q5 5 10 0 M34 30 q5 5 10 0" fill="none" stroke="${eye}" stroke-width="2.8" stroke-linecap="round"/>` : `<circle cx="21" cy="29" r="3.8" fill="${eye}"/><circle cx="39" cy="29" r="3.8" fill="${eye}"/>`}<path d="M27 36 h6 l-3 3.5 Z" fill="#ff6f91" stroke="#1d1a1f" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
-const svgUrl = s => `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}")`;
-const SCENE_CSS = `.refuge{font:14px/1.3 system-ui,sans-serif;color:#2a1a33;border:2px dashed #c9b6d2;border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.refuge h3{margin:0;font-size:16px}
-.panier{position:relative;align-self:stretch;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff3ea;border:2px solid #2a1a33;border-radius:16px;padding:22px 10px 10px}
-.panier::before{content:"#" attr(id);position:absolute;top:4px;left:12px;font:700 11px/1 ui-monospace,monospace;color:#8a6d7a}
-.chat{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:66px;padding:4px 2px 5px;border-radius:12px;background:#fff;border:2px solid #2a1a33;font-weight:700;font-size:12.5px}
-.chat::before{content:"";width:46px;height:40px;background:center/contain no-repeat}
-${Object.entries(FURS).map(([k, f]) => `.${k}::before{background-image:${svgUrl(face(f[0], f[1], f[2], false))}}.${k}.dort::before{background-image:${svgUrl(face(f[0], f[1], f[2], true))}}`).join('\n')}
-.dort::after{content:"z";position:absolute;top:2px;right:6px;font:800 12px/1 ui-monospace,monospace;color:#6c5874}
-.note{margin:0;font-size:12.5px;font-style:italic;background:#ffc847;border:2px solid #2a1a33;border-radius:8px;padding:4px 8px}
-.hit{outline:3px solid #ff3d7f;outline-offset:3px;animation:hop .45s ease}
-@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px)}}
-@media(prefers-reduced-motion:reduce){.hit{animation:none}}`;
+/* classe de pelage dans la scène → pelage de PB.cat (Yuna, Plume, Grisette, Ulysse, puis les figurants) */
+const FURS = { ecaille: 'tortie', blanc: 'blanc', tigre: 'tigre', siamois: 'siamois', roux: 'orange', gris: 'gris', noir: 'noir', creme: 'creme' };
+/* un chat de PB.cat figé en image autonome : on retire les calques d'humeur que la feuille de style du site masque d'habitude */
+const catSvg = (fur, opt = {}) => {
+  const s = PB.cat('', { fur, head: opt.head }).replace(/<svg class="[^"]*"/, '<svg xmlns="http://www.w3.org/2000/svg"' + (opt.attrs || '')).replace(/\s*role="img" aria-label="[^"]*"/, '')
+    .replace('viewBox="24 10 152 150"', 'viewBox="12 10 176 150"') /* tête seule : on élargit le cadre pour les joues touffues de Plume */
+    .replace(/<g class="(lids|eyes-oops|eyes-think)"[\s\S]*?<\/g>/g, '').replace(/<path class="mouth-open"[^>]*\/>/, '');
+  return opt.sleep
+    ? s.replace(/<g class="eyes-open">[\s\S]*?<\/g>/, '').replace(/M(\d+) 104 q10 -14 20 0/g, 'M$1 99 q10 11 20 0') /* yeux fermés */
+    : s.replace(/<g class="eyes-happy"[\s\S]*?<\/g>/, '');
+};
+const svgUri = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+const svgUrl = s => `url("${svgUri(s)}")`;
+/* portrait carré d'un figurant, au même cadrage que les images du moteur (yuna.png, plume.jpg…) */
+const portrait = (fur, bg) => svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="${bg}"/>${catSvg(fur, { attrs: ' x="20" y="14" width="200" height="222"' })}</svg>`);
 const SCENE = `<section class="refuge">
   <h3>Refuge des Pattes</h3>
   <div class="panier" id="salon">
-    <div class="chat roux dort">Biscotte</div>
-    <div class="chat gris">Pixel</div>
-    <div class="chat noir dort">Minuit</div>
+    <div class="chat ecaille dort">Yuna</div>
+    <div class="chat tigre">Grisette</div>
+    <div class="chat blanc dort">Plume</div>
   </div>
   <div class="panier" id="jardin">
     <div class="chat creme">Nougat</div>
@@ -262,12 +262,24 @@ const SCENE = `<section class="refuge">
   </div>
   <div class="chat gris dort">Mistigri</div>
 </section>`;
+const SCENE_CSS = `.refuge{font:14px/1.3 system-ui,sans-serif;color:#2a1a33;border:2px dashed #c9b6d2;border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.refuge h3{margin:0;font-size:16px}
+.panier{position:relative;align-self:stretch;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff3ea;border:2px solid #2a1a33;border-radius:16px;padding:22px 10px 10px}
+.panier::before{content:"#" attr(id);position:absolute;top:4px;left:12px;font:700 11px/1 ui-monospace,monospace;color:#8a6d7a}
+.chat{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:66px;padding:4px 2px 5px;border-radius:12px;background:#fff;border:2px solid #2a1a33;font-weight:700;font-size:12.5px}
+.chat::before{content:"";width:52px;height:44px;background:center/contain no-repeat}
+${Object.entries(FURS).filter(([k]) => new RegExp(`class="chat ${k}\\b`).test(SCENE)).map(([k, fur]) => `.${k}::before{background-image:${svgUrl(catSvg(fur, { head: true }))}}.${k}.dort::before{background-image:${svgUrl(catSvg(fur, { head: true, sleep: true }))}}`).join('\n')}
+.dort::after{content:"z";position:absolute;top:2px;right:6px;font:800 12px/1 ui-monospace,monospace;color:#6c5874}
+.note{margin:0;font-size:12.5px;font-style:italic;background:#ffc847;border:2px solid #2a1a33;border-radius:8px;padding:4px 8px}
+.hit{outline:3px solid #ff3d7f;outline-offset:3px;animation:hop .45s ease}
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.hit{animation:none}}`;
 const DEFIS = [
   { q: 'Sélectionne <b>tous les chats</b>.', a: '.chat', h: 'Tous les chats portent la classe <code>chat</code>. Une classe s’écrit avec un point devant.' },
-  { q: 'Seulement les <b>chats roux</b>.', a: '.roux', h: 'Regarde les classes dans le HTML : l’une d’elles indique la couleur du pelage.' },
+  { q: 'Seulement les <b>chats roux</b>.', a: '.roux', h: 'Regarde les classes dans le HTML : l’une d’elles décrit le pelage.' },
   { q: 'Le <b>panier du jardin</b> lui-même (pas les chats dedans).', a: '#jardin', h: 'Ce panier a un <code>id</code>. Un id s’écrit avec un dièse <code>#</code>.' },
-  { q: 'Les chats <b>roux qui dorment</b>, et seulement eux.', a: '.roux.dort', h: 'Deux classes sur le même élément : colle-les, <b>sans espace</b> entre elles.' },
-  { q: 'Les chats <b>gris et les noirs</b>, en un seul sélecteur.', a: '.gris, .noir', h: 'La virgule veut dire « et aussi ».' },
+  { q: 'Le chat <b>roux qui dort</b>, et seulement lui.', a: '.roux.dort', h: 'Deux classes sur le même élément : colle-les, <b>sans espace</b> entre elles.' },
+  { q: 'Le chat <b>blanc</b> et la chatte <b>tigrée</b>, en un seul sélecteur.', a: '.blanc, .tigre', h: 'La virgule veut dire « et aussi ».' },
   { q: 'Les chats rangés <b>dans un panier</b> (Mistigri n’en a pas).', a: '.panier .chat', h: 'Le sélecteur descendant : un espace entre le parent et l’enfant.' },
   { q: 'Le chat qui est <b>enfant direct</b> du refuge, hors des paniers.', a: '.refuge > .chat', h: 'Le signe <code>&gt;</code> veut dire « directement dans ».' },
   { q: 'Le <b>premier élément</b> de chaque panier.', a: '.panier > :first-child', h: 'Une pseudo-classe de position : <code>:first-child</code>.' },
@@ -317,7 +329,7 @@ PB.widget('css-sel', el => {
     const exp = [...root.querySelectorAll(DEFIS[k].a)];
     const same = found.length === exp.length && found.every(e => exp.includes(e));
     if (same) {
-      status(`Défi réussi ! ${found.length} élément${found.length > 1 ? 's' : ''}, exactement les bons.`, 'ok');
+      status(`Défi réussi ! ${found.length > 1 ? `${found.length} éléments, exactement les bons` : '1 élément, exactement le bon'}.`, 'ok');
       if (!wonThis) {
         wonThis = true; PB.celebrate(inp);
         if (!saved.ok.includes(k)) { saved.ok.push(k); PB.gameState('css-selecteurs', saved); prog(); }
@@ -429,7 +441,7 @@ PB.widget('css-contrast', el => {
       <label for="bg-${id}">Couleur du fond<span class="row"><input type="color" id="bg-${id}" data-c="bg" aria-label="Choisir la couleur du fond"><input class="cssx-in" data-t="bg" aria-label="Code hexadécimal du fond" maxlength="7" spellcheck="false"></span></label>
       <button type="button" class="btn small" data-swap style="min-height:46px">Inverser</button>
     </div>
-    <div class="cssx-ctr-demo" data-demo><p class="big">Adopter Biscotte</p><p>Texte courant en 16 px : Biscotte cherche une famille calme, avec un rebord de fenêtre ensoleillé.</p></div>
+    <div class="cssx-ctr-demo" data-demo><p class="big">Adopter Yuna</p><p>Texte courant en 16 px : Yuna cherche une famille calme, avec un rebord de fenêtre ensoleillé.</p></div>
     <div class="cssx-ctr-res" aria-live="polite" data-res></div>
     <div class="cssx-grp" role="group" aria-label="Exemples" style="padding-bottom:14px"><span class="cssx-grp-l">Essaie</span><div class="chips">${PRE.map((p, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${i === 0}">${p[0]}</button>`).join('')}</div></div>
   </div>`;
@@ -489,7 +501,7 @@ PB.widget('css-box', el => {
    ===================================================================== */
 PB.widget('css-pos', el => {
   const st = { pos: 'static', rel: true };
-  const txt = 'Biscotte adore les cartons, les rayons de soleil et les câlins du matin. Elle s’entend bien avec les autres chats et un peu moins avec l’aspirateur.';
+  const txt = 'Yuna adore les cartons, les rayons de soleil et les câlins du matin. Elle s’entend bien avec les autres chats et un peu moins avec l’aspirateur.';
   el.innerHTML = `<div class="cssx cssx-pos">
     ${chips('pos', ['static', 'relative', 'absolute', 'fixed', 'sticky'], st.pos, 'position du badge')}
     <div class="cssx-grp" role="group" aria-label="La carte, parent du badge"><span class="cssx-grp-l">la carte (parent du badge)</span><div class="chips"><button type="button" class="chip" data-rel aria-pressed="true">position: relative</button></div></div>
@@ -500,10 +512,10 @@ PB.widget('css-pos', el => {
           <p>Fais défiler cet écran pour voir comment le badge se comporte.</p>
           <div class="cssx-pos-carte rel" data-carte>
             <span class="cssx-pos-badge" data-badge>Adopte-moi !</span>
-            <img src="${PB.assets['biscotte.png']}" alt="">
-            <b>Biscotte</b><p>${txt}</p><p>${txt}</p>
+            <img src="${PB.assets['yuna.png']}" alt="">
+            <b>Yuna</b><p>${txt}</p><p>${txt}</p>
           </div>
-          <p>Minuit, Nougat et Paprika attendent aussi une famille.</p><p>Le refuge est ouvert du mardi au samedi.</p><p>Pense à prendre rendez-vous avant de venir.</p><p>Merci pour eux !</p>
+          <p>Plume, Nougat et Paprika attendent aussi une famille.</p><p>Le refuge est ouvert du mardi au samedi.</p><p>Pense à prendre rendez-vous avant de venir.</p><p>Merci pour eux !</p>
         </div></div></div>
       <div><div data-code></div><p class="cssx-say" data-say aria-live="polite" style="padding:10px 2px 0"></p></div>
     </div>
@@ -542,21 +554,22 @@ PB.widget('css-flex', el => {
     ['gap', ['0', '8px', '24px'], '8px'],
   ];
   const KID = ['(rien)', 'flex-grow: 1', 'order: -1', 'align-self: flex-end'];
-  const CATS = [['Pixel', 'chat.jpg'], ['Biscotte', 'biscotte.png'], ['Minuit', 'minuit.jpg'], ['Nougat', 'caramel.jpg'], ['Mistigri', 'chat.jpg'], ['Paprika', 'biscotte.png'], ['Réglisse', 'minuit.jpg'], ['Caramel', 'caramel.jpg']];
+  const A = PB.assets;
+  const CATS = [['Grisette', A['grisette.jpg']], ['Yuna', A['yuna.png']], ['Plume', A['plume.jpg']], ['Ulysse', A['ulysse.jpg']], ['Mistigri', A['chat.jpg']], ['Paprika', portrait('orange', '#dff5ea')], ['Réglisse', portrait('noir', '#fff0c9')], ['Nougat', portrait('creme', '#dfe8f5')]];
   const PAD = [6, 22, 2, 14, 10, 4, 18, 8];
   const st = Object.fromEntries(G.map(g => [g[0], g[2]]));
   st.kid = '(rien)'; st.n = '4 chats';
   el.innerHTML = `<div class="cssx cssx-fx">
     <div class="cssx-fx-axis" aria-live="polite"><span data-main></span><span data-cross></span></div>
     <div class="cssx-fx-stage"><div class="cssx-fx-box" data-box></div></div>
-    <div class="cssx-fx-ctl">${G.map(g => chips(g[0], g[1], g[2])).join('')}${chips('kid', KID, st.kid, 'Biscotte (2e enfant)')}${chips('n', ['4 chats', '8 chats'], st.n, 'Nombre de chats')}</div>
+    <div class="cssx-fx-ctl">${G.map(g => chips(g[0], g[1], g[2])).join('')}${chips('kid', KID, st.kid, 'Yuna (2e enfant)')}${chips('n', ['4 chats', '8 chats'], st.n, 'Nombre de chats')}</div>
     <div class="cssx-code" data-code></div>
   </div>`;
   const draw = () => {
     const box = $('[data-box]', el), n = st.n.startsWith('8') ? 8 : 4;
     const col = st['flex-direction'].startsWith('column');
     box.classList.toggle('col', col);
-    box.innerHTML = CATS.slice(0, n).map((c, i) => `<div class="cssx-fx-it ${i === 1 ? 'kid' : ''}" style="padding:${col ? `4px ${PAD[i] + 6}px` : `${PAD[i]}px 4px`}"><img src="${PB.assets[c[1]]}" alt="">${c[0]}</div>`).join('');
+    box.innerHTML = CATS.slice(0, n).map((c, i) => `<div class="cssx-fx-it ${i === 1 ? 'kid' : ''}" style="padding:${col ? `4px ${PAD[i] + 6}px` : `${PAD[i]}px 4px`}"><img src="${c[1]}" alt="">${c[0]}</div>`).join('');
     for (const g of G) box.style.setProperty(g[0], st[g[0]]);
     box.style.height = col ? '300px' : '260px';
     const kid = box.children[1];
@@ -567,7 +580,7 @@ PB.widget('css-flex', el => {
     $('[data-cross]', el).textContent = 'Axe secondaire (align-items) : ' + (dir.startsWith('row') ? '↓ vertical' : '→ horizontal');
     const line = (p, v, d) => `  ${p}: ${v};${v === d ? ' /* défaut */' : ''}`;
     let code = `.dortoir {\n  display: flex;\n${G.map(g => line(g[0], st[g[0]], g[0] === 'gap' ? '0' : g[2])).join('\n')}\n}`;
-    if (st.kid !== '(rien)') code += `\n.biscotte {\n  ${st.kid};\n}`;
+    if (st.kid !== '(rien)') code += `\n.yuna {\n  ${st.kid};\n}`;
     $('[data-code]', el).innerHTML = PB.codeBox(code, 'css', 'CSS appliqué');
   };
   bindChips(el, st, draw);
@@ -579,7 +592,7 @@ PB.widget('css-flex', el => {
    ===================================================================== */
 PB.widget('css-resp', el => {
   const id = uid();
-  const CARDS = [['Biscotte', 'biscotte.png', 'Rousse, 3 ans'], ['Pixel', 'chat.jpg', 'Gris, 1 an'], ['Minuit', 'minuit.jpg', 'Noir, 5 ans'], ['Nougat', 'caramel.jpg', 'Crème, 2 ans']];
+  const CARDS = [['Yuna', 'yuna.png', 'Écaille de tortue, 3 ans'], ['Grisette', 'grisette.jpg', 'Tigrée, 1 an'], ['Plume', 'plume.jpg', 'Blanc, 5 ans'], ['Ulysse', 'ulysse.jpg', 'Siamois, 1 an']];
   el.innerHTML = `<div class="cssx cssx-rs">
     <div class="cssx-rs-ctl"><label for="rs-${id}">Largeur de l’écran simulé : <output data-w></output><span class="tag" data-dev></span></label>
       <input type="range" id="rs-${id}" min="320" max="1280" step="10" value="390">
@@ -697,8 +710,8 @@ p {
 }` } },
     { t: 'ex', id: 'ex2', kind: 'web', title: 'Répare la feuille de style',
       task: 'Cette feuille de style contient trois fautes classiques : rien ne s’affiche comme prévu. Trouve-les et corrige-les : le titre doit être <code>tomato</code> en <code>40px</code>, le paragraphe <code>gray</code> avec <code>30px</code> de marge au-dessus.',
-      html: `<h1>Biscotte</h1>
-<p>Chatte rousse, trois ans, très bavarde.</p>`,
+      html: `<h1>Yuna</h1>
+<p>Chatte écaille de tortue, trois ans, très bavarde.</p>`,
       css: `h1 {
   color: tomato
   font-size: 40px;
@@ -726,7 +739,7 @@ p {
 }` } },
     { t: 'h', text: 'Trois endroits où écrire du CSS' },
     { t: 'tabs', items: [
-      { label: 'Attribut style', lang: 'html', code: `<p style="color: tomato; font-size: 18px;">Biscotte cherche une famille.</p>`, note: 'Le style « inline » (en ligne). Il ne touche qu’UN élément, ne se réutilise pas et écrase presque tout le reste. À éviter, sauf cas précis (une valeur calculée par JavaScript, par exemple).' },
+      { label: 'Attribut style', lang: 'html', code: `<p style="color: tomato; font-size: 18px;">Yuna cherche une famille.</p>`, note: 'Le style « inline » (en ligne). Il ne touche qu’UN élément, ne se réutilise pas et écrase presque tout le reste. À éviter, sauf cas précis (une valeur calculée par JavaScript, par exemple).' },
       { label: 'Balise <style>', lang: 'html', code: `<head>
   <style>
     p { color: tomato; }
@@ -776,7 +789,7 @@ L.push({
       ['<code>:nth-child(2)</code>, <code>(odd)</code>, <code>(even)</code>, <code>(3n)</code>', 'le 2e ; les impairs ; les pairs ; un sur trois'],
       ['<code>:not(.dort)</code>', 'tout sauf ce qui est entre parenthèses'],
     ] },
-    { t: 'demo', html: `<button class="adopter">Adopter Biscotte</button>
+    { t: 'demo', html: `<button class="adopter">Adopter Yuna</button>
 <a href="#">Voir les autres chats</a>`, css: `.adopter {
   background: #ff7a45;
   border: 2px solid #2a1a33;
@@ -818,9 +831,9 @@ a:focus-visible {
       task: 'Trois règles, trois types de sélecteurs :<ul><li>tous les <code>li</code> : taille <code>18px</code> ;</li><li>les éléments de classe <code>adopte</code> : couleur <code>gray</code> et texte barré (<code>text-decoration: line-through</code>) ;</li><li>l’élément d’id <code>vedette</code> : fond jaune <code>#ffc847</code>.</li></ul>',
       html: `<h2>Nos pensionnaires</h2>
 <ul>
-  <li>Biscotte</li>
-  <li class="adopte">Pixel</li>
-  <li id="vedette">Minuit</li>
+  <li>Yuna</li>
+  <li class="adopte">Grisette</li>
+  <li id="vedette">Plume</li>
   <li class="adopte">Nougat</li>
 </ul>`,
       css: `/* 1. Tous les li */
@@ -831,9 +844,9 @@ a:focus-visible {
 `, edit: ['css'],
       checks: [
         { label: 'Tous les chats sont en 18px', test: u => u.$$('li').every(li => u.px(li, 'font-size') === 18) },
-        { label: 'Pixel et Nougat sont gris et barrés', test: u => u.$$('.adopte').every(li => u.isColor(li, 'color', 'gray') && u.css(li, 'text-decoration-line').includes('line-through')) },
-        { label: 'Biscotte et Minuit ne sont pas barrés', test: u => [0, 2].every(i => !u.css(u.$$('li')[i], 'text-decoration-line').includes('line-through')) },
-        { label: 'Minuit a un fond jaune #ffc847', test: u => u.isColor(u.$('#vedette'), 'background-color', '#ffc847') },
+        { label: 'Grisette et Nougat sont gris et barrés', test: u => u.$$('.adopte').every(li => u.isColor(li, 'color', 'gray') && u.css(li, 'text-decoration-line').includes('line-through')) },
+        { label: 'Yuna et Plume ne sont pas barrés', test: u => [0, 2].every(i => !u.css(u.$$('li')[i], 'text-decoration-line').includes('line-through')) },
+        { label: 'Plume a un fond jaune #ffc847', test: u => u.isColor(u.$('#vedette'), 'background-color', '#ffc847') },
       ],
       hint: 'Une classe s’écrit avec un point (<code>.adopte</code>), un id avec un dièse (<code>#vedette</code>), une balise avec son nom tout court (<code>li</code>).',
       solution: { css: `/* 1. Tous les li */
@@ -859,7 +872,7 @@ li {
   <a href="#">Faire un don</a>
 </nav>
 <article>
-  <h1>Biscotte</h1>
+  <h1>Yuna</h1>
   <h2>Son caractère</h2>
   <p>Câline et gourmande. <a href="#">Voir sa fiche</a></p>
 </article>`,
@@ -1088,7 +1101,7 @@ L.push({
     { t: 'ex', id: 'ex1', kind: 'web', title: 'Tes premiers tokens',
       task: 'Cette carte répète les mêmes couleurs en dur. Transforme-les en tokens :<ul><li>dans <code>:root</code>, déclare <code>--marque</code> (valeur <code>#ff7a45</code>) et <code>--encre</code> (valeur <code>#2a1a33</code>) ;</li><li>remplace <b>chaque</b> couleur écrite en dur dans <code>h2</code> et <code>.bouton</code> par <code>var(--marque)</code> ou <code>var(--encre)</code>.</li></ul>',
       html: `<div class="carte">
-  <h2>Parrainer Biscotte</h2>
+  <h2>Parrainer Yuna</h2>
   <p>Ses croquettes pour un mois : 15 €.</p>
   <button class="bouton">Je parraine</button>
 </div>`,
@@ -1134,11 +1147,11 @@ h2 {
     { t: 'ex', id: 'ex2', kind: 'web', title: 'Un bandeau semi-transparent',
       task: 'Le bandeau cache la photo et son texte est invisible. Corrige :<ul><li>son fond reste la couleur <code>#2a1a33</code> (soit <code>rgb(42 26 51)</code>) mais devient <b>semi-transparent</b>, avec une opacité entre 50 % et 85 % ;</li><li>le texte passe en <code>white</code> ;</li><li>sans utiliser la propriété <code>opacity</code> (sinon le texte deviendrait transparent lui aussi).</li></ul>',
       html: `<div class="affiche">
-  <p class="bandeau">Biscotte cherche une famille</p>
+  <p class="bandeau">Yuna cherche une famille</p>
 </div>`,
       css: `.affiche {
   height: 220px;
-  background: url(biscotte.png) center / cover;
+  background: url(yuna.png) center / cover;
   border-radius: 16px;
   display: flex;
   align-items: flex-end;
@@ -1161,7 +1174,7 @@ h2 {
       hint: 'Ajoute un alpha à la couleur : <code>rgb(42 26 51 / 70%)</code>, ou en hexadécimal avec deux chiffres de plus.',
       solution: { css: `.affiche {
   height: 220px;
-  background: url(biscotte.png) center / cover;
+  background: url(yuna.png) center / cover;
   border-radius: 16px;
   display: flex;
   align-items: flex-end;
@@ -1259,9 +1272,9 @@ L.push({
     { t: 'p', html: 'Le web, c’est d’abord du texte. Tu connais déjà toutes ces notions en design : il ne te manque que le nom des propriétés. Joue avec cette fiche :' },
     { t: 'demo', html: `<article class="fiche">
   <p class="surtitre">À l'adoption</p>
-  <h1>Biscotte</h1>
-  <p>Chatte rousse de trois ans, câline et très bavarde. Elle adore les cartons, les rayons de soleil et les leçons de CSS.</p>
-  <a href="#">Rencontrer Biscotte</a>
+  <h1>Yuna</h1>
+  <p>Chatte écaille de tortue, trois ans, câline et très bavarde. Elle adore les cartons, les rayons de soleil et les leçons de CSS.</p>
+  <a href="#">Rencontrer Yuna</a>
 </article>`, css: `.fiche {
   font-family: "Nunito", system-ui, sans-serif;
   color: #2a1a33;
@@ -1328,8 +1341,8 @@ body {
     { t: 'ex', id: 'ex1', kind: 'web', title: 'Une fiche lisible',
       task: '<ul><li>Toute la fiche utilise la pile de polices <code>"Nunito", system-ui, sans-serif</code> : une seule déclaration, sur <code>.fiche</code> (l’héritage fera le reste) ;</li><li>le titre : graisse <code>800</code> et taille <code>2.5rem</code> ;</li><li>le paragraphe : taille <code>1.125rem</code> et interlignage <b>sans unité</b> de <code>1.6</code>.</li></ul>',
       html: `<article class="fiche">
-  <h1>Minuit</h1>
-  <p>Chat noir de cinq ans, timide au début puis très collant. Il aime dormir sur les claviers et regarder la pluie tomber derrière la fenêtre.</p>
+  <h1>Plume</h1>
+  <p>Chat blanc à poils longs, cinq ans, timide au début puis très collant. Il aime dormir sur les claviers et regarder la pluie tomber derrière la fenêtre.</p>
 </article>`,
       css: `.fiche {
 
@@ -1366,7 +1379,7 @@ p {
       task: '<ul><li>la légende est centrée (<code>text-align</code>) et en italique ;</li><li>le lien <code>.cta</code> n’est plus souligné, s’écrit en majuscules <b>sans modifier le HTML</b>, avec un espacement des lettres de <code>0.08em</code>.</li></ul>',
       html: `<div class="encart">
   <p class="legende">Plus que 3 jours pour l'adopter !</p>
-  <a class="cta" href="#">Adopter Minuit</a>
+  <a class="cta" href="#">Adopter Plume</a>
 </div>`,
       css: `.encart {
   font-family: sans-serif;
@@ -1515,8 +1528,8 @@ L.push({
     { t: 'ex', id: 'ex3', kind: 'web', title: 'Un avatar rond et centré',
       task: '<ul><li>la photo devient un cercle (<code>border-radius</code>) avec une bordure de <code>4px</code> ;</li><li>la carte <code>.profil</code> est centrée horizontalement dans l’aperçu, grâce aux marges automatiques ;</li><li>la carte a des coins arrondis et une ombre.</li></ul>',
       html: `<div class="profil">
-  <img src="caramel.jpg" alt="Caramel">
-  <p>Caramel, 1 an</p>
+  <img src="ulysse.jpg" alt="Ulysse">
+  <p>Ulysse, 1 an</p>
 </div>`,
       css: `.profil {
   width: 200px;
@@ -1632,11 +1645,11 @@ L.push({
       ['<code>opacity: 0</code>', 'Non', 'Oui', '<b>Oui</b> (attention, piège !)'],
     ] },
     { t: 'ex', id: 'ex2', kind: 'web', title: 'Cacher, mais pas pareil',
-      task: '<ul><li>Pixel a été adopté : retire-le complètement de la liste, il ne doit plus prendre de place ;</li><li>Minuit est réservé : rends-le invisible, mais <b>garde sa place</b> (une ligne vide), pour qu’on voie qu’il manque quelqu’un.</li></ul>',
+      task: '<ul><li>Grisette a été adoptée : retire-la complètement de la liste, elle ne doit plus prendre de place ;</li><li>Plume est réservé : rends-le invisible, mais <b>garde sa place</b> (une ligne vide), pour qu’on voie qu’il manque quelqu’un.</li></ul>',
       html: `<ul class="chats">
-  <li>Biscotte</li>
-  <li class="adopte">Pixel (adopté !)</li>
-  <li class="reserve">Minuit (réservé)</li>
+  <li>Yuna</li>
+  <li class="adopte">Grisette (adoptée !)</li>
+  <li class="reserve">Plume (réservé)</li>
   <li>Nougat</li>
 </ul>`,
       css: `.chats li {
@@ -1646,10 +1659,10 @@ L.push({
 }
 `, edit: ['css'],
       checks: [
-        { label: 'Pixel ne prend plus de place', test: u => u.css(u.$('.adopte'), 'display') === 'none' },
-        { label: 'Minuit est invisible', test: u => u.css(u.$('.reserve'), 'visibility') === 'hidden' },
-        { label: 'Minuit garde sa place', test: u => u.css(u.$('.reserve'), 'display') !== 'none' && u.rect(u.$('.reserve')).height > 10 },
-        { label: 'Biscotte et Nougat sont toujours visibles', test: u => { const li = u.$$('li'); return [0, 3].every(i => u.css(li[i], 'display') !== 'none' && u.css(li[i], 'visibility') === 'visible' && u.css(li[i], 'opacity') === '1'); } },
+        { label: 'Grisette ne prend plus de place', test: u => u.css(u.$('.adopte'), 'display') === 'none' },
+        { label: 'Plume est invisible', test: u => u.css(u.$('.reserve'), 'visibility') === 'hidden' },
+        { label: 'Plume garde sa place', test: u => u.css(u.$('.reserve'), 'display') !== 'none' && u.rect(u.$('.reserve')).height > 10 },
+        { label: 'Yuna et Nougat sont toujours visibles', test: u => { const li = u.$$('li'); return [0, 3].every(i => u.css(li[i], 'display') !== 'none' && u.css(li[i], 'visibility') === 'visible' && u.css(li[i], 'opacity') === '1'); } },
       ],
       hint: 'L’un disparaît du flux (<code>display</code>), l’autre devient juste invisible (<code>visibility</code>).',
       solution: { css: `.chats li {
@@ -1666,7 +1679,7 @@ L.push({
     { t: 'dev', html: 'Pour cacher un texte à l’écran tout en le gardant pour les lecteurs d’écran (le libellé d’un bouton icône, par exemple), les devs utilisent une classe utilitaire souvent nommée <code>.sr-only</code> ou <code>.visually-hidden</code>. Si tu dessines un bouton icône sans texte, demande : « on lui met un libellé visually-hidden ? »' },
     { t: 'h', text: 'Quand ça déborde : overflow' },
     { t: 'p', html: 'Si le contenu est plus grand que sa boîte (hauteur fixée, mot trop long…), il dépasse. <code>overflow</code> décide quoi faire : <code>visible</code> (par défaut, ça dépasse), <code>hidden</code> (on coupe), <code>scroll</code> (barres de défilement toujours affichées), <code>auto</code> (barres seulement si besoin).' },
-    { t: 'demo', html: `<div class="cadre">Biscotte dort dans un carton trop petit pour elle. Ses pattes dépassent, sa queue aussi, et son ronron déborde dans tout le salon.</div>`, css: `.cadre {
+    { t: 'demo', html: `<div class="cadre">Yuna dort dans un carton trop petit pour elle. Ses pattes dépassent, sa queue aussi, et son ronron déborde dans tout le salon.</div>`, css: `.cadre {
   width: 200px;
   height: 70px;
   padding: 8px;
@@ -1744,8 +1757,8 @@ L.push({
       task: 'Place le badge « Nouveau » <b>par-dessus la photo</b>, dans le coin en haut à droite de la carte, à <code>8px</code> du haut et de la droite. Utilise la recette parent <code>relative</code>, enfant <code>absolute</code>.',
       html: `<div class="carte">
   <span class="badge">Nouveau</span>
-  <img src="minuit.jpg" alt="Minuit">
-  <h2>Minuit</h2>
+  <img src="plume.jpg" alt="Plume">
+  <h2>Plume</h2>
 </div>`,
       css: `.carte {
   width: 220px;
@@ -1802,12 +1815,12 @@ L.push({
       task: 'Quand on fait défiler la liste, le titre « Chats » doit rester collé en haut. Rends-le <code>sticky</code> à <code>top: 0</code>, et donne-lui un fond <code>#ffc847</code> pour que les noms ne se voient pas au travers.',
       html: `<div class="liste">
   <h2>Chats</h2>
-  <p>Biscotte</p>
-  <p>Minuit</p>
+  <p>Yuna</p>
+  <p>Plume</p>
   <p>Nougat</p>
   <p>Paprika</p>
-  <p>Pixel</p>
-  <p>Caramel</p>
+  <p>Grisette</p>
+  <p>Ulysse</p>
   <p>Mistigri</p>
   <p>Cannelle</p>
 </div>`,
@@ -1876,10 +1889,10 @@ L.push({
 
 /* Essaie : z-index: 10; dans .rose */`, height: 190 },
     { t: 'warn', html: 'Un <code>z-index: 9999</code> qui « ne marche pas » ? Souvent, l’élément est enfermé dans un <b>contexte d’empilement</b> : un parent avec un <code>z-index</code>, une <code>opacity</code> inférieure à 1 ou un <code>transform</code> forme un groupe, et ses enfants ne peuvent jamais passer au-dessus des éléments extérieurs à ce groupe, quelle que soit leur valeur. Les devs gardent une petite échelle nommée (<code>--z-menu: 10</code>, <code>--z-modale: 100</code>) plutôt que des chiffres au hasard.' },
-    { t: 'ex', id: 'ex3', kind: 'web', title: 'Biscotte passe devant',
-      task: 'La pelote cache Biscotte, car elle vient après dans le HTML. Sans toucher au HTML, fais passer Biscotte <b>devant</b> grâce à <code>z-index</code>.',
+    { t: 'ex', id: 'ex3', kind: 'web', title: 'Yuna passe devant',
+      task: 'La pelote cache Yuna, car elle vient après dans le HTML. Sans toucher au HTML, fais passer Yuna <b>devant</b> grâce à <code>z-index</code>.',
       html: `<div class="scene">
-  <img class="biscotte" src="biscotte.png" alt="Biscotte">
+  <img class="yuna" src="yuna.png" alt="Yuna">
   <img class="pelote" src="pelote.png" alt="Pelote">
 </div>`,
       css: `.scene {
@@ -1891,7 +1904,7 @@ L.push({
   border: 3px solid #2a1a33;
   border-radius: 20px;
 }
-.biscotte {
+.yuna {
   position: absolute;
   top: 10px;
   left: 10px;
@@ -1902,10 +1915,10 @@ L.push({
   left: 90px;
 }`, edit: ['css'],
       checks: [
-        { label: 'Biscotte a un z-index plus grand que la pelote', test: u => zi(u.css(u.$('.biscotte'), 'z-index')) > zi(u.css(u.$('.pelote'), 'z-index')) },
-        { label: 'Les deux images sont toujours positionnées en absolu', test: u => u.css(u.$('.biscotte'), 'position') === 'absolute' && u.css(u.$('.pelote'), 'position') === 'absolute' },
+        { label: 'Yuna a un z-index plus grand que la pelote', test: u => zi(u.css(u.$('.yuna'), 'z-index')) > zi(u.css(u.$('.pelote'), 'z-index')) },
+        { label: 'Les deux images sont toujours positionnées en absolu', test: u => u.css(u.$('.yuna'), 'position') === 'absolute' && u.css(u.$('.pelote'), 'position') === 'absolute' },
       ],
-      hint: 'Ajoute <code>z-index: 2;</code> (ou n’importe quel nombre positif) dans la règle <code>.biscotte</code>.',
+      hint: 'Ajoute <code>z-index: 2;</code> (ou n’importe quel nombre positif) dans la règle <code>.yuna</code>.',
       solution: { css: `.scene {
   position: relative;
   height: 180px;
@@ -1915,7 +1928,7 @@ L.push({
   border: 3px solid #2a1a33;
   border-radius: 20px;
 }
-.biscotte {
+.yuna {
   position: absolute;
   top: 10px;
   left: 10px;
@@ -1950,7 +1963,7 @@ L.push({
       ['<code>align-content</code>', '<code>flex-start</code>, <code>center</code>, <code>space-between</code>…', 'Répartit les <b>lignes</b> entre elles, quand <code>wrap</code> en crée plusieurs.'],
     ] },
     { t: 'demo', html: `<div class="mur">
-  <span>Biscotte</span><span>Pixel</span><span>Minuit</span>
+  <span>Yuna</span><span>Grisette</span><span>Plume</span>
   <span>Nougat</span><span>Paprika</span><span>Mistigri</span>
   <span>Cannelle</span>
 </div>`, css: `.mur {
@@ -2071,10 +2084,10 @@ L.push({
   color: #2a1a33;
   font-weight: bold;
 }` } },
-    { t: 'ex', id: 'ex2', kind: 'web', title: 'Biscotte pile au centre',
+    { t: 'ex', id: 'ex2', kind: 'web', title: 'Yuna pile au centre',
       task: 'Centre la photo horizontalement ET verticalement dans <code>.scene</code>, avec Flexbox : trois déclarations sur le conteneur.',
       html: `<div class="scene">
-  <img src="biscotte.png" alt="Biscotte">
+  <img src="yuna.png" alt="Yuna">
 </div>`,
       css: `.scene {
   height: 240px;
@@ -2108,11 +2121,11 @@ L.push({
     { t: 'ex', id: 'ex3', kind: 'web', title: 'Une galerie qui passe à la ligne',
       task: '<ul><li>les cartes passent à la ligne quand la place manque (<code>flex-wrap</code>) et sont espacées de <code>12px</code> (<code>gap</code>) ;</li><li>chaque carte part d’une base de <code>120px</code> et <b>grandit</b> pour remplir sa ligne : utilise le raccourci <code>flex: 1 1 120px</code>.</li></ul>',
       html: `<div class="galerie">
-  <div class="carte">Biscotte</div>
-  <div class="carte">Minuit</div>
+  <div class="carte">Yuna</div>
+  <div class="carte">Plume</div>
   <div class="carte">Nougat</div>
   <div class="carte">Paprika</div>
-  <div class="carte">Pixel</div>
+  <div class="carte">Grisette</div>
 </div>`,
       css: `.galerie {
   display: flex;
@@ -2149,12 +2162,12 @@ L.push({
   font: bold 15px sans-serif;
 }` } },
     { t: 'ex', id: 'ex4', kind: 'web', title: 'La chatte de la semaine en premier',
-      task: 'Sans toucher au HTML, uniquement sur <code>.vedette</code> :<ul><li>Biscotte s’affiche en <b>premier</b>, grâce à <code>order</code> ;</li><li>elle seule descend en bas du podium, avec <code>align-self</code> ;</li><li>elle prend toute la place libre restante sur la ligne (<code>flex-grow</code>).</li></ul>',
+      task: 'Sans toucher au HTML, uniquement sur <code>.vedette</code> :<ul><li>Yuna s’affiche en <b>premier</b>, grâce à <code>order</code> ;</li><li>elle seule descend en bas du podium, avec <code>align-self</code> ;</li><li>elle prend toute la place libre restante sur la ligne (<code>flex-grow</code>).</li></ul>',
       html: `<div class="podium">
-  <div class="chat">Pixel</div>
+  <div class="chat">Grisette</div>
   <div class="chat">Nougat</div>
-  <div class="chat vedette">Biscotte, chatte de la semaine</div>
-  <div class="chat">Minuit</div>
+  <div class="chat vedette">Yuna, chatte de la semaine</div>
+  <div class="chat">Plume</div>
 </div>`,
       css: `.podium {
   display: flex;
@@ -2176,8 +2189,8 @@ L.push({
   background: #ffc847;
 }`, edit: ['css'],
       checks: [
-        { label: 'Biscotte est la première, à gauche', test: u => { const v = u.rect(u.$('.vedette')); return u.$$('.chat:not(.vedette)').every(c => u.rect(c).left > v.left); } },
-        { label: 'Biscotte est alignée en bas du podium', test: u => near(u.rect(u.$('.vedette')).bottom, u.rect(u.$('.podium')).bottom - 8, 1.5) },
+        { label: 'Yuna est la première, à gauche', test: u => { const v = u.rect(u.$('.vedette')); return u.$$('.chat:not(.vedette)').every(c => u.rect(c).left > v.left); } },
+        { label: 'Yuna est alignée en bas du podium', test: u => near(u.rect(u.$('.vedette')).bottom, u.rect(u.$('.podium')).bottom - 8, 1.5) },
         { label: 'Les autres restent en haut', test: u => u.$$('.chat:not(.vedette)').every(c => near(u.rect(c).top, u.rect(u.$('.podium')).top + 8, 1.5)) },
         { label: 'La rangée est remplie jusqu’au bord droit', test: u => { const r = Math.max(...u.$$('.chat').map(c => u.rect(c).right)); return r >= u.rect(u.$('.podium')).right - 9.5 && u.px(u.$('.vedette'), 'flex-grow') > 0; } },
       ],
@@ -2243,9 +2256,9 @@ L.push({
     { t: 'p', html: 'Les colonnes sont séparées par des <b>lignes</b> numérotées à partir de 1 (et à partir de -1 en partant de la fin). <code>grid-column: 1 / 3</code> veut dire « de la ligne 1 à la ligne 3 », soit deux colonnes. <code>span 2</code> veut dire « sur deux cases », où que l’élément tombe. Même chose en hauteur avec <code>grid-row</code>.' },
     { t: 'html', html: FIG_GRID },
     { t: 'demo', html: `<div class="page">
-  <div class="vedette">Biscotte, chatte de la semaine</div>
-  <div>Pixel</div>
-  <div>Minuit</div>
+  <div class="vedette">Yuna, chatte de la semaine</div>
+  <div>Grisette</div>
+  <div>Plume</div>
   <div>Nougat</div>
   <div>Paprika</div>
 </div>`, css: `.page {
@@ -2268,10 +2281,10 @@ L.push({
     { t: 'ex', id: 'ex1', kind: 'web', title: 'Une galerie en 3 colonnes',
       task: 'Range les six images dans une grille de <b>3 colonnes égales</b> (avec <code>repeat</code> et l’unité <code>fr</code>), espacées de <code>10px</code>.',
       html: `<div class="galerie">
-  <img src="biscotte.png" alt="Biscotte">
-  <img src="chat.jpg" alt="Pixel">
-  <img src="minuit.jpg" alt="Minuit">
-  <img src="caramel.jpg" alt="Caramel">
+  <img src="yuna.png" alt="Yuna">
+  <img src="grisette.jpg" alt="Grisette">
+  <img src="plume.jpg" alt="Plume">
+  <img src="ulysse.jpg" alt="Ulysse">
   <img src="pelote.png" alt="Pelote">
   <img src="croquettes.png" alt="Croquettes">
 </div>`,
@@ -2379,11 +2392,11 @@ footer { grid-area: pied; }
   font: bold 15px sans-serif;
 }` } },
     { t: 'ex', id: 'ex3', kind: 'web', title: 'La vedette prend quatre cases',
-      task: 'Biscotte doit occuper <b>2 colonnes</b> et <b>2 rangées</b>. Utilise <code>span</code> dans <code>grid-column</code> et <code>grid-row</code>.',
+      task: 'Yuna doit occuper <b>2 colonnes</b> et <b>2 rangées</b>. Utilise <code>span</code> dans <code>grid-column</code> et <code>grid-row</code>.',
       html: `<div class="mur">
-  <div class="vedette">Biscotte</div>
-  <div>Pixel</div>
-  <div>Minuit</div>
+  <div class="vedette">Yuna</div>
+  <div>Grisette</div>
+  <div>Plume</div>
   <div>Nougat</div>
   <div>Paprika</div>
 </div>`,
@@ -2405,9 +2418,9 @@ footer { grid-area: pied; }
   background: #ffc847;
 }`, edit: ['css'],
       checks: [
-        { label: 'Biscotte s’étale sur 2 colonnes', test: u => near(u.rect(u.$('.vedette')).width, 2 * u.rect(u.$$('.mur div')[1]).width + 8, 1.5) },
-        { label: 'Biscotte s’étale sur 2 rangées', test: u => near(u.rect(u.$('.vedette')).height, 2 * u.rect(u.$$('.mur div')[1]).height + 8, 1.5) },
-        { label: 'Pixel et Minuit se rangent à sa droite', test: u => { const v = u.rect(u.$('.vedette')), d = u.$$('.mur div'); return u.rect(d[1]).left > v.right && u.rect(d[2]).left > v.right; } },
+        { label: 'Yuna s’étale sur 2 colonnes', test: u => near(u.rect(u.$('.vedette')).width, 2 * u.rect(u.$$('.mur div')[1]).width + 8, 1.5) },
+        { label: 'Yuna s’étale sur 2 rangées', test: u => near(u.rect(u.$('.vedette')).height, 2 * u.rect(u.$$('.mur div')[1]).height + 8, 1.5) },
+        { label: 'Grisette et Plume se rangent à sa droite', test: u => { const v = u.rect(u.$('.vedette')), d = u.$$('.mur div'); return u.rect(d[1]).left > v.right && u.rect(d[2]).left > v.right; } },
       ],
       hint: '<code>grid-column: span 2;</code> et la même chose avec <code>grid-row</code>.',
       solution: { css: `.mur {
@@ -2545,7 +2558,7 @@ h1 {
       task: 'Cet article fait 600 px de large en dur : sur un téléphone, il déborde. Rends-le fluide :<ul><li><code>.article</code> : remplace la largeur par <code>min(100%, 600px)</code> ;</li><li>l’image : remplace ses deux déclarations par <code>max-width: 100%</code> et <code>height: auto</code> ;</li><li>le titre : une taille fluide avec <code>clamp()</code>, entre <code>1.5rem</code> et <code>2.5rem</code> (par exemple <code>clamp(1.5rem, 5vw, 2.5rem)</code>).</li></ul>',
       html: `<article class="article">
   <h1>Bien accueillir son chat</h1>
-  <img src="caramel.jpg" alt="Caramel dans son panier">
+  <img src="ulysse.jpg" alt="Ulysse dans son panier">
   <p>Les premiers jours, laisse-lui un coin calme avec sa litière, son eau et un carton.</p>
 </article>`,
       css: `.article {
@@ -2594,9 +2607,9 @@ L.push({
     { t: 'h', text: 'transform : bouger sans déranger' },
     { t: 'p', html: '<code>transform</code> déplace, agrandit ou fait tourner une boîte <b>sans toucher au flux</b> : les voisins ne bougent pas d’un pixel. Les fonctions principales : <code>translate(x, y)</code>, <code>scale(1.1)</code>, <code>rotate(15deg)</code>.' },
     { t: 'demo', html: `<div class="rang">
-  <img class="a" src="biscotte.png" alt="">
-  <img class="b" src="chat.jpg" alt="">
-  <img class="c" src="minuit.jpg" alt="">
+  <img class="a" src="yuna.png" alt="">
+  <img class="b" src="grisette.jpg" alt="">
+  <img class="c" src="plume.jpg" alt="">
 </div>`, css: `.rang {
   padding: 20px 10px;
 }
@@ -2618,7 +2631,7 @@ L.push({
   background: #ffc847;
   transform: translateY(-3px);
 }` },
-    { t: 'demo', html: `<button class="bouton">Adopter Biscotte</button>`, css: `.bouton {
+    { t: 'demo', html: `<button class="bouton">Adopter Yuna</button>`, css: `.bouton {
   background: #ff7a45;
   border: 2px solid #2a1a33;
   border-radius: 99px;
@@ -2641,7 +2654,7 @@ L.push({
     ] },
     { t: 'ex', id: 'ex1', kind: 'web', title: 'Un bouton qui réagit en douceur',
       task: '<ul><li>au survol, le bouton monte de <code>4px</code> : ajoute <code>transform: translateY(-4px)</code> dans la règle <code>:hover</code> ;</li><li>le changement de fond et le mouvement se font en douceur : une <code>transition</code> de <code>0.2s</code> sur <code>.bouton</code> (et pas dans <code>:hover</code>, sinon l’effet ne joue qu’à l’aller).</li></ul>',
-      html: `<button class="bouton">Adopter Biscotte</button>`,
+      html: `<button class="bouton">Adopter Yuna</button>`,
       css: `.bouton {
   background: #ff7a45;
   border: 2px solid #2a1a33;
@@ -2675,7 +2688,7 @@ L.push({
   transform: translateY(-4px);
 }` } },
     { t: 'h', text: '@keyframes : des animations autonomes' },
-    { t: 'demo', html: `<img class="chat" src="biscotte.png" alt="Biscotte qui ronronne">`, css: `@keyframes ronron {
+    { t: 'demo', html: `<img class="chat" src="yuna.png" alt="Yuna qui ronronne">`, css: `@keyframes ronron {
   0%   { transform: scale(1); }
   50%  { transform: scale(1.08) rotate(-3deg); }
   100% { transform: scale(1); }
@@ -2694,9 +2707,9 @@ L.push({
     animation: none;
   }
 }` },
-    { t: 'ex', id: 'ex2', kind: 'web', title: 'Biscotte respire',
+    { t: 'ex', id: 'ex2', kind: 'web', title: 'Yuna respire',
       task: '<ul><li>crée une animation <code>@keyframes respire</code> qui fait passer <code>transform</code> de <code>scale(1)</code> à <code>scale(1.1)</code> puis revient (étapes 0 %, 50 %, 100 %) ;</li><li>applique-la à <code>.chat</code> : durée <code>2s</code>, répétée à l’infini (<code>infinite</code>) ;</li><li>ajoute une media query <code>(prefers-reduced-motion: reduce)</code> qui coupe l’animation.</li></ul>',
-      html: `<img class="chat" src="biscotte.png" alt="Biscotte qui dort">`,
+      html: `<img class="chat" src="yuna.png" alt="Yuna qui dort">`,
       css: `.chat {
   width: 140px;
   border: 4px solid #2a1a33;

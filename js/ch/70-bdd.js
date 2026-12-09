@@ -401,7 +401,11 @@ const RULE_SVG_N = `<svg viewBox="0 0 340 400" style="color:var(--ink)" role="im
   <path d="M170 50 C240 50 260 90 260 150" fill="none" stroke="#0f9f7c" stroke-width="5"/><path d="M250 138 l10 14 l10 -14" fill="none" stroke="#0f9f7c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M260 244 C260 300 220 330 158 340" fill="none" stroke="#0f9f7c" stroke-width="5"/><path d="M172 328 l-14 12 l16 8" fill="none" stroke="#0f9f7c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   </g></svg>`;
-const COLORS = { roux: '#ff9a52', noir: '#4a3d55', gris: '#b9b3c4', blanc: '#ffffff', 'crème': '#ffd8a8', 'tigré': '#c9814a', tricolore: '#f5c27a', 'noir et blanc': '#d9d4de' };
+// pastilles par couleur ; écaille (Yuna) : blanc avec une tache brune et une tache rousse, siamois (Ulysse) : crème aux extrémités foncées, tigré (Grisette) : gris rayé
+const COLORS = { roux: '#ff9a52', noir: '#4a3d55', gris: '#b9b3c4', blanc: '#ffffff', 'crème': '#ffd8a8', tricolore: '#f5c27a', 'noir et blanc': '#d9d4de',
+  'écaille': 'linear-gradient(90deg,#b5895f 0 9px,#fffaf3 9px calc(100% - 9px),#f2a35e calc(100% - 9px))',
+  siamois: 'linear-gradient(90deg,#3d2b2f 0 9px,#f1e2cf 9px calc(100% - 9px),#3d2b2f calc(100% - 9px))',
+  'tigré': 'repeating-linear-gradient(115deg,#b9b3c4 0 9px,#a19aae 9px 13px)' };
 const darkFur = c => ['noir'].includes(c);
 
 PB.chapter({
@@ -415,7 +419,7 @@ PB.chapter({
       id: 'bdd-intro', title: 'Pourquoi une base de données ?', minutes: 11,
       summary: 'Fichiers ou base, rôle d’un SGBD, relationnel ou NoSQL, et ACID sans douleur.',
       blocks: [
-        { t: 'p', html: 'Le refuge a commencé avec un tableur partagé. Ça marchait… jusqu’au jour où deux bénévoles ont modifié la ligne de Biscotte en même temps, où quelqu’un a tapé « Biscote », où la ville de Lyon a été écrite de trois façons, et où le fichier a été effacé par erreur, sans sauvegarde.' },
+        { t: 'p', html: 'Le refuge a commencé avec un tableur partagé. Ça marchait… jusqu’au jour où deux bénévoles ont modifié la ligne de Yuna en même temps, où quelqu’un a tapé « Yunna », où la ville de Lyon a été écrite de trois façons, et où le fichier a été effacé par erreur, sans sauvegarde.' },
         { t: 'cards', items: [
           { title: 'Tableur ou fichiers', color: '#ff8fab', html: '<ul><li>Rien n’empêche les fautes et les doublons.</li><li>Deux personnes en même temps = conflits.</li><li>Pas de droits fins (tout ou rien).</li><li>Lent dès quelques centaines de milliers de lignes.</li><li>Liens entre feuilles fragiles.</li></ul>' },
           { title: 'Base de données', color: '#3fd8b0', html: '<ul><li>Des règles : types, champs obligatoires, valeurs uniques.</li><li>Des milliers d’accès simultanés sans se marcher dessus.</li><li>Des droits par utilisateur.</li><li>Des millions de lignes, retrouvées en millisecondes.</li><li>Des liens vérifiés entre les tables.</li></ul>' },
@@ -440,15 +444,15 @@ PB.chapter({
           ['<b>Firebase</b> (Firestore)', 'NoSQL document', 'Base hébergée par Google, appelée directement depuis les applis.'],
         ] },
         { t: 'h', text: 'Relationnel ou NoSQL ?' },
-        { t: 'p', html: 'Une base <b>relationnelle</b> range les données dans des <b>tables</b> aux colonnes fixes, reliées entre elles, et on l’interroge en SQL. Les bases <b>[[NoSQL]]</b> (« Not only SQL ») choisissent d’autres formes, plus souples. Voici Biscotte dans trois mondes :' },
+        { t: 'p', html: 'Une base <b>relationnelle</b> range les données dans des <b>tables</b> aux colonnes fixes, reliées entre elles, et on l’interroge en SQL. Les bases <b>[[NoSQL]]</b> (« Not only SQL ») choisissent d’autres formes, plus souples. Voici Yuna dans trois mondes :' },
         { t: 'tabs', items: [
-          { label: 'Relationnel (tables)', lang: 'text', code: 'chats\n id | nom      | couleur | age | refuge_id\n----+----------+---------+-----+----------\n  1 | Biscotte | roux    |   3 |         1\n\nrefuges\n id | nom            | ville\n----+----------------+------\n  1 | Les Moustaches | Lyon', note: 'Chaque information à un seul endroit ; le lien passe par <code>refuge_id</code>.' },
-          { label: 'Document (MongoDB)', lang: 'json', code: '{\n  "_id": "65f1c…",\n  "nom": "Biscotte",\n  "couleur": "roux",\n  "age": 3,\n  "refuge": { "nom": "Les Moustaches", "ville": "Lyon" },\n  "vaccins": ["typhus", "coryza"]\n}', note: 'Tout le dossier d’un chat dans un seul document, même les listes. Pratique à lire d’un coup, mais le refuge est recopié dans chaque chat.' },
+          { label: 'Relationnel (tables)', lang: 'text', code: 'chats\n id | nom  | couleur | age | refuge_id\n----+------+---------+-----+----------\n  1 | Yuna | écaille |   3 |         1\n\nrefuges\n id | nom            | ville\n----+----------------+------\n  1 | Les Moustaches | Lyon', note: 'Chaque information à un seul endroit ; le lien passe par <code>refuge_id</code>.' },
+          { label: 'Document (MongoDB)', lang: 'json', code: '{\n  "_id": "65f1c…",\n  "nom": "Yuna",\n  "couleur": "écaille",\n  "age": 3,\n  "refuge": { "nom": "Les Moustaches", "ville": "Lyon" },\n  "vaccins": ["typhus", "coryza"]\n}', note: 'Tout le dossier d’un chat dans un seul document, même les listes. Pratique à lire d’un coup, mais le refuge est recopié dans chaque chat.' },
           { label: 'Clé-valeur (Redis)', lang: 'text', code: 'SET session:8f3a "utilisateur=1;expire=18h00"\nGET session:8f3a\nINCR vues:chat:1', note: 'Une clé, une valeur, rien d’autre : imbattable pour le cache et les sessions.' },
         ] },
         { t: 'tip', html: 'Pas de guerre de religion : beaucoup d’applications utilisent <b>les deux</b>. Par exemple PostgreSQL pour les adoptions (données liées et précieuses) et Redis pour les sessions et le cache.' },
         { t: 'h', text: 'ACID : la promesse d’une base sérieuse' },
-        { t: 'p', html: 'Adopter Biscotte, c’est deux opérations : créer l’adoption <i>et</i> marquer Biscotte comme adoptée. On les regroupe dans une <b>[[transaction]]</b>. Les bases relationnelles garantissent que les transactions sont <b>[[ACID]]</b> :' },
+        { t: 'p', html: 'Adopter Yuna, c’est deux opérations : créer l’adoption <i>et</i> marquer Yuna comme adoptée. On les regroupe dans une <b>[[transaction]]</b>. Les bases relationnelles garantissent que les transactions sont <b>[[ACID]]</b> :' },
         { t: 'table', head: ['Lettre', 'Promesse', 'Au refuge'], rows: [
           ['<b>A</b>tomicité', 'Tout ou rien.', 'Si le serveur plante entre les deux étapes, rien n’est enregistré : jamais d’adoption sans chat marqué adopté.'],
           ['<b>C</b>ohérence', 'Les règles sont toujours respectées.', 'Impossible d’enregistrer une adoption pour un chat qui n’existe pas.'],
@@ -473,14 +477,14 @@ PB.chapter({
         { t: 'h', text: 'Des colonnes typées' },
         { t: 'table', head: ['Type', 'Contient', 'Exemple'], rows: [
           ['<code>INTEGER</code>', 'Nombre entier', '<code>age</code> = 3'],
-          ['<code>VARCHAR(40)</code>', 'Texte de 40 caractères maximum', '<code>nom</code> = \'Biscotte\''],
+          ['<code>VARCHAR(40)</code>', 'Texte de 40 caractères maximum', '<code>nom</code> = \'Yuna\''],
           ['<code>TEXT</code>', 'Texte long', 'une description'],
           ['<code>DATE</code>', 'Date au format AAAA-MM-JJ', '\'2026-03-14\''],
           ['<code>BOOLEAN</code>', 'Vrai / faux (souvent stocké 1 / 0)', '<code>adopte</code> = 0'],
           ['<code>DECIMAL(10,2)</code>', 'Nombre décimal exact', 'un don de 25,50 €'],
         ] },
         { t: 'h', text: 'La clé primaire : la carte d’identité' },
-        { t: 'p', html: 'Chaque ligne a une <b>[[clé primaire]]</b> (<i>primary key</i>, PK) : une valeur <b>unique</b>, <b>jamais vide</b> et qui <b>ne change pas</b>. Le plus souvent, c’est une colonne <code>id</code> numérotée automatiquement. Pourquoi pas le nom ? Parce qu’il y aura forcément deux « Minuit » un jour, et qu’un chat peut être renommé.' },
+        { t: 'p', html: 'Chaque ligne a une <b>[[clé primaire]]</b> (<i>primary key</i>, PK) : une valeur <b>unique</b>, <b>jamais vide</b> et qui <b>ne change pas</b>. Le plus souvent, c’est une colonne <code>id</code> numérotée automatiquement. Pourquoi pas le nom ? Parce qu’il y aura forcément deux « Plume » un jour, et qu’un chat peut être renommé.' },
         { t: 'h', text: 'La clé étrangère : le lien entre tables' },
         { t: 'p', html: 'Dans <code>chats</code>, la colonne <code>refuge_id</code> contient l’id d’un refuge : c’est une <b>[[clé étrangère]]</b> (<i>foreign key</i>, FK). Elle pointe vers la clé primaire d’une autre table. Le SGBD la surveille : impossible d’écrire <code>refuge_id = 9</code> si le refuge 9 n’existe pas, et impossible de supprimer un refuge qui accueille encore des chats (sauf si on a prévu une suppression « en cascade »).' },
         { t: 'h', text: 'Trois sortes de relations' },
@@ -492,11 +496,11 @@ PB.chapter({
         { t: 'h', text: 'La normalisation, en bref' },
         { t: 'p', html: 'Normaliser, c’est ranger pour que <b>chaque information n’existe qu’à un seul endroit</b>. Regarde cette table mal conçue :' },
         { t: 'table', head: ['nom', 'couleurs', 'refuge', 'ville_refuge'], rows: [
-          ['Biscotte', 'roux, blanc', 'Les Moustaches', 'Lyon'],
-          ['Minuit', 'noir', 'Les Moustaches', 'lyon'],
+          ['Yuna', 'blanc, brun, roux', 'Les Moustaches', 'Lyon'],
+          ['Plume', 'blanc', 'Les Moustaches', 'lyon'],
           ['Tofu', 'blanc', 'Les Moustache', 'Lyon '],
-        ], caption: 'Deux couleurs dans une case, la ville recopiée (avec des fautes), le nom du refuge mal orthographié : impossible de compter proprement les chats de Lyon.' },
-        { t: 'p', html: 'Les règles de base (les « formes normales ») :<ul><li><b>Une seule valeur par case</b> : pas de liste « roux, blanc » (sinon, une table à part).</li><li><b>Pas de répétition</b> : la ville d’un refuge est dans la table <code>refuges</code>, une seule fois ; les chats n’ont qu’un <code>refuge_id</code>.</li><li>Chaque colonne décrit <b>la clé, toute la clé, et rien que la clé</b> de sa table.</li></ul>' },
+        ], caption: 'Trois couleurs dans une case, la ville recopiée (avec des fautes), le nom du refuge mal orthographié : impossible de compter proprement les chats de Lyon.' },
+        { t: 'p', html: 'Les règles de base (les « formes normales ») :<ul><li><b>Une seule valeur par case</b> : pas de liste « blanc, brun, roux » (sinon, une table à part).</li><li><b>Pas de répétition</b> : la ville d’un refuge est dans la table <code>refuges</code>, une seule fois ; les chats n’ont qu’un <code>refuge_id</code>.</li><li>Chaque colonne décrit <b>la clé, toute la clé, et rien que la clé</b> de sa table.</li></ul>' },
         { t: 'h', text: 'MCD, MLD : le vocabulaire des cours' },
         { t: 'p', html: 'En France, on conçoit souvent une base avec la méthode <b>Merise</b>, en trois étapes. Le <b>[[MCD]]</b> (modèle conceptuel de données) dessine les <b>[[entité|entités]]</b> (les « choses » : CHAT, REFUGE…), les <b>[[association|associations]]</b> entre elles (ACCUEILLIR, ADOPTER) et les <b>[[cardinalité|cardinalités]]</b>.' },
         { t: 'html', html: '<div class="card bd-fig" data-mcd></div>', init: el => { const box = el.querySelector('[data-mcd]'); let last = null; const draw = () => { const n = box.clientWidth < 600; if (n !== last) { last = n; box.innerHTML = mcdSVG(n); } }; new ResizeObserver(draw).observe(box); draw(); } },
@@ -545,7 +549,7 @@ PB.chapter({
         { t: 'warn', html: 'Sans <code>ORDER BY</code>, l’ordre des lignes n’est <b>pas garanti</b> : il peut changer d’un jour à l’autre. Si l’ordre compte à l’écran, il doit être demandé explicitement.' },
         { t: 'widget', name: 'sql-ex', id: 'sql-top3', title: 'Les doyens du refuge', task: 'Affiche le <b>nom</b> et l’<b>âge</b> des <b>3 chats les plus âgés</b>, du plus vieux au plus jeune.', sql: 'SELECT nom, age\nFROM chats\nORDER BY age;', solution: 'SELECT nom, age FROM chats ORDER BY age DESC LIMIT 3;', ordered: true, hint: 'Inverse le tri avec <code>DESC</code>, puis garde seulement 3 lignes avec <code>LIMIT</code>.', success: 'Gribouille, 12 ans, attend une famille depuis décembre 2024. Les seniors aussi méritent un canapé.' },
         { t: 'dev', html: '<ul><li>« Fais un <b>SELECT</b> sur la table chats » = lis des données dans cette table.</li><li>« Évite le <b>SELECT étoile</b> en prod » = ne ramène que les colonnes utiles, c’est plus rapide et plus sûr.</li><li>« La requête remonte 18 <b>lignes</b> » (on dit aussi enregistrements, ou <i>rows</i>).</li></ul>' },
-        { t: 'quiz', q: 'Que renvoie <code>SELECT nom FROM chats WHERE couleur = \'Roux\';</code> sur notre base ?', choices: ['Les trois chats roux', 'Rien du tout', 'Une erreur de syntaxe'], answer: 1, explain: 'La base contient \'roux\' en minuscules. Pour <code>=</code>, \'Roux\' est un autre texte : aucune ligne, ici comme dans PostgreSQL. (MySQL, avec sa configuration par défaut, ignore la casse et trouverait les chats roux : mieux vaut écrire la valeur exacte.)' },
+        { t: 'quiz', q: 'Que renvoie <code>SELECT nom FROM chats WHERE couleur = \'Roux\';</code> sur notre base ?', choices: ['Les deux chats roux', 'Rien du tout', 'Une erreur de syntaxe'], answer: 1, explain: 'La base contient \'roux\' en minuscules. Pour <code>=</code>, \'Roux\' est un autre texte : aucune ligne, ici comme dans PostgreSQL. (MySQL, avec sa configuration par défaut, ignore la casse et trouverait les chats roux : mieux vaut écrire la valeur exacte.)' },
       ],
     },
     /* ---------------- 4 ---------------- */
@@ -588,7 +592,7 @@ PB.chapter({
       id: 'bdd-join', title: 'SQL : les jointures', minutes: 13,
       summary: 'Recoller les tables avec INNER JOIN et LEFT JOIN.',
       blocks: [
-        { t: 'p', html: 'Grâce à la normalisation, la ville d’un refuge n’est écrite qu’une fois, dans <code>refuges</code>. Mais pour afficher « Biscotte, à Lyon », il faut <b>recoller</b> les deux tables : c’est une <b>[[jointure]]</b>. On associe chaque chat à la ligne de <code>refuges</code> dont l’<code>id</code> vaut son <code>refuge_id</code>.' },
+        { t: 'p', html: 'Grâce à la normalisation, la ville d’un refuge n’est écrite qu’une fois, dans <code>refuges</code>. Mais pour afficher « Yuna, à Lyon », il faut <b>recoller</b> les deux tables : c’est une <b>[[jointure]]</b>. On associe chaque chat à la ligne de <code>refuges</code> dont l’<code>id</code> vaut son <code>refuge_id</code>.' },
         { t: 'html', html: '<div class="card" data-jn></div>', init: el => {
           const db = PB.sql.refuge();
           const ch = db.query('SELECT nom, refuge_id FROM chats WHERE id IN (1, 3, 4, 5, 6) ORDER BY id').rows;
@@ -637,7 +641,7 @@ PB.chapter({
         { t: 'h', text: 'UPDATE : modifier' },
         { t: 'code', lang: 'sql', code: 'UPDATE chats\nSET age = 4\nWHERE id = 1;' },
         { t: 'warn', title: 'Le WHERE qui sauve', html: 'Sans <code>WHERE</code>, <code>UPDATE</code> modifie <b>toutes les lignes</b> et <code>DELETE FROM chats;</code> vide <b>toute la table</b>, sans demander de confirmation. Réflexes de pro : écrire le <code>WHERE</code> en premier, tester d’abord un <code>SELECT</code> avec le même WHERE pour voir les lignes visées, travailler dans une transaction, et avoir des sauvegardes.' },
-        { t: 'widget', name: 'sql-ex', id: 'sql-update', title: 'Biscotte est adoptée !', task: 'Bonne nouvelle : Biscotte a trouvé une famille. Passe <code>adopte</code> à <code>1</code> pour Biscotte, <b>et seulement pour elle</b>. Attention, la requête de départ est dangereuse : exécute-la pour voir.', write: true, sql: 'UPDATE chats\nSET adopte = 1;', solution: "UPDATE chats\nSET adopte = 1\nWHERE nom = 'Biscotte';", verify: [{ label: 'Biscotte est adoptée (adopte = 1)', sql: "SELECT adopte FROM chats WHERE nom = 'Biscotte'" }, { label: 'Les autres chats n’ont pas changé', sql: "SELECT id, adopte FROM chats WHERE nom <> 'Biscotte' ORDER BY id" }], show: 'SELECT id, nom, adopte FROM chats ORDER BY id', hint: 'Ajoute un <code>WHERE</code> qui désigne Biscotte (par son nom, ou mieux par son id : 1).' },
+        { t: 'widget', name: 'sql-ex', id: 'sql-update', title: 'Yuna est adoptée !', task: 'Bonne nouvelle : Yuna a trouvé une famille. Passe <code>adopte</code> à <code>1</code> pour Yuna, <b>et seulement pour elle</b>. Attention, la requête de départ est dangereuse : exécute-la pour voir.', write: true, sql: 'UPDATE chats\nSET adopte = 1;', solution: "UPDATE chats\nSET adopte = 1\nWHERE nom = 'Yuna';", verify: [{ label: 'Yuna est adoptée (adopte = 1)', sql: "SELECT adopte FROM chats WHERE nom = 'Yuna'" }, { label: 'Les autres chats n’ont pas changé', sql: "SELECT id, adopte FROM chats WHERE nom <> 'Yuna' ORDER BY id" }], show: 'SELECT id, nom, adopte FROM chats ORDER BY id', hint: 'Ajoute un <code>WHERE</code> qui désigne Yuna (par son nom, ou mieux par son id : 1).' },
         { t: 'h', text: 'DELETE : supprimer' },
         { t: 'p', html: '<code>DELETE FROM adoptants WHERE id = 6;</code> supprime une ligne. Et si d’autres lignes y font référence ? La clé étrangère proteste : c’est l’intégrité référentielle qui protège tes données.' },
         { t: 'widget', name: 'sql-ex', id: 'sql-delete', title: 'Paul quitte l’aventure', task: 'Paul Moreau (id <code>6</code>) ne souhaite plus adopter. Supprime-le de la table <code>adoptants</code>, sans toucher aux autres. Exécute d’abord la requête de départ et lis l’erreur : elle t’a peut-être sauvé la mise.', write: true, sql: 'DELETE FROM adoptants;', solution: 'DELETE FROM adoptants WHERE id = 6;', verify: [{ label: 'Paul Moreau n’est plus dans la table', sql: "SELECT COUNT(*) FROM adoptants WHERE nom = 'Moreau'" }, { label: 'Les autres adoptants sont toujours là', sql: "SELECT id FROM adoptants WHERE nom <> 'Moreau' ORDER BY id" }], show: 'SELECT id, prenom, nom, ville FROM adoptants ORDER BY id', hint: 'Comme pour UPDATE : un <code>WHERE id = 6</code>.' },
@@ -645,7 +649,7 @@ PB.chapter({
         { t: 'p', html: 'Les tables sont créées une fois, avec <code>CREATE TABLE</code>. Tu n’en écriras pas souvent, mais savoir le lire permet de comprendre une base en un coup d’œil :' },
         { t: 'code', lang: 'sql', code: 'CREATE TABLE chats (\n  id           INTEGER PRIMARY KEY,        -- clé primaire\n  nom          VARCHAR(40) NOT NULL,       -- obligatoire, 40 caractères max\n  couleur      VARCHAR(30),\n  age          INTEGER,                    -- peut rester vide (NULL)\n  sexe         CHAR(1),\n  refuge_id    INTEGER REFERENCES refuges(id),  -- clé étrangère\n  date_arrivee DATE,\n  adopte       BOOLEAN NOT NULL DEFAULT FALSE   -- faux par défaut\n);' },
         { t: 'p', html: 'La syntaxe varie un peu d’un SGBD à l’autre (numérotation automatique avec <code>AUTO_INCREMENT</code> en MySQL, <code>GENERATED ALWAYS AS IDENTITY</code> ou <code>SERIAL</code> en PostgreSQL…). Le bac à sable de ce site accepte aussi <code>CREATE TABLE</code> : essaie de créer une table <code>soins</code> !' },
-        { t: 'widget', name: 'sql-sandbox', sql: "CREATE TABLE soins (\n  id INTEGER PRIMARY KEY,\n  chat_id INTEGER NOT NULL REFERENCES chats(id),\n  type VARCHAR(40),\n  date_soin DATE\n);\nINSERT INTO soins (chat_id, type, date_soin)\nVALUES (1, 'vaccin', '2026-04-01');\nSELECT * FROM soins;", lines: 9, examples: [['Ajouter un refuge', "INSERT INTO refuges (nom, ville, capacite)\nVALUES ('Les Pattes de velours', 'Bordeaux', 20);\nSELECT * FROM refuges;"], ['Anniversaire de Pixel', "UPDATE chats SET age = age + 1 WHERE nom = 'Pixel';\nSELECT nom, age FROM chats WHERE nom = 'Pixel';"], ['Supprimer un refuge', 'DELETE FROM refuges WHERE id = 1;']] },
+        { t: 'widget', name: 'sql-sandbox', sql: "CREATE TABLE soins (\n  id INTEGER PRIMARY KEY,\n  chat_id INTEGER NOT NULL REFERENCES chats(id),\n  type VARCHAR(40),\n  date_soin DATE\n);\nINSERT INTO soins (chat_id, type, date_soin)\nVALUES (1, 'vaccin', '2026-04-01');\nSELECT * FROM soins;", lines: 9, examples: [['Ajouter un refuge', "INSERT INTO refuges (nom, ville, capacite)\nVALUES ('Les Pattes de velours', 'Bordeaux', 20);\nSELECT * FROM refuges;"], ['Anniversaire de Grisette', "UPDATE chats SET age = age + 1 WHERE nom = 'Grisette';\nSELECT nom, age FROM chats WHERE nom = 'Grisette';"], ['Supprimer un refuge', 'DELETE FROM refuges WHERE id = 1;']] },
         { t: 'dev', html: '<ul><li>« <b>Faut faire une migration</b> » = il faut modifier la structure de la base (ajouter une colonne, une table…) avec un petit script versionné, appliqué dans le même ordre en local, en recette puis en production. Exemple : <code>ALTER TABLE chats ADD COLUMN puce VARCHAR(15);</code></li><li>Les frameworks ont leurs outils de migrations : Laravel, Doctrine (Symfony), Prisma Migrate, Flyway…</li><li>« On fait une <b>suppression douce</b> (soft delete) » = on ne supprime pas vraiment, on remplit une colonne <code>supprime_le</code>, pour pouvoir restaurer.</li></ul>' },
         { t: 'ux', html: 'Ajouter un champ à un formulaire, c’est souvent ajouter une colonne en base, donc une migration : pas « juste un champ de plus ». Prévois aussi la confirmation et l’annulation pour toute suppression, car en base il n’y a pas de corbeille par défaut.' },
         { t: 'quiz', q: 'Que fait <code>DELETE FROM chats;</code> (si aucune clé étrangère ne bloque) ?', choices: ['Supprime le dernier chat ajouté', 'Supprime tous les chats', 'Supprime la table entière, structure comprise', 'Rien, il manque un WHERE'], answer: 1, explain: 'Toutes les lignes sont supprimées, la table reste (vide). Pour supprimer la table elle-même, ce serait <code>DROP TABLE chats;</code>.' },

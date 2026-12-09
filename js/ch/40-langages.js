@@ -101,7 +101,7 @@ PB.widget('lang-stairs', (el) => {
   const set = i => {
     const l = L[i];
     el.querySelectorAll('.lg-step').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-    el.querySelectorAll('[data-cat]').forEach((s, j) => { s.innerHTML = j === i ? PB.cat(i === 3 ? 'happy' : i === 0 ? 'oops' : 'think', { label: 'Biscotte sur la marche ' + l.nom }) : ''; });
+    el.querySelectorAll('[data-cat]').forEach((s, j) => { s.innerHTML = j === i ? PB.cat(i === 3 ? 'happy' : i === 0 ? 'oops' : 'think', { label: 'Yuna sur la marche ' + l.nom }) : ''; });
     panel.innerHTML = `<h3>2 + 3 ${l.titre}</h3>
       <div class="lg-meters">${pips(l.lis, 'Lisible par un humain')}${pips(l.ctl, 'Contrôle sur la machine')}</div>
       ${l.code}<p style="margin:0">${l.txt}</p>
@@ -151,12 +151,12 @@ const LANGS = [
   { nom: 'Swift', sig: 'Sw', col: '#ff7a45', an: '2014', par: 'Apple (Chris Lattner)', dom: ['mobile'],
     sert: 'Le langage moderne d’Apple pour toutes ses plateformes, successeur d’Objective-C.',
     ou: 'Les applis iPhone, iPad, Mac, Apple Watch, avec SwiftUI pour décrire les interfaces.',
-    code: 'Text("Biscotte").font(.title)', lang: 'swift',
+    code: 'Text("Yuna").font(.title)', lang: 'swift',
     anec: 'SwiftUI décrit l’interface de façon déclarative, exactement comme React : tu retrouveras les mêmes idées au chapitre suivant.' },
   { nom: 'Kotlin', sig: 'Kt', col: '#e08cff', an: '2011 (v1 en 2016)', par: 'JetBrains', dom: ['mobile', 'back'],
     sert: 'Un Java plus moderne et plus concis, compatible avec lui. Langage recommandé par Google pour Android depuis 2019.',
     ou: 'Les applis Android (avec Jetpack Compose pour les interfaces), des serveurs, du code partagé iOS/Android (Kotlin Multiplatform).',
-    code: 'val chat = Chat(nom = "Biscotte", age = 3)', lang: 'kotlin',
+    code: 'val chat = Chat(nom = "Yuna", age = 3)', lang: 'kotlin',
     anec: 'Java porte le nom d’une île ; Kotlin aussi : une île russe près de Saint-Pétersbourg, où travaillait une partie de l’équipe.' },
   { nom: 'Go', sig: 'Go', col: '#7fdbff', an: '2009', par: 'Google (Robert Griesemer, Rob Pike, Ken Thompson)', dom: ['back', 'systemes'],
     sert: 'Un langage volontairement simple, compilé et très efficace pour les serveurs qui gèrent beaucoup de requêtes en même temps.',
@@ -166,7 +166,7 @@ const LANGS = [
   { nom: 'Rust', sig: 'Rs', col: '#ffab91', an: '2015 (v1)', par: 'Graydon Hoare, puis Mozilla et la communauté', dom: ['systemes', 'back'],
     sert: 'Aussi rapide que le C++, mais son compilateur empêche toute une famille de bugs de mémoire avant même de lancer le programme.',
     ou: 'Outils système, navigateurs (Firefox), le noyau Linux (qui l’accepte depuis 2022), outils web ultra-rapides, WebAssembly.',
-    code: 'let nom = String::from("Biscotte");', lang: 'rust',
+    code: 'let nom = String::from("Yuna");', lang: 'rust',
     anec: 'Pendant près de dix ans d’affilée, l’enquête Stack Overflow l’a classé langage le plus « aimé », puis le plus « admiré ». Ses fans s’appellent les « Rustaceans », et sa mascotte officieuse est un crabe, Ferris.' },
   { nom: 'SQL', sig: 'SQL', col: '#ffd27a', an: '1974', par: 'IBM (Donald Chamberlin et Raymond Boyce)', dom: ['bdd', 'data', 'back'],
     sert: 'Le langage pour interroger et modifier les bases de données relationnelles. On décrit ce qu’on veut, la base trouve comment le récupérer.',
@@ -203,9 +203,9 @@ PB.widget('lang-cards', (el) => {
 const PROGS = [
   { k: 'js', label: 'JavaScript', lang: 'js', src: `m|// Les chats du refuge
 d|const chats = [
-d|  { nom: "Biscotte", age: 3 },
-d|  { nom: "Minuit", age: 1 },
-d|  { nom: "Caramel", age: 5 },
+d|  { nom: "Yuna", age: 3 },
+d|  { nom: "Plume", age: 1 },
+d|  { nom: "Ulysse", age: 5 },
 d|];
 |
 f|function afficherAdultes(liste) {
@@ -220,9 +220,9 @@ f|afficherAdultes(chats);`,
     note: 'Des objets <code>{ nom: …, age: … }</code>, des accolades pour délimiter les blocs, un point-virgule en fin d’instruction. Aucun type écrit : JavaScript est à typage dynamique.' },
   { k: 'py', label: 'Python', lang: 'py', src: `m|# Les chats du refuge
 d|chats = [
-d|    {"nom": "Biscotte", "age": 3},
-d|    {"nom": "Minuit", "age": 1},
-d|    {"nom": "Caramel", "age": 5},
+d|    {"nom": "Yuna", "age": 3},
+d|    {"nom": "Plume", "age": 1},
+d|    {"nom": "Ulysse", "age": 5},
 d|]
 |
 f|def afficher_adultes(liste):
@@ -235,9 +235,9 @@ f|afficher_adultes(chats)`,
   { k: 'php', label: 'PHP', lang: 'php', src: `|<?php
 m|// Les chats du refuge
 d|$chats = [
-d|    ["nom" => "Biscotte", "age" => 3],
-d|    ["nom" => "Minuit", "age" => 1],
-d|    ["nom" => "Caramel", "age" => 5],
+d|    ["nom" => "Yuna", "age" => 3],
+d|    ["nom" => "Plume", "age" => 1],
+d|    ["nom" => "Ulysse", "age" => 5],
 d|];
 |
 ft|function afficherAdultes(array $liste): void {
@@ -266,9 +266,9 @@ f|    }
 ft|    public static void main(String[] args) {
 m|        // Les chats du refuge
 dt|        List<Chat> chats = List.of(
-d|            new Chat("Biscotte", 3),
-d|            new Chat("Minuit", 1),
-d|            new Chat("Caramel", 5)
+d|            new Chat("Yuna", 3),
+d|            new Chat("Plume", 1),
+d|            new Chat("Ulysse", 5)
 d|        );
 f|        afficherAdultes(chats);
 f|    }
@@ -276,9 +276,9 @@ f|    }
     note: 'Tout vit dans une <b>classe</b> et le programme démarre par <code>main</code>. Les types sont écrits partout : <code>int</code>, <code>String</code>, <code>List&lt;Chat&gt;</code>. Les versions récentes de Java permettent des programmes plus courts, mais tu verras surtout cette forme.' },
   { k: 'cs', label: 'C#', lang: 'cs', src: `m|// Les chats du refuge
 dt|var chats = new List<Chat> {
-d|    new("Biscotte", 3),
-d|    new("Minuit", 1),
-d|    new("Caramel", 5),
+d|    new("Yuna", 3),
+d|    new("Plume", 1),
+d|    new("Ulysse", 5),
 d|};
 |
 f|AfficherAdultes(chats);
@@ -300,9 +300,9 @@ dt|    let age: Int
 dt|}
 |
 d|let chats = [
-d|    Chat(nom: "Biscotte", age: 3),
-d|    Chat(nom: "Minuit", age: 1),
-d|    Chat(nom: "Caramel", age: 5),
+d|    Chat(nom: "Yuna", age: 3),
+d|    Chat(nom: "Plume", age: 1),
+d|    Chat(nom: "Ulysse", age: 5),
 d|]
 |
 ft|func afficherAdultes(_ liste: [Chat]) {
@@ -354,9 +354,9 @@ const GUESS = [
   { code: 'fmt.Println("Bonjour", nom)', lang: 'go', ans: 'Go', why: 'Le paquet <code>fmt</code> et sa fonction <code>Println</code> : du Go.' },
   { code: 'println!("Bonjour {} !", nom);', lang: 'rust', ans: 'Rust', why: 'Le point d’exclamation de <code>println!</code> signale une « macro » : typique de Rust.' },
   { code: 'SELECT nom FROM chats WHERE age > 2;', lang: 'sql', ans: 'SQL', why: '<code>SELECT … FROM … WHERE</code> : on interroge une base de données en SQL.' },
-  { code: 'let nom: string = "Biscotte";', lang: 'ts', ans: 'TypeScript', why: '<code>: string</code> (en minuscules) après le nom : un type ajouté à du JavaScript. Swift écrirait <code>String</code> avec une majuscule.' },
+  { code: 'let nom: string = "Yuna";', lang: 'ts', ans: 'TypeScript', why: '<code>: string</code> (en minuscules) après le nom : un type ajouté à du JavaScript. Swift écrirait <code>String</code> avec une majuscule.' },
   { code: 'printf("Bonjour %s !\\n", nom);', lang: 'c', ans: 'C', why: '<code>printf</code> avec <code>%s</code> et <code>\\n</code> : le bon vieux C.' },
-  { code: 'val nom = "Biscotte"', lang: 'kotlin', ans: 'Kotlin', why: '<code>val</code> pour une valeur qui ne change pas, sans point-virgule : Kotlin.' },
+  { code: 'val nom = "Yuna"', lang: 'kotlin', ans: 'Kotlin', why: '<code>val</code> pour une valeur qui ne change pas, sans point-virgule : Kotlin.' },
   { code: 'print("Bonjour \\(nom) !")', lang: 'swift', ans: 'Swift', why: '<code>\\(…)</code> pour glisser une variable dans un texte : la marque de Swift.' },
 ];
 PB.widget('lang-guess', (el) => {
@@ -468,11 +468,11 @@ PB.chapter({
       summary: 'Du binaire au Python, compilé ou interprété, typé ou pas : la carte du monde des langages.',
       blocks: [
         { t: 'p', html: 'Ton ordinateur est très fort, mais il ne parle qu’une seule langue : le <b>binaire</b>, des 0 et des 1. Tous les langages que tu vas croiser (Python, JavaScript, PHP…) sont des façons plus humaines d’écrire des ordres, qui seront <b>traduits</b> en binaire avant d’être exécutés.' },
-        { t: 'p', html: 'On les range par <b>niveau</b> : plus un langage est « bas », plus il est proche de la machine ; plus il est « haut », plus il est proche de notre façon de penser. Grimpe l’escalier avec Biscotte : à chaque marche, la même opération, <b>2 + 3</b>.' },
+        { t: 'p', html: 'On les range par <b>niveau</b> : plus un langage est « bas », plus il est proche de la machine ; plus il est « haut », plus il est proche de notre façon de penser. Grimpe l’escalier avec Yuna : à chaque marche, la même opération, <b>2 + 3</b>.' },
         { t: 'widget', name: 'lang-stairs' },
         { t: 'h', text: 'L’abstraction : oublier les détails' },
         { t: 'p', html: 'Chaque marche <b>cache</b> les détails de la marche du dessous : c’est l’[[abstraction]]. Quand tu écris <code>2 + 3</code> en Python, tu ne penses ni aux registres du processeur, ni à la mémoire. D’autres s’en sont occupés pour toi.' },
-        { t: 'p', html: 'C’est comme dire « Biscotte, à table ! » au lieu de décrire chaque mouvement de ta main pour secouer la boîte de croquettes. Le résultat est le même, mais tu penses au <i>quoi</i>, pas au <i>comment</i>.' },
+        { t: 'p', html: 'C’est comme dire « Yuna, à table ! » au lieu de décrire chaque mouvement de ta main pour secouer la boîte de croquettes. Le résultat est le même, mais tu penses au <i>quoi</i>, pas au <i>comment</i>.' },
         { t: 'cards', items: [
           { title: '[[Bas niveau]] (assembleur, C)', color: '#6ec6ff', html: '<ul><li>Très rapide, très économe en mémoire</li><li>Contrôle total du matériel</li><li>Long à écrire, erreurs graves faciles</li><li>Pour : systèmes d’exploitation, pilotes, objets connectés, moteurs de jeux</li></ul>' },
           { title: '[[Haut niveau]] (Python, JavaScript, PHP…)', color: '#3fd8b0', html: '<ul><li>Lisible, rapide à écrire</li><li>Mémoire gérée automatiquement</li><li>Un peu moins performant, moins de contrôle</li><li>Pour : sites et applis web, data, IA, scripts, prototypes</li></ul>' },
@@ -553,12 +553,12 @@ PB.chapter({
       blocks: [
         { t: 'p', html: 'Bonne nouvelle : apprendre un deuxième langage est bien plus facile que le premier. Comme le français, l’espagnol et l’italien, les langages de programmation partagent les mêmes idées, avec des mots un peu différents.' },
         { t: 'table', head: ['Notion', 'À quoi ça sert', 'JavaScript', 'Python', 'PHP'], rows: [
-          ['Variable', 'Une boîte étiquetée qui garde une valeur', C('let nom = "Biscotte";'), C('nom = "Biscotte"'), C('$nom = "Biscotte";')],
+          ['Variable', 'Une boîte étiquetée qui garde une valeur', C('let nom = "Yuna";'), C('nom = "Yuna"'), C('$nom = "Yuna";')],
           ['Types', 'Nombre, texte, booléen…', C('3, "Minou", true'), C('3, "Minou", True'), C('3, "Minou", true')],
           ['Condition', 'Décider', C('if (age > 2) { … }'), C('if age > 2:'), C('if ($age > 2) { … }')],
           ['Boucle', 'Répéter', C('for (const c of chats)'), C('for c in chats:'), C('foreach ($chats as $c)')],
           ['Fonction', 'Regrouper des instructions réutilisables', C('function miauler() { … }'), C('def miauler():'), C('function miauler() { … }')],
-          ['Liste', 'Plusieurs valeurs dans l’ordre', C('["Biscotte", "Minuit"]'), C('["Biscotte", "Minuit"]'), C('["Biscotte", "Minuit"]')],
+          ['Liste', 'Plusieurs valeurs dans l’ordre', C('["Yuna", "Plume"]'), C('["Yuna", "Plume"]'), C('["Yuna", "Plume"]')],
           ['Commentaire', 'Une note pour les humains', C('// note'), C('# note'), C('// note')],
         ] },
         { t: 'h', text: 'Le même programme, six langages' },
@@ -575,35 +575,35 @@ PB.chapter({
         { t: 'p', html: 'Tu connais (un peu) JavaScript : traduis ces bouts de code venus d’autres langages. C’est exactement ce que font les devs quand ils changent de projet.' },
         { t: 'ex', kind: 'js', id: 'lang-trad-boucle', title: 'Du Python au JavaScript',
           task: 'Le code Python en commentaire affiche le nom des chats de plus de 2 ans. Écris la même chose en JavaScript, sous la liste <code>chats</code>.',
-          js: '// Version Python, pour t\'inspirer :\n// for chat in chats:\n//     if chat["age"] > 2:\n//         print(chat["nom"])\n\nconst chats = [\n  { nom: "Biscotte", age: 3 },\n  { nom: "Minuit", age: 1 },\n  { nom: "Caramel", age: 5 },\n];\n\n// Ta version JavaScript ici :\n',
+          js: '// Version Python, pour t\'inspirer :\n// for chat in chats:\n//     if chat["age"] > 2:\n//         print(chat["nom"])\n\nconst chats = [\n  { nom: "Yuna", age: 3 },\n  { nom: "Plume", age: 1 },\n  { nom: "Ulysse", age: 5 },\n];\n\n// Ta version JavaScript ici :\n',
           checks: [
-            { label: 'Affiche « Biscotte »', test: '__logs.some(l => l.includes("Biscotte"))' },
-            { label: 'Affiche « Caramel »', test: '__logs.some(l => l.includes("Caramel"))' },
-            { label: 'N’affiche pas « Minuit » (1 an)', test: '__logs.length > 0 && !__logs.some(l => l.includes("Minuit"))' },
+            { label: 'Affiche « Yuna »', test: '__logs.some(l => l.includes("Yuna"))' },
+            { label: 'Affiche « Ulysse »', test: '__logs.some(l => l.includes("Ulysse"))' },
+            { label: 'N’affiche pas « Plume » (1 an)', test: '__logs.length > 0 && !__logs.some(l => l.includes("Plume"))' },
           ],
           hint: 'La boucle <code>for chat in chats:</code> devient <code>for (const chat of chats) { … }</code>, et <code>chat["age"]</code> peut s’écrire <code>chat.age</code>. Pour afficher : <code>console.log</code>.',
-          solution: { js: '// Version Python, pour t\'inspirer :\n// for chat in chats:\n//     if chat["age"] > 2:\n//         print(chat["nom"])\n\nconst chats = [\n  { nom: "Biscotte", age: 3 },\n  { nom: "Minuit", age: 1 },\n  { nom: "Caramel", age: 5 },\n];\n\nfor (const chat of chats) {\n  if (chat.age > 2) {\n    console.log(chat.nom);\n  }\n}\n' },
+          solution: { js: '// Version Python, pour t\'inspirer :\n// for chat in chats:\n//     if chat["age"] > 2:\n//         print(chat["nom"])\n\nconst chats = [\n  { nom: "Yuna", age: 3 },\n  { nom: "Plume", age: 1 },\n  { nom: "Ulysse", age: 5 },\n];\n\nfor (const chat of chats) {\n  if (chat.age > 2) {\n    console.log(chat.nom);\n  }\n}\n' },
           success: 'Même logique, autre langue : tu viens de faire ta première traduction !' },
         { t: 'ex', kind: 'js', id: 'lang-trad-fonction', title: 'Du PHP au JavaScript',
           task: 'Traduis la fonction PHP <code>estAdulte</code> en JavaScript : elle reçoit un chat et <b>renvoie</b> <code>true</code> s’il a plus de 2 ans, <code>false</code> sinon.',
-          js: '// Version PHP :\n// function estAdulte(array $chat): bool {\n//     return $chat["age"] > 2;\n// }\n\nfunction estAdulte(chat) {\n  \n}\n\nconsole.log(estAdulte({ nom: "Caramel", age: 5 }));\n',
+          js: '// Version PHP :\n// function estAdulte(array $chat): bool {\n//     return $chat["age"] > 2;\n// }\n\nfunction estAdulte(chat) {\n  \n}\n\nconsole.log(estAdulte({ nom: "Ulysse", age: 5 }));\n',
           checks: [
             { label: 'estAdulte est une fonction', test: 'typeof estAdulte === "function"' },
-            { label: 'Caramel (5 ans) → true', test: 'estAdulte({ nom: "Caramel", age: 5 }) === true' },
-            { label: 'Minuit (1 an) et un chat de 2 ans → false', test: 'estAdulte({ nom: "Minuit", age: 1 }) === false && estAdulte({ nom: "Pelote", age: 2 }) === false' },
+            { label: 'Ulysse (5 ans) → true', test: 'estAdulte({ nom: "Ulysse", age: 5 }) === true' },
+            { label: 'Plume (1 an) et un chat de 2 ans → false', test: 'estAdulte({ nom: "Plume", age: 1 }) === false && estAdulte({ nom: "Pelote", age: 2 }) === false' },
           ],
           hint: 'Enlève les <code>$</code> et les types, garde le <code>return</code>. <code>$chat["age"]</code> devient <code>chat.age</code>.',
-          solution: { js: '// Version PHP :\n// function estAdulte(array $chat): bool {\n//     return $chat["age"] > 2;\n// }\n\nfunction estAdulte(chat) {\n  return chat.age > 2;\n}\n\nconsole.log(estAdulte({ nom: "Caramel", age: 5 }));\n' } },
+          solution: { js: '// Version PHP :\n// function estAdulte(array $chat): bool {\n//     return $chat["age"] > 2;\n// }\n\nfunction estAdulte(chat) {\n  return chat.age > 2;\n}\n\nconsole.log(estAdulte({ nom: "Ulysse", age: 5 }));\n' } },
         { t: 'ex', kind: 'js', id: 'lang-trad-compter', title: 'Du Java au JavaScript',
           task: 'Traduis la méthode Java <code>compterAdultes</code> : elle renvoie le <b>nombre</b> de chats de plus de 2 ans dans une liste.',
-          js: '// Version Java :\n// static int compterAdultes(List<Chat> liste) {\n//     int total = 0;\n//     for (Chat chat : liste) {\n//         if (chat.age() > 2) {\n//             total++;\n//         }\n//     }\n//     return total;\n// }\n\nfunction compterAdultes(liste) {\n  \n}\n\nconst chats = [\n  { nom: "Biscotte", age: 3 },\n  { nom: "Minuit", age: 1 },\n  { nom: "Caramel", age: 5 },\n];\nconsole.log(compterAdultes(chats));\n',
+          js: '// Version Java :\n// static int compterAdultes(List<Chat> liste) {\n//     int total = 0;\n//     for (Chat chat : liste) {\n//         if (chat.age() > 2) {\n//             total++;\n//         }\n//     }\n//     return total;\n// }\n\nfunction compterAdultes(liste) {\n  \n}\n\nconst chats = [\n  { nom: "Yuna", age: 3 },\n  { nom: "Plume", age: 1 },\n  { nom: "Ulysse", age: 5 },\n];\nconsole.log(compterAdultes(chats));\n',
           checks: [
-            { label: 'Avec Biscotte, Minuit et Caramel → 2', test: 'compterAdultes([{ nom: "Biscotte", age: 3 }, { nom: "Minuit", age: 1 }, { nom: "Caramel", age: 5 }]) === 2' },
+            { label: 'Avec Yuna, Plume et Ulysse → 2', test: 'compterAdultes([{ nom: "Yuna", age: 3 }, { nom: "Plume", age: 1 }, { nom: "Ulysse", age: 5 }]) === 2' },
             { label: 'Avec une liste vide → 0', test: 'compterAdultes([]) === 0' },
             { label: 'Marche avec une autre liste (3 adultes sur 4)', test: 'compterAdultes([{ age: 4 }, { age: 9 }, { age: 2 }, { age: 3 }]) === 3' },
           ],
           hint: '<code>int total = 0;</code> devient <code>let total = 0;</code> ; <code>for (Chat chat : liste)</code> devient <code>for (const chat of liste)</code> ; <code>chat.age()</code> devient <code>chat.age</code>. N’oublie pas le <code>return total;</code> à la fin.',
-          solution: { js: '// Version Java :\n// static int compterAdultes(List<Chat> liste) { … }\n\nfunction compterAdultes(liste) {\n  let total = 0;\n  for (const chat of liste) {\n    if (chat.age > 2) {\n      total++;\n    }\n  }\n  return total;\n}\n\nconst chats = [\n  { nom: "Biscotte", age: 3 },\n  { nom: "Minuit", age: 1 },\n  { nom: "Caramel", age: 5 },\n];\nconsole.log(compterAdultes(chats));\n' } },
+          solution: { js: '// Version Java :\n// static int compterAdultes(List<Chat> liste) { … }\n\nfunction compterAdultes(liste) {\n  let total = 0;\n  for (const chat of liste) {\n    if (chat.age > 2) {\n      total++;\n    }\n  }\n  return total;\n}\n\nconst chats = [\n  { nom: "Yuna", age: 3 },\n  { nom: "Plume", age: 1 },\n  { nom: "Ulysse", age: 5 },\n];\nconsole.log(compterAdultes(chats));\n' } },
       ],
     },
 
@@ -634,18 +634,18 @@ PB.chapter({
           ['C#', 'NuGet', C('.csproj'), 'nuget.org'],
           ['Rust', 'Cargo', C('Cargo.toml'), 'crates.io'],
         ] },
-        { t: 'code', lang: 'json', title: 'package.json (extrait)', code: '{\n  "name": "refuge-biscotte",\n  "version": "1.0.0",\n  "scripts": {\n    "dev": "vite",\n    "build": "vite build"\n  },\n  "dependencies": {\n    "react": "^19.2.0",\n    "date-fns": "^4.1.0"\n  }\n}' },
+        { t: 'code', lang: 'json', title: 'package.json (extrait)', code: '{\n  "name": "refuge-yuna",\n  "version": "1.0.0",\n  "scripts": {\n    "dev": "vite",\n    "build": "vite build"\n  },\n  "dependencies": {\n    "react": "^19.2.0",\n    "date-fns": "^4.1.0"\n  }\n}' },
         { t: 'p', html: 'Dans ce fichier : le nom du projet, des <b>scripts</b> (<code>npm run dev</code> lance le site en local, <code>npm run build</code> prépare la version en ligne) et les <b>dépendances</b> avec leur version.' },
         { t: 'warn', html: 'Le dossier <code>node_modules</code>, où npm installe tout ça, peut peser des centaines de mégaoctets : c’est une blague récurrente chez les devs. On ne l’envoie jamais sur Git : n’importe qui le régénère avec <code>npm install</code>.' },
         { t: 'ex', kind: 'js', id: 'lang-package', title: 'Lire un package.json',
           task: 'Voici le <code>package.json</code> du refuge, sous forme d’objet JavaScript. Affiche avec <code>console.log</code> : <ol><li>le <b>nombre</b> de dépendances ;</li><li>leurs <b>noms</b>, séparés par des virgules.</li></ol>',
-          js: 'const paquet = {\n  name: "refuge-biscotte",\n  dependencies: {\n    "react": "^19.2.0",\n    "react-dom": "^19.2.0",\n    "date-fns": "^4.1.0",\n  },\n};\n\n// Astuce : Object.keys(objet) renvoie la liste des clés d\'un objet.\n',
+          js: 'const paquet = {\n  name: "refuge-yuna",\n  dependencies: {\n    "react": "^19.2.0",\n    "react-dom": "^19.2.0",\n    "date-fns": "^4.1.0",\n  },\n};\n\n// Astuce : Object.keys(objet) renvoie la liste des clés d\'un objet.\n',
           checks: [
             { label: 'Affiche le nombre de dépendances (3)', test: '__logs.some(l => /(^|\\D)3(\\D|$)/.test(l))' },
             { label: 'Affiche les trois noms sur une même ligne', test: '__logs.some(l => l.includes("react") && l.includes("react-dom") && l.includes("date-fns"))' },
           ],
           hint: '<code>const noms = Object.keys(paquet.dependencies);</code> te donne un tableau. Sa longueur : <code>noms.length</code>. Pour les coller : <code>noms.join(", ")</code>.',
-          solution: { js: 'const paquet = {\n  name: "refuge-biscotte",\n  dependencies: {\n    "react": "^19.2.0",\n    "react-dom": "^19.2.0",\n    "date-fns": "^4.1.0",\n  },\n};\n\nconst noms = Object.keys(paquet.dependencies);\nconsole.log(noms.length);\nconsole.log(noms.join(", "));\n' } },
+          solution: { js: 'const paquet = {\n  name: "refuge-yuna",\n  dependencies: {\n    "react": "^19.2.0",\n    "react-dom": "^19.2.0",\n    "date-fns": "^4.1.0",\n  },\n};\n\nconst noms = Object.keys(paquet.dependencies);\nconsole.log(noms.length);\nconsole.log(noms.join(", "));\n' } },
 
         { t: 'h', text: 'L’éditeur de code (IDE)' },
         { t: 'p', html: 'Les devs écrivent dans un [[IDE]] : un éditeur de texte surpuissant qui colore le code, complète les mots, signale les erreurs et lance les tests. Le plus répandu, d’après les grandes enquêtes de développeurs, est <b>VS Code</b> (Visual Studio Code, gratuit, édité par Microsoft). On croise aussi les IDE de JetBrains (IntelliJ IDEA, WebStorm, PhpStorm), <b>Xcode</b> pour les applis Apple et <b>Android Studio</b>. De plus en plus, ils intègrent des assistants IA qui proposent ou expliquent du code.' },
@@ -682,16 +682,16 @@ PB.chapter({
           { title: 'Repère la forme', html: 'L’indentation montre ce qui est « à l’intérieur » de quoi. Les blocs <code>{ }</code> ou les décalages de Python, c’est le plan du texte.' },
           { title: 'Trouve l’entrée et la sortie', html: 'Qu’est-ce qui entre (les paramètres entre parenthèses) ? Qu’est-ce qui sort (le <code>return</code>, un affichage) ?' },
           { title: 'Ignore le décor', html: 'Les <code>import</code>, les types compliqués, les annotations <code>@…</code> : passe-les en première lecture.' },
-          { title: 'Suis une donnée', html: 'Prends un exemple concret (« Biscotte, 3 ans ») et suis-le ligne par ligne, comme un chat qui suit une pelote.' },
+          { title: 'Suis une donnée', html: 'Prends un exemple concret (« Yuna, 3 ans ») et suis-le ligne par ligne, comme un chat qui suit une pelote.' },
           { title: 'Demande !', html: '« Tu peux m’expliquer ce que fait cette fonction ? » est une excellente question : les devs aiment expliquer leur code. Les assistants IA savent aussi commenter un extrait ligne par ligne.' },
         ] },
         { t: 'h', text: 'Essaie sur un langage que tu n’as jamais vu' },
         { t: 'p', html: 'Voici du <b>Kotlin</b>, le langage des applis Android. Clique sur chaque ligne pour la décortiquer.' },
         { t: 'widget', name: 'lang-read' },
-        { t: 'quiz', q: 'Avec Biscotte (3 ans, non adoptée), Minuit (1 an, non adopté) et Caramel (5 ans, adoptée), que renvoie <code>chatsDisponibles</code> ?', choices: [C('["Biscotte", "Minuit"]'), C('["Minuit", "Biscotte"]'), C('["Minuit", "Biscotte", "Caramel"]'), C('["Caramel"]')], answer: 1, explain: '<code>filter</code> écarte Caramel (adoptée), <code>sortedBy</code> range par âge (Minuit, 1 an, d’abord), <code>map</code> garde les prénoms.' },
+        { t: 'quiz', q: 'Avec Yuna (3 ans, non adoptée), Plume (1 an, non adopté) et Ulysse (5 ans, adopté), que renvoie <code>chatsDisponibles</code> ?', choices: [C('["Yuna", "Plume"]'), C('["Plume", "Yuna"]'), C('["Plume", "Yuna", "Ulysse"]'), C('["Ulysse"]')], answer: 1, explain: '<code>filter</code> écarte Ulysse (adopté), <code>sortedBy</code> range par âge (Plume, 1 an, d’abord), <code>map</code> garde les prénoms.' },
         { t: 'p', html: 'Encore un, en <b>Ruby</b> cette fois. Même méthode : les noms, la forme, ce qui entre, ce qui sort.' },
-        { t: 'code', lang: 'ruby', code: 'chats = [{ nom: "Biscotte", age: 3 }, { nom: "Minuit", age: 1 }]\njeunes = chats.select { |c| c[:age] < 2 }\nputs jeunes.map { |c| c[:nom] }.join(", ")' },
-        { t: 'quiz', q: 'Qu’affiche ce code Ruby ?', choices: ['Biscotte', 'Minuit', 'Biscotte, Minuit', 'Rien du tout'], answer: 1, explain: '<code>select</code> garde les chats de moins de 2 ans (Minuit), <code>map</code> prend leur nom, <code>join</code> les colle, <code>puts</code> affiche. Les mêmes idées que <code>filter</code> et <code>map</code> en JavaScript !' },
+        { t: 'code', lang: 'ruby', code: 'chats = [{ nom: "Yuna", age: 3 }, { nom: "Plume", age: 1 }]\njeunes = chats.select { |c| c[:age] < 2 }\nputs jeunes.map { |c| c[:nom] }.join(", ")' },
+        { t: 'quiz', q: 'Qu’affiche ce code Ruby ?', choices: ['Yuna', 'Plume', 'Yuna, Plume', 'Rien du tout'], answer: 1, explain: '<code>select</code> garde les chats de moins de 2 ans (Plume), <code>map</code> prend leur nom, <code>join</code> les colle, <code>puts</code> affiche. Les mêmes idées que <code>filter</code> et <code>map</code> en JavaScript !' },
         { t: 'dev', html: 'Des questions qui marchent à tous les coups : « Ça prend quoi en entrée, et ça renvoie quoi ? », « Où est-ce que cette donnée est modifiée ? », « Qu’est-ce qui se passe si la liste est vide ? ». Cette dernière fait souvent découvrir un <b>état vide</b> oublié… que tu pourras designer.' },
         { t: 'fill', q: 'Dans la méthode de lecture, quel mot-clé cherches-tu pour savoir ce qu’une fonction <b>renvoie</b> ?', answer: ['return'], placeholder: 'Un mot-clé', explain: 'Le <code>return</code> indique la sortie de la fonction (en Kotlin, en JavaScript, en PHP, en Java…). En Ruby, la dernière ligne est renvoyée automatiquement.' },
       ],

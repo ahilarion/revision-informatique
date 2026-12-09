@@ -36,49 +36,81 @@ PB.state = () => S;
 PB.resetAll = () => { S = { lessons: {}, ex: {}, quiz: {}, code: {}, games: {} }; try { localStorage.removeItem(KEY); } catch (e) { } };
 PB.gameState = (id, val) => { if (val !== undefined) { S.games[id] = val; save(); } return S.games[id] || null; };
 
-/* ---------------- mascotte : Biscotte ---------------- */
-const FUR = { orange: ['#ff9a52', '#e8692c', '#ffe9d6'], gris: ['#b9b3c4', '#8d859b', '#f1eef5'], noir: ['#4a3d55', '#2f2538', '#cfc4d8'], creme: ['#ffd8a8', '#f0b37a', '#fff5e8'] };
+/* ---------------- les chats : Yuna (mascotte), Plume, Grisette, Ulysse et les figurants ---------------- */
+const O = '#2a1a33';
+const FUR = {
+  tortie: { fur: '#ffffff', fur2: '#f2a35e', fur3: '#b5895f', stripe: '#7a5a43', belly: '#f5f2f8', eye: '#e8b04a', kind: 'tortie' },
+  blanc: { fur: '#ffffff', stripe: null, belly: '#f5f2f8', kind: 'long' },
+  tigre: { fur: '#b3adbd', stripe: '#6f677c', belly: '#f1eef5', eye: '#a8d86e', kind: 'tabby' },
+  siamois: { fur: '#f1e2cf', stripe: null, belly: '#f9f1e6', point: '#3d2b2f', eye: '#5cc0f5', ink: '#f1e2cf', kind: 'point' },
+  orange: { fur: '#ff9a52', stripe: '#e8692c', belly: '#ffe9d6' },
+  gris: { fur: '#b9b3c4', stripe: '#8d859b', belly: '#f1eef5' },
+  noir: { fur: '#4a3d55', stripe: '#2f2538', belly: '#cfc4d8', eye: '#ffd84d', ink: '#efe6f3' },
+  creme: { fur: '#ffd8a8', stripe: '#f0b37a', belly: '#fff5e8' }
+};
+PB.CATS = { yuna: 'tortie', plume: 'blanc', grisette: 'tigre', ulysse: 'siamois' };
+let catN = 0;
 PB.cat = (mood = '', opt = {}) => {
-  const [fur, stripe, belly] = FUR[opt.fur || 'orange'];
-  const o = '#2a1a33';
-  return `<svg class="cat ${mood ? 'm-' + mood : ''} ${opt.cls || ''}" viewBox="${opt.head ? '24 10 152 150' : '0 0 200 222'}" role="img" aria-label="${esc(opt.label || 'Biscotte, le chat mascotte')}">
-  ${opt.head ? '' : `<g class="tail"><path d="M150 196 C196 190 196 138 172 122 C164 117 156 124 162 132 C178 150 172 178 146 182 Z" fill="${fur}" stroke="${o}" stroke-width="4" stroke-linejoin="round"/><path d="M178 140 l-12 6 M183 156 l-13 3" stroke="${stripe}" stroke-width="5" stroke-linecap="round"/></g>
-  <ellipse cx="100" cy="172" rx="60" ry="46" fill="${fur}" stroke="${o}" stroke-width="4"/>
-  <ellipse cx="100" cy="182" rx="32" ry="30" fill="${belly}"/>`}
-  <path d="M44 74 L50 20 L90 50 Z" fill="${fur}" stroke="${o}" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M156 74 L150 20 L110 50 Z" fill="${fur}" stroke="${o}" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M55 58 L57 34 L76 49 Z M145 58 L143 34 L124 49 Z" fill="#ffb0c4"/>
-  <ellipse cx="100" cy="98" rx="68" ry="56" fill="${fur}" stroke="${o}" stroke-width="4"/>
-  <path d="M100 44 v16 M86 46 l3 14 M114 46 l-3 14" stroke="${stripe}" stroke-width="6" stroke-linecap="round"/>
-  <path d="M33 96 h14 M35 108 l13 -3 M167 96 h-14 M165 108 l-13 -3" stroke="${stripe}" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="100" cy="124" rx="26" ry="18" fill="${belly}"/>
-  <g class="eyes-open" fill="${o}"><ellipse cx="74" cy="100" rx="9" ry="11"/><ellipse cx="126" cy="100" rx="9" ry="11"/><circle cx="77" cy="95" r="3.5" fill="#fff"/><circle cx="129" cy="95" r="3.5" fill="#fff"/></g>
-  <g class="lids" fill="${fur}"><rect x="62" y="86" width="24" height="26"/><rect x="114" y="86" width="24" height="26"/></g>
-  <g class="eyes-happy" fill="none" stroke="${o}" stroke-width="5" stroke-linecap="round"><path d="M64 104 q10 -14 20 0"/><path d="M116 104 q10 -14 20 0"/></g>
-  <g class="eyes-oops" fill="none" stroke="${o}" stroke-width="5" stroke-linecap="round"><path d="M66 92 l14 9 l-14 9"/><path d="M134 92 l-14 9 l14 9"/></g>
-  <g class="eyes-think" fill="${o}"><ellipse cx="78" cy="94" rx="8" ry="10"/><ellipse cx="130" cy="94" rx="8" ry="10"/><circle cx="81" cy="89" r="3" fill="#fff"/><circle cx="133" cy="89" r="3" fill="#fff"/></g>
+  const f = FUR[opt.fur] || FUR.tortie, k = f.kind, n = ++catN;
+  const fur = f.fur, belly = f.belly, st = f.stripe, pt = f.point;
+  const inkL = f.inkL || f.ink || O, inkR = f.ink || O;
+  const sideR = pt || fur, sideL = pt || fur;
+  const earL = k === 'tortie' ? f.fur3 : sideL, earR = k === 'tortie' ? f.fur2 : sideR;
+  const S = `stroke="${O}" stroke-width="4"`;
+  const eye = (x, y, rx, ry) => f.eye
+    ? `<ellipse cx="${x}" cy="${y}" rx="${rx + .5}" ry="${ry + .5}" fill="${f.eye}" stroke="${O}" stroke-width="2.5"/><ellipse cx="${x}" cy="${y}" rx="${rx * .6}" ry="${ry * .82}" fill="${O}"/><circle cx="${x + 3}" cy="${y - 5}" r="3" fill="#fff"/>`
+    : `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${O}"/><circle cx="${x + 3}" cy="${y - 5}" r="3.5" fill="#fff"/>`;
+  const tail = k === 'long'
+    ? `<path d="M144 198 C206 198 208 124 176 108 C164 102 154 112 160 124 C148 122 148 138 158 142 C146 148 150 162 158 162 C146 170 150 182 140 186 Z" fill="${fur}" ${S} stroke-linejoin="round"/><path d="M180 134 q6 10 2 22 M170 150 q4 8 0 16" fill="none" stroke="#d9d3df" stroke-width="3.5" stroke-linecap="round"/>`
+    : `<path d="M150 196 C196 190 196 138 172 122 C164 117 156 124 162 132 C178 150 172 178 146 182 Z" fill="${k === 'tortie' ? f.fur3 : pt || fur}" ${S} stroke-linejoin="round"/>${st ? `<path d="M178 140 l-12 6 M183 156 l-13 3${k === 'tabby' ? ' M180 172 l-12 -1' : ''}" stroke="${st}" stroke-width="5" stroke-linecap="round"/>` : ''}`;
+  const body = opt.head ? '' : `<g class="tail">${tail}</g>
+  <ellipse cx="100" cy="172" rx="60" ry="46" fill="${fur}" ${S}/>
+  ${k === 'tabby' ? `<path d="M45 158 q9 5 17 1 M43 175 q9 5 17 1 M155 158 q-9 5 -17 1 M157 175 q-9 5 -17 1" fill="none" stroke="${st}" stroke-width="5" stroke-linecap="round"/>` : ''}
+  <ellipse cx="100" cy="182" rx="32" ry="30" fill="${belly}"/>
+  ${k === 'long' ? `<path d="M64 146 C66 170 80 178 86 166 C90 184 106 186 108 170 C114 184 128 178 128 164 C134 172 140 160 136 146 Z" fill="${fur}" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>` : ''}
+  ${k === 'tortie' ? `<path d="M72 148 C74 166 84 172 90 162 C94 176 106 176 110 162 C116 172 126 166 128 148 Z" fill="${fur}" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>` : ''}`;
+  const bow = k === 'tortie' && !opt.head ? `<path d="M100 160 L84 151 L84 169 Z M100 160 L116 151 L116 169 Z" fill="#f6dfc4" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="160" r="5" fill="#f6dfc4" stroke="${O}" stroke-width="3"/>` : '';
+  return `<svg class="cat ${mood ? 'm-' + mood : ''} ${opt.cls || ''}" viewBox="${opt.head ? '24 10 152 150' : '0 0 200 222'}" role="img" aria-label="${esc(opt.label || 'Yuna, la chatte mascotte')}">
+  ${body}
+  ${k === 'long' ? `<path d="M40 90 L19 99 L33 107 L16 120 L35 124 L24 139 L54 134 Z M160 90 L181 99 L167 107 L184 120 L165 124 L176 139 L146 134 Z" fill="${fur}" ${S} stroke-linejoin="round"/>` : ''}
+  <path d="M44 74 L50 20 L90 50 Z" fill="${earL}" ${S} stroke-linejoin="round"/>
+  <path d="M156 74 L150 20 L110 50 Z" fill="${earR}" ${S} stroke-linejoin="round"/>
+  <path d="M55 58 L57 34 L76 49 Z M145 58 L143 34 L124 49 Z" fill="${pt ? '#8a6068' : '#ffb0c4'}"/>
+  <ellipse cx="100" cy="98" rx="68" ry="56" fill="${fur}" ${S}/>
+  ${k === 'tortie' ? `<clipPath id="ch${n}"><ellipse cx="100" cy="98" rx="66" ry="54"/></clipPath><g clip-path="url(#ch${n})"><path d="M26 112 C38 108 46 98 52 86 C62 82 78 84 90 78 C94 66 92 52 96 38 L26 38 Z" fill="${f.fur3}"/><path d="M106 38 C108 50 106 62 114 72 C126 80 142 78 152 84 C158 92 166 96 176 98 L176 38 Z" fill="${f.fur2}"/><path d="M44 70 l12 5 M54 56 l10 8 M70 48 l6 11" fill="none" stroke="${st}" stroke-width="5" stroke-linecap="round"/></g>` : ''}
+  ${k === 'point' ? `<clipPath id="ch${n}"><ellipse cx="100" cy="98" rx="66" ry="54"/></clipPath><g clip-path="url(#ch${n})"><ellipse cx="100" cy="110" rx="44" ry="38" fill="${pt}"/></g>` : ''}
+  ${k === 'long' ? `<path d="M90 47 l5 -11 l5 8 l5 -8 l5 11" fill="${fur}" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>` : ''}
+  ${st && k !== 'tortie' ? `<path d="M100 44 v16 M86 46 l3 14 M114 46 l-3 14" stroke="${st}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M33 96 h14 M35 108 l13 -3 M167 96 h-14 M165 108 l-13 -3" stroke="${st}" stroke-width="5" stroke-linecap="round"/>` : ''}
+  <ellipse cx="100" cy="124" rx="26" ry="18" fill="${pt ? '#5b4347' : belly}"/>
+  <g class="eyes-open">${eye(74, 100, 9, 11)}${eye(126, 100, 9, 11)}</g>
+  <g class="lids"><ellipse cx="74" cy="100" rx="11.5" ry="13.5" fill="${sideL}"/><ellipse cx="126" cy="100" rx="11.5" ry="13.5" fill="${sideR}"/></g>
+  <g class="eyes-happy" fill="none" stroke-width="5" stroke-linecap="round"><path d="M64 104 q10 -14 20 0" stroke="${inkL}"/><path d="M116 104 q10 -14 20 0" stroke="${inkR}"/></g>
+  <g class="eyes-oops" fill="none" stroke-width="5" stroke-linecap="round"><path d="M66 92 l14 9 l-14 9" stroke="${inkL}"/><path d="M134 92 l-14 9 l14 9" stroke="${inkR}"/></g>
+  <g class="eyes-think">${eye(78, 94, 8, 10)}${eye(130, 94, 8, 10)}</g>
   <circle cx="58" cy="118" r="9" fill="#ff8fab" opacity=".55"/><circle cx="142" cy="118" r="9" fill="#ff8fab" opacity=".55"/>
-  <path d="M94 114 h12 l-6 7 Z" fill="#ff6f91" stroke="${o}" stroke-width="2.5" stroke-linejoin="round"/>
-  <path class="mouth" d="M88 124 q6 7 12 0 q6 7 12 0" fill="none" stroke="${o}" stroke-width="3.5" stroke-linecap="round"/>
-  <path class="mouth-open" d="M88 123 q12 20 24 0 Z" fill="#ff6f91" stroke="${o}" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M40 120 l-26 -4 M42 128 l-24 6 M160 120 l26 -4 M158 128 l24 6" stroke="${o}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-  ${opt.head ? '' : `<ellipse cx="78" cy="212" rx="17" ry="10" fill="${belly}" stroke="${o}" stroke-width="4"/><ellipse cx="122" cy="212" rx="17" ry="10" fill="${belly}" stroke="${o}" stroke-width="4"/>`}
-  ${opt.extra || ''}</svg>`;
+  <path d="M94 114 h12 l-6 7 Z" fill="${pt ? '#c98a95' : '#ff6f91'}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>
+  <path class="mouth" d="M88 124 q6 7 12 0 q6 7 12 0" fill="none" stroke="${pt ? f.ink : O}" stroke-width="3.5" stroke-linecap="round"/>
+  <path class="mouth-open" d="M88 123 q12 20 24 0 Z" fill="#ff6f91" stroke="${pt ? f.ink : O}" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M40 120 l-26 -4 M42 128 l-24 6 M160 120 l26 -4 M158 128 l24 6" stroke="${k === 'long' ? '#8d859b' : O}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+  ${opt.head ? '' : `<ellipse cx="78" cy="212" rx="17" ry="10" fill="${pt || belly}" ${S}/><ellipse cx="122" cy="212" rx="17" ry="10" fill="${pt || belly}" ${S}/>`}
+  ${bow}${opt.extra || ''}</svg>`;
 };
 PB.paw = (fill = 'var(--tang)', cls = 'paw') => `<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true"><g fill="${fill}" stroke="#2a1a33" stroke-width="2"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><ellipse cx="8.5" cy="17" rx="4.2" ry="5.2"/><ellipse cx="15.5" cy="9.5" rx="4.2" ry="5.4"/><ellipse cx="24.5" cy="9.5" rx="4.2" ry="5.4"/><ellipse cx="31.5" cy="17" rx="4.2" ry="5.2"/></g></svg>`;
 const heart = c => `<svg viewBox="0 0 24 24"><path d="M12 21 C5 15 2 12 2 8 a5 5 0 0 1 10 -1 a5 5 0 0 1 10 1 c0 4 -3 7 -10 13Z" fill="${c}" stroke="#2a1a33" stroke-width="1.5"/></svg>`;
 const ring = (pct, col = 'var(--mint)') => { const r = 42, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--line)" stroke-width="13"/>${pct > 0 ? `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(c * pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/>` : ''}</svg>`; };
 PB.ring = ring;
 
-/* images utilisables dans les exercices : <img src="biscotte.png"> */
+/* images utilisables dans les exercices : <img src="yuna.png"> */
 const svgURI = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 const square = (bg, inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="${bg}"/>${inner}</svg>`;
 const catIn = fur => PB.cat('', { fur }).replace(/<svg class="[^"]*"/, '<svg x="20" y="14" width="200" height="222"').replace(/role="img" aria-label="[^"]*"/, '')
   .replace(/<g class="(lids|eyes-happy|eyes-oops|eyes-think)"[\s\S]*?<\/g>/g, '').replace(/<path class="mouth-open"[^>]*\/>/, '');
-PB.assets['biscotte.png'] = svgURI(square('#ffe0cc', catIn('orange').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')));
-PB.assets['chat.jpg'] = svgURI(square('#dfe8f5', catIn('gris').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')));
-PB.assets['minuit.jpg'] = svgURI(square('#ffe9a8', catIn('noir').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')));
-PB.assets['caramel.jpg'] = svgURI(square('#dff5ea', catIn('creme').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')));
+PB.assets['yuna.png'] = svgURI(square('#ffe0cc', catIn('tortie').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')));
+PB.assets['plume.jpg'] = svgURI(square('#dfe8f5', catIn('blanc').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')));
+PB.assets['ulysse.jpg'] = svgURI(square('#dff5ea', catIn('siamois').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')));
+PB.assets['grisette.jpg'] = svgURI(square('#fff0c9', catIn('tigre').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')));
+PB.assets['chat.jpg'] = svgURI(square('#e8e4f2', catIn('gris').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')));
 PB.assets['pelote.png'] = svgURI(square('#fff0f4', '<circle cx="120" cy="124" r="70" fill="#ff8fab" stroke="#2a1a33" stroke-width="6"/><path d="M62 96 q58 20 116 0 M54 128 q66 30 132 0 M70 162 q50 18 100 0 M92 58 q-20 66 10 134 M140 58 q24 70 -8 134" fill="none" stroke="#d9476f" stroke-width="5"/><path d="M180 170 q30 20 20 50" fill="none" stroke="#d9476f" stroke-width="5" stroke-linecap="round"/>'));
 PB.assets['croquettes.png'] = svgURI(square('#e8f4ff', '<path d="M40 130 h160 l-18 70 h-124 Z" fill="#6ec6ff" stroke="#2a1a33" stroke-width="6" stroke-linejoin="round"/><g fill="#c9814a" stroke="#2a1a33" stroke-width="4"><circle cx="80" cy="120" r="16"/><circle cx="112" cy="112" r="16"/><circle cx="146" cy="118" r="16"/><circle cx="96" cy="96" r="14"/><circle cx="130" cy="92" r="14"/></g><path d="M40 130 h160" stroke="#2a1a33" stroke-width="6"/>'));
 PB.assets['logo.png'] = svgURI(square('#ff7a45', '<g transform="translate(20 20) scale(5)">' + PB.paw('#fff').replace(/<\/?svg[^>]*>/g, '') + '</g>'));
@@ -397,7 +429,7 @@ PB.celebrate = (fromEl) => {
   }
   box.innerHTML = html; document.body.appendChild(box); setTimeout(() => box.remove(), 2000);
 };
-const GOOD = ['Bravo ! Biscotte ronronne de fierté.', 'Miaou-gnifique, c’est exactement ça !', 'Parfait, patte dans la patte.', 'Tu gères. Vraiment.', 'Yes ! Une croquette bien méritée.', 'Impeccable, rien à redire.'];
+const GOOD = ['Bravo ! Yuna ronronne de fierté.', 'Miaou-gnifique, c’est exactement ça !', 'Parfait, patte dans la patte.', 'Tu gères. Vraiment.', 'Yes ! Une croquette bien méritée.', 'Impeccable, rien à redire.'];
 const BAD = ['Presque ! Regarde les lignes en rose.', 'Pas encore, mais tu chauffes.', 'Ça arrive à tout le monde, même aux devs seniors.', 'On y est presque, courage !', 'Petit détail à corriger, tu vas trouver.'];
 const BAD_Q = ['Pas encore, mais tu chauffes.', 'Ça arrive à tout le monde, même aux devs seniors.', 'Raté, mais lis l’explication : tu l’auras la prochaine fois.', 'Presque ! Réessaie.'];
 PB.GOOD = GOOD; PB.BAD = BAD;
@@ -432,7 +464,7 @@ const ICONS = {
   dev: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 20 17h-9.5L6 20.5V17H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5Z"/><path d="m10 8.6-2.2 2.2L10 13M14 8.6l2.2 2.2L14 13"/></svg>`,
   ux: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12S5.8 5.6 12 5.6 21.8 12 21.8 12 18.2 18.4 12 18.4 2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>`,
 };
-const CALL_LABEL = { tip: 'Astuce de Biscotte', warn: 'Attention', dev: 'Pour parler avec un dev', ux: 'Côté UX / UI' };
+const CALL_LABEL = { tip: 'Astuce de Yuna', warn: 'Attention', dev: 'Pour parler avec un dev', ux: 'Côté UX / UI' };
 const codeBox = (code, lang, title) => `<div class="codebox"><div class="bar"><span class="lang">${esc(title || PB.LANG_NAMES[lang] || lang || 'Code')}</span><button class="copy" type="button" data-copy>Copier</button></div><pre><code>${hl(code, lang)}</code></pre></div>`;
 PB.codeBox = codeBox;
 document.addEventListener('click', async e => {
@@ -672,7 +704,7 @@ function viewHome() {
   const nEx = countEx();
   const started = done > 0 || nEx > 0 || gamesLv > 0;
   const pl = (n, w) => `<span><b>${n}</b> ${w}${n > 1 ? 's' : ''}</span>`;
-  const note = started ? pick(['On reprend ?', 'Re-miaou !', 'Contente de te revoir !']) : 'Salut, moi c’est Biscotte !';
+  const note = started ? pick(['On reprend ?', 'Re-miaou !', 'Contents de te revoir !']) : 'Salut, nous c’est Yuna et Plume !';
   const row = c => {
     const p = chapterPct(c), n = c.lessons ? c.lessons.length : (c.levels ? c.levels.length : 0);
     const d = c.lessons ? c.lessons.filter(l => S.lessons[l.id]).length : Math.round(p * n);
@@ -690,7 +722,7 @@ function viewHome() {
       <div class="cta"><a class="btn main big" href="${nextLesson()}">${started ? 'Reprendre' : 'Commencer'}</a><a class="btn big" href="#parcours">Voir le sommaire</a></div>
       <p class="done-line"><span class="bar" aria-hidden="true"><i style="width:${all.length ? Math.round(done / all.length * 100) : 0}%"></i></span><span><b>${done}</b> leçon${done > 1 ? 's' : ''} sur ${all.length}</span>${pl(nEx, 'exercice')}${pl(gamesLv, 'niveau').replace('niveaus', 'niveaux')}</p>
     </div>
-    <div class="hero-pic"><div class="disc"></div><p class="note hand">${esc(note)}<svg viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3C8 20 22 30 41 31"/><path d="M32 23l10 8-11 6"/></svg></p>${PB.cat(started ? 'happy' : '')}</div>
+    <div class="hero-pic"><div class="disc"></div><p class="note hand">${esc(note)}<svg viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3C8 20 22 30 41 31"/><path d="M32 23l10 8-11 6"/></svg></p><div class="duo">${PB.cat(started ? 'happy' : '', { cls: 'c-yuna' })}${PB.cat(started ? 'happy' : '', { fur: 'blanc', cls: 'c-plume', label: 'Plume, le chat blanc à poils longs' })}</div></div>
   </div></section>
   <section class="section" id="parcours"><div class="wrap">
     <h2>Sommaire</h2>
@@ -745,7 +777,7 @@ function viewLesson(l) {
   $('[data-finish]', app()).onclick = e => {
     const first = !S.lessons[l.id];
     S.lessons[l.id] = Date.now(); save();
-    if (first) { PB.celebrate(e.currentTarget); PB.toast(pick(['Leçon terminée ! Biscotte est fière de toi.', 'Et une leçon de plus dans la poche !', 'Bien joué, on continue ?'])); }
+    if (first) { PB.celebrate(e.currentTarget); PB.toast(pick(['Leçon terminée ! Yuna est fière de toi.', 'Et une leçon de plus dans la poche !', 'Bien joué, on continue ?'])); }
     setTimeout(() => { location.hash = next ? (nextChapter ? 'c-' + nextChapter.id : 'l-' + next.id) : 'accueil'; }, first ? 650 : 0);
   };
 }
